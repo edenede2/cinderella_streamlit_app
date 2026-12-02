@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
+from dataclasses import dataclass
 from html import escape
+import re
 from textwrap import wrap
 
 import networkx as nx
@@ -30,6 +33,7 @@ STYLES = {
     "Pathology": ("#B45A35","square",17),
     "Cell signature": ("#745894","hexagon",19),
     "Module": ("#1C7776","circle",17),
+    "Focused module": ("#91591B","circle",21),
 }
 
 
@@ -62,15 +66,73 @@ def node_kind(node, target):
     return "Module"
 
 
-def directed_view(edges, target, max_hops, metric="inclusion", minimum=0):
-    """Limit the thresholded network to directed routes ending at the selected target."""
-    eligible = edges if minimum == 0 else edges.loc[edges[metric].ge(minimum)]
-    graph = nx.from_pandas_edgelist(eligible, "source", "target", create_using=nx.DiGraph)
+SUPPORT_METRICS = {"Bootstrap selection":"bootstrap_frequency", "Inclusion weight":"inclusion"}
+MODULE_PATTERN = re.compile(r"^(SR:[^:]+:M\d+|(?:CT:)?M\d+)(?=:|$)")
+
+
+def module_key(node):
+    matched = MODULE_PATTERN.match(node)
+    return matched[1].removeprefix("CT:") if matched else ""
+
+
+def depth_limit(edges, target):
+    graph = nx.from_pandas_edgelist(edges, "source", "target", create_using=nx.DiGraph)
     graph.add_node(target)
-    distance = dict(nx.single_source_shortest_path_length(graph.reverse(copy=False), target,
-                                                         cutoff=max_hops))
-    visible = eligible.source.isin(distance) & eligible.target.map(distance).lt(max_hops)
-    return distance, eligible.loc[visible].copy()
+    return nx.dag_longest_path_length(graph.subgraph(nx.ancestors(graph, target) | {target}))
+
+
+@dataclass
+class NetworkView:
+    distance: dict
+    edges: pd.DataFrame
+    paths: nx.DiGraph
+
+
+def directed_view(edges, target, max_hops, thresholds=None, focus=None):
+    """Build valid route steps in layers, each with its own support rule.
+
+    A node may occur at several hops. Each retained edge must participate in a
+    connected route whose closer steps also pass their corresponding thresholds.
+    """
+    thresholds = thresholds or {}
+    paths = nx.DiGraph()
+    destination = (target,0)
+    paths.add_node(destination)
+    frontier = {target}
+    for hop in range(1,max_hops+1):
+        candidates = edges.loc[edges.target.isin(frontier)]
+        metric, minimum = thresholds.get(hop,("inclusion",0))
+        if minimum > 0:
+            candidates = candidates.loc[candidates[metric].ge(minimum)]
+        paths.add_edges_from(((row.source,hop),(row.target,hop-1))
+                             for row in candidates.itertuples(index=False))
+        frontier = set(candidates.source)
+        if not frontier:
+            break
+
+    if focus is not None:
+        # Keep complete routes to the outcome, together with upstream routes
+        # that actually reach a focused state. An unrelated shortcut cannot enter.
+        relevant = nx.DiGraph()
+        relevant.add_node(destination)
+        for state in [v for v in paths if v[0] in focus]:
+            relevant.add_node(state)
+            ancestors = nx.ancestors(paths,state) | {state}
+            descendants = nx.descendants(paths,state) | {state}
+            relevant.add_edges_from(paths.subgraph(ancestors).edges)
+            relevant.add_edges_from(paths.subgraph(descendants).edges)
+        paths = relevant
+
+    distance = {}
+    for node,hop in paths:
+        distance[node] = min(hop,distance.get(node,hop))
+    hops = defaultdict(set)
+    for (source,hop),(receiver,_) in paths.edges:
+        hops[source,receiver].add(hop)
+    positions = [(row.source,row.target) for row in edges.itertuples(index=False)]
+    visible = edges.loc[[position in hops for position in positions]].copy()
+    visible["hops"] = [tuple(sorted(hops[row.source,row.target])) for row in visible.itertuples(index=False)]
+    return NetworkView(distance,visible,paths)
 
 
 def pretty_fraction(value):
@@ -81,38 +143,43 @@ def pretty_fraction(value):
     return f"{value:.1%}"
 
 
-def figure_for(distance, edges, target):
-    layers = {}
-    for node, depth in distance.items():
-        layers.setdefault(depth, []).append(node)
+def figure_for(view, target, focus):
+    layers = defaultdict(list)
+    for node,hop in view.paths:
+        layers[hop].append(node)
     coordinates = {
-        node: (-depth, (len(nodes)-1)/2-i)
-        for depth,nodes in layers.items()
+        (node,hop): (-hop,(len(nodes)-1)/2-i)
+        for hop,nodes in layers.items()
         for i,node in enumerate(sorted(nodes,key=node_label))
     }
     fig = go.Figure()
     annotations = []
-    for kind, color, dash, label in [
-        ("outcome","#397470","solid","Parent of the outcome"),
-        ("upstream","#8478A1","dot","Separate upstream fit"),
+    for kind, selected, color, dash, label in [
+        ("outcome",True,"#397470","solid","Selected outcome parent"),
+        ("upstream",True,"#8478A1","dot","Selected upstream parent"),
+        ("outcome",False,"#90A6A5","dash","Other tested outcome parent"),
+        ("upstream",False,"#A499BC","dot","Other tested upstream parent"),
     ]:
         line_x, line_y, mark_x, mark_y, details = [], [], [], [], []
-        for row in edges.loc[edges.kind.eq(kind)].itertuples(index=False):
-            x0,y0 = coordinates[row.source]
-            x1,y1 = coordinates[row.target]
-            line_x.extend([x0,x1,None])
-            line_y.extend([y0,y1,None])
-            mark_x.append((x0+x1)/2)
-            mark_y.append((y0+y1)/2)
-            annotations.append(dict(x=x1,y=y1,ax=x1+(x0-x1)*.22,ay=y1+(y0-y1)*.22,
-                                    xref="x",yref="y",axref="x",ayref="y",
-                                    text="",showarrow=True,arrowhead=2,arrowsize=1.1,
-                                    arrowwidth=1.25,arrowcolor=color,standoff=12))
-            details.append(
-                f"{escape(node_label(row.source))} → {escape(node_label(row.target))}<br>{label}"
-                f"<br>Inclusion weight: {escape(pretty_fraction(row.inclusion))}"
-                f"<br>Bootstrap selection: {escape(pretty_fraction(row.bootstrap_frequency))}"
-            )
+        rows = view.edges.loc[view.edges.kind.eq(kind) & view.edges.selected.eq(selected)]
+        for row in rows.itertuples(index=False):
+            for hop in row.hops:
+                x0,y0 = coordinates[row.source,hop]
+                x1,y1 = coordinates[row.target,hop-1]
+                line_x.extend([x0,x1,None])
+                line_y.extend([y0,y1,None])
+                mark_x.append((x0+x1)/2)
+                mark_y.append((y0+y1)/2)
+                annotations.append(dict(x=x1,y=y1,ax=x1+(x0-x1)*.22,ay=y1+(y0-y1)*.22,
+                                        xref="x",yref="y",axref="x",ayref="y",
+                                        text="",showarrow=True,arrowhead=2,arrowsize=1.1,
+                                        arrowwidth=1.25,arrowcolor=color,standoff=12))
+                details.append(
+                    f"{escape(node_label(row.source))} → {escape(node_label(row.target))}<br>{label}"
+                    f"<br>Inclusion weight: {escape(pretty_fraction(row.inclusion))}"
+                    f"<br>Bootstrap selection: {escape(pretty_fraction(row.bootstrap_frequency))}"
+                    f"<br>Hop from outcome: {hop}"
+                )
         if line_x:
             fig.add_trace(go.Scatter(x=line_x,y=line_y,mode="lines",name=label,
                                      line={"color":color,"width":1.6,"dash":dash},hoverinfo="skip"))
@@ -120,11 +187,12 @@ def figure_for(distance, edges, target):
                                      marker={"color":color,"size":10,"opacity":.4},
                                      hovertext=details,hovertemplate="%{hovertext}<extra></extra>"))
     for kind, (color, symbol, size) in STYLES.items():
-        nodes = [node for node in coordinates if node_kind(node,target)==kind]
-        if not nodes:
+        states = [(node,hop) for node,hop in coordinates
+                  if ("Focused module" if node in focus else node_kind(node,target))==kind]
+        if not states:
             continue
-        positions = [coordinates[node] for node in nodes]
-        labels = ["<br>".join(wrap(node_label(node),23)) for node in nodes]
+        positions = [coordinates[state] for state in states]
+        labels = ["<br>".join(wrap(node_label(node),23)) for node,_ in states]
         for (x,y),label in zip(positions,labels):
             annotations.append(dict(x=x,y=y,text=label,showarrow=False,xanchor="left",
                                     xshift=size/2+4,yshift=0 if kind=="Target" else 16,
@@ -134,14 +202,14 @@ def figure_for(distance, edges, target):
                                  mode="markers",text=labels,name=kind,
                                  marker={"color":color,"symbol":symbol,"size":size,
                                          "line":{"color":"#ffffff","width":1}},
-                                 customdata=[[node,distance[node]] for node in nodes],
+                                 customdata=[list(state) for state in states],
                                  hovertemplate="%{text}<br>Node: %{customdata[0]}"
                                                "<br>Distance: %{customdata[1]}<extra></extra>"))
     spread = max(1, max(map(len,layers.values())))
     fig.update_layout(
         template="plotly_white", height=max(420,min(1100,220+60*spread)),
         margin=dict(l=25,r=20,t=20,b=65), annotations=annotations,
-        xaxis=dict(range=[-max(distance.values())-.35,1.2], showgrid=True, zeroline=False,
+        xaxis=dict(range=[-max(layers)-.35,1.2], showgrid=True, zeroline=False,
                    tickmode="array", tickvals=[-n for n in sorted(layers)],
                    ticktext=["Target" if n==0 else f"{n} hop{'s' if n!=1 else ''}" for n in sorted(layers)]),
         yaxis=dict(visible=False,range=[-spread/2-.25,spread/2+.25]), hovermode="closest",
@@ -150,73 +218,165 @@ def figure_for(distance, edges, target):
     return fig
 
 
+def combine_evidence(archived, candidates, mode):
+    if mode == "Archived display":
+        return archived
+    extra = candidates if mode == "All tested" else candidates.loc[candidates.selected]
+    extra = extra.drop(columns="evidence_id")
+    return pd.concat([archived,extra],ignore_index=True).drop_duplicates(["source","target"])
+
+
+def edge_table(edges):
+    return edges.assign(
+        Source=edges.source.map(node_label), Target=edges.target.map(node_label),
+        Inclusion=edges.inclusion.map(pretty_fraction),
+        Bootstrap=edges.bootstrap_frequency.map(pretty_fraction),
+        Selected=edges.selected.map({True:"Yes",False:"No"}),
+    )
+
+
+def inspect_module(view, choices, outcome_rows, upstream):
+    st.subheader("Selected module")
+    focus_set = set(choices)
+    reached = focus_set & view.distance.keys()
+    if reached:
+        for node in sorted(reached):
+            state = (node,view.distance[node])
+            shortest = nx.shortest_path(view.paths,state,(outcome_rows.target.iloc[0],0))
+            st.write(" → ".join(node_label(link) for link,_ in shortest))
+    else:
+        st.info("No route from this score reaches the outcome with the current settings.")
+    direct = outcome_rows.loc[outcome_rows.source.isin(choices)]
+    if not direct.empty:
+        st.caption("Direct links tested in this configuration, before display filters.")
+        st.dataframe(edge_table(direct)[["Source","Inclusion","Bootstrap","Selected"]],
+                     use_container_width=True,hide_index=True)
+    incoming = upstream.loc[upstream.target.isin(choices)].copy()
+    st.markdown("**Pathology and cell signatures tested as parents of the module**")
+    if incoming.empty:
+        st.info("No upstream fit was saved for this score in this configuration.")
+        return
+    st.caption("These are the saved local fits, including candidates that were not selected or shown.")
+    shown = set(view.edges[["source","target"]].itertuples(index=False,name=None))
+    incoming["Shown"] = ["Yes" if (row.source,row.target) in shown else "No"
+                         for row in incoming.itertuples(index=False)]
+    incoming = incoming.sort_values(["target","selected","inclusion"],ascending=[True,False,False])
+    st.dataframe(
+        edge_table(incoming)[["Source","Target","Inclusion","Bootstrap","Selected","Shown"]],
+        use_container_width=True,hide_index=True,
+    )
+
+
 def run_paper1_view(manifest, load_tsv):
     models = load_tsv(manifest["models"])
     edges = load_tsv(manifest["edges"])
+    upstream = load_tsv(manifest["upstream"])
     st.title("Paper 1 · ROSMAP Bayesian networks")
-    st.caption("Explore candidate parents of cognition and pathology in the archived analyses.")
-    controls = st.columns(3)
+    controls = st.columns(2)
     outcome = controls[0].selectbox("Outcome", [o for o in OUTCOMES if models.target.eq(o).any()],
                                     format_func=OUTCOMES.__getitem__)
     models = models.loc[models.target.eq(outcome)]
-    family = controls[1].selectbox("Analysis", models.family.unique())
+    outcome_edges = edges.loc[edges.model_id.isin(models.model_id) & edges.kind.eq("outcome")].copy()
+    outcome_edges["module"] = outcome_edges.source.map(module_key)
+    module_options = sorted(set(outcome_edges.module)-{""},key=lambda key:(key.startswith("SR:"),key))
+    focus = controls[1].selectbox("Focus on a module", ["",*module_options],
+                                   format_func=lambda key: node_label(key) if key else "All modules",
+                                   key=f"p1_focus_{outcome}")
+    if focus:
+        matches = outcome_edges.loc[outcome_edges.module.eq(focus)]
+        support = matches.groupby("model_id").selected.any()
+        models = models.loc[models.model_id.isin(support.index)].copy()
+        models["contains_selected"] = models.model_id.map(support)
+        models = models.sort_values("contains_selected",ascending=False,kind="stable")
+    selector = st.columns(2)
+    family = selector[0].selectbox("Analysis",models.family.unique(),key=f"p1_family_{outcome}_{focus}")
     models = models.loc[models.family.eq(family)].set_index("model_id")
-    model_id = controls[2].selectbox("Configuration", models.index,
-                                     format_func=lambda key: models.at[key,"label"])
+    labels = models.label.to_dict()
+    if focus:
+        labels = {key:f"{label} · {'selected parent' if support[key] else 'tested candidate'}"
+                  for key,label in labels.items()}
+    model_id = selector[1].selectbox("Configuration",models.index,format_func=labels.__getitem__)
     model = models.loc[model_id]
-    model_edges = edges.loc[edges.model_id.eq(model_id)]
-    st.caption(
-        f"{model.view} · {model.pathology} · {model.quality} · {model.cell_mode} · "
-        f"{model.n:,} donors · up to {model.cap} direct parents"
-    )
+    archived = edges.loc[edges.model_id.eq(model_id)]
+    direct = archived.loc[archived.kind.eq("outcome")]
+    candidates = upstream.loc[upstream.evidence_id.eq(model.upstream_id)]
+    choices = set()
+    if focus:
+        alternate = direct.loc[direct.source.map(module_key).eq(focus)].sort_values(
+            ["selected","inclusion"],ascending=False)
+        if len(alternate)>1:
+            option = st.selectbox("Module score",alternate.source,format_func=node_label)
+            choices = {option}
+        else:
+            choices = set(alternate.source)
+    st.caption(f"{model.view} · {model.pathology} · {model.quality} · {model.cell_mode} · "
+               f"{model.n:,} donors · up to {model.cap} direct parents")
     st.caption(model.upstream_note)
-    a,b = st.columns(2)
-    a.metric("Best-set weight", pretty_fraction(model.map_weight))
-    b.metric("Exact set recurrence", pretty_fraction(model.recurrence))
-    if pd.notna(model.bootstrap_draws):
-        st.caption(f"Exact set recurrence uses {int(model.bootstrap_draws)} bootstrap draws.")
-    if model_edges.loc[model_edges.kind.eq("outcome"),"selected"].eq(False).any():
-        show_all = st.toggle("Include other tested outcome parents",value=False)
-    else:
-        show_all = False
+    if not focus:
+        a,b = st.columns(2)
+        a.metric("Best-set weight",pretty_fraction(model.map_weight))
+        b.metric("Exact set recurrence",pretty_fraction(model.recurrence))
+        if pd.notna(model.bootstrap_draws):
+            st.caption(f"Exact set recurrence uses {int(model.bootstrap_draws)} bootstrap draws.")
+
+    options = st.columns(2)
+    show_all = False
+    if (~direct.selected).any():
+        show_all = options[0].toggle("Include tested outcome candidates",
+                                     value=bool(choices and not direct.loc[direct.source.isin(choices),"selected"].any()),
+                                     key=f"p1_direct_{model_id}_{focus}")
+    local_mode = "Archived display"
+    if not candidates.empty:
+        local_mode = options[1].selectbox("Upstream links",
+                                           ["Archived display","All selected","All tested"],
+                                           index=1 if focus else 0,
+                                           key=f"p1_upstream_{model_id}_{focus}")
+    graph_edges = combine_evidence(archived,candidates,local_mode)
     if not show_all:
-        model_edges = model_edges.loc[model_edges.selected]
-    distances, _ = directed_view(model_edges, outcome, None)
-    max_distance = max(distances.values())
-    current_depth = min(2,max_distance)
-    sliders = st.columns(3)
-    if max_distance:
-        current_depth = sliders[0].slider("Distance to target (hops)",0,max_distance,current_depth,
-                                           key=f"p1_depth_{model_id}_{show_all}")
-    metric_names = {"Inclusion weight": "inclusion","Bootstrap selection": "bootstrap_frequency"}
-    metric = sliders[1].selectbox("Filter by",list(metric_names))
-    support = sliders[2].slider("Minimum edge support (%)",0,100,0)
-    if support and model_edges[metric_names[metric]].isna().any():
-        st.caption("Edges with unavailable support for the selected measure are hidden at this threshold.")
-    distances, shown = directed_view(model_edges,outcome,current_depth,metric_names[metric],support/100)
-    st.caption(
-        f"{len(distances):,} nodes · {len(shown):,} edges. Distance is measured along the arrows toward the outcome "
-        "after applying the edge filter. Upstream links are conditional model fits. The arrow directions follow "
-        "the model structure."
-    )
-    st.plotly_chart(figure_for(distances,shown,outcome),use_container_width=True,
+        graph_edges = graph_edges.loc[graph_edges.selected]
+    limit = depth_limit(graph_edges,outcome)
+    st.caption(f"Longest available route to this outcome: {limit} {'hop' if limit==1 else 'hops'}. "
+               "Pathology roots and saved upstream fits set the limit. "
+               "Use the upstream menu to check whether this configuration has additional tested connections.")
+    depth = 0
+    if limit:
+        depth = st.slider("Distance to target (hops)",0,limit,min(2,limit),
+                          key=f"p1_depth_{model_id}_{focus}_{limit}")
+    thresholds = {}
+    if depth:
+        with st.expander("Edge thresholds by hop",expanded=True):
+            st.caption("Hop 1 is the edge into the outcome. Each upstream edge has to pass its own threshold "
+                       "and stay connected through the closer hops. A positive threshold excludes unavailable values.")
+            columns = st.columns(min(depth,3))
+            for hop in range(1,depth+1):
+                col = columns[(hop-1)%len(columns)]
+                with col:
+                    score_type = st.selectbox(f"Hop {hop} support measure",list(SUPPORT_METRICS),
+                                              key=f"p1_measure_{model_id}_{focus}_{hop}")
+                    support_pct = st.slider(f"Hop {hop} minimum support (%)",0,100,0,
+                                            key=f"p1_support_{model_id}_{focus}_{hop}")
+                thresholds[hop] = (SUPPORT_METRICS[score_type],support_pct/100)
+    view = directed_view(graph_edges,outcome,depth,thresholds,focus=choices if focus else None)
+    shown = view.edges
+    st.caption(f"{len(view.distance):,} unique nodes · {len(shown):,} unique edges. "
+               "A node can appear in more than one column if it participates in routes of different lengths.")
+    st.plotly_chart(figure_for(view,outcome,choices),use_container_width=True,
                     config={"displaylogo":False,"scrollZoom":True})
-    if shown.empty:
-        st.info("No incoming edges meet the current distance and support filters.")
-    else:
-        table = shown.assign(
-            Source=shown.source.map(node_label), Target=shown.target.map(node_label),
-            Evidence=shown.kind.map({"outcome":"Outcome parent fit","upstream":"Separate upstream fit"}),
-            Hops=shown.target.map(distances)+1, Selected=shown.selected,
-            Inclusion=shown.inclusion.map(pretty_fraction),
-            Bootstrap=shown.bootstrap_frequency.map(pretty_fraction),
-        )
+    if not shown.empty:
+        table = edge_table(shown)
+        table["Hops"] = shown.hops.map(lambda hops:", ".join(map(str,hops)))
+        table["Evidence"] = shown.kind.map({"outcome":"Outcome parent fit","upstream":"Separate upstream fit"})
         st.dataframe(table[["Source","Target","Hops","Evidence","Inclusion","Bootstrap","Selected"]],
                      use_container_width=True,hide_index=True)
+    elif not focus:
+        st.info("No incoming edges meet the current distance and support filters.")
+    if focus:
+        inspect_module(view,choices,direct,candidates)
     with st.expander("Source and interpretation"):
         st.code(model.source,language=None)
         st.write(
-            "Inclusion weight sums the BIC weights of candidate parent sets containing the edge. "
-            "Bootstrap selection counts how often an edge was in the winning set after resampling donors. "
-            "Upstream fits are local to their target node, and can use a different candidate set."
+            "Inclusion weight sums the BIC weights of candidate parent sets containing an edge. "
+            "Bootstrap selection is the fraction of donor resamples in which the edge was in the winning set. "
+            "Upstream fits are local to their target node. Paths assemble these local fits under the specified "
+            "ordering and describe conditional associations."
         )

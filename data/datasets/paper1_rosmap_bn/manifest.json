@@ -3,6 +3,8 @@
   "label": "Paper 1 \u00b7 ROSMAP Bayesian networks",
   "models": "datasets/paper1_rosmap_bn/models.tsv",
   "edges": "datasets/paper1_rosmap_bn/edges.tsv.gz",
+  "upstream": "datasets/paper1_rosmap_bn/upstream.tsv.gz",
+  "n_upstream_evidence": 7512,
   "source_checksums": {
     "paper1/20261129_regional_bn_quality_figures/tables/figure_panels.tsv": "7ef4ba2dbdc329f0c06d08fde9d2897bc5bbdf75f51cae2bcffd9afb357ebfc8",
     "paper1/20261129_regional_bn_quality_figures/tables/figure_edges.tsv": "a0c4f65e95d4f7d547bab556179e64ea4a644881992339cbeebe6c238eada7dd",

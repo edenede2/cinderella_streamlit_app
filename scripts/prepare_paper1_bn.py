@@ -39,6 +39,30 @@ def upstream_details(model):
     return "This fit treats pathology as the outcome. Upstream pathway overlays are unavailable."
 
 
+def upstream_id(model):
+    if not model.target.startswith("cog"):
+        return ""
+    if model.family in (REGIONAL, FIGURES) and model.view.startswith("Three disjoint"):
+        return f"regional|{model.quality}|{model.cell_mode}"
+    if model.family in (FIGURES, HIGH_ENTROPY) and model.pathology != "No pathology candidates":
+        return f"entropy|{model.view}|{model.cell_mode}"
+    return ""
+
+
+def pack_upstream(regional, entropy):
+    """Store each local upstream analysis once, with no fabricated bootstrap frequencies."""
+    tables = []
+    for name, frame, fields in [
+        ("regional", regional, ["quality", "cell_mode"]),
+        ("entropy", entropy, ["view", "cell_mode"]),
+    ]:
+        data = frame.rename(columns={"parent":"source","MAP":"selected","MAP_frequency":"bootstrap_frequency"}).copy()
+        data["kind"] = "upstream"
+        data["evidence_id"] = name+"|"+data[fields[0]]+"|"+data[fields[1]]
+        tables.append(data.reindex(columns=["evidence_id",*EDGE_COLS[1:]]))
+    return pd.concat(tables, ignore_index=True)
+
+
 def export(project: Path, app: Path) -> dict:
     sources = {}
 
@@ -206,15 +230,32 @@ def export(project: Path, app: Path) -> dict:
 
     model_table = pd.DataFrame(models)
     edge_table = pd.DataFrame(edges, columns=EDGE_COLS)
+    upstream = pack_upstream(q_links.obj, high_links.obj)
+    evidence_ids = set(upstream.evidence_id)
+    model_table["upstream_id"] = [upstream_id(model) for model in model_table.itertuples(index=False)]
+    model_table.loc[~model_table.upstream_id.isin(evidence_ids),"upstream_id"] = ""
     checked = validate(model_table, edge_table)
+    if upstream.duplicated(["evidence_id","source","target"]).any():
+        raise ValueError("Duplicate upstream evidence")
+    for column in ["inclusion","bootstrap_frequency"]:
+        values = upstream[column]
+        if not values.dropna().between(-1e-12,1+1e-12).all():
+            raise ValueError(f"Invalid upstream {column} range")
+        upstream[column] = values.clip(0,1)
+    for _, candidates in upstream.groupby("evidence_id"):
+        graph = nx.from_pandas_edgelist(candidates,"source","target",create_using=nx.DiGraph)
+        if not nx.is_directed_acyclic_graph(graph):
+            raise ValueError("An upstream evidence set contains a cycle")
     data = app / "data"
     dest = data / "datasets" / SLUG
     dest.mkdir(parents=True, exist_ok=True)
     model_table.to_csv(dest/"models.tsv", sep="\t", index=False, lineterminator="\n")
-    edge_table.to_csv(dest/"edges.tsv.gz", sep="\t", index=False, lineterminator="\n",
-                      compression={"method":"gzip","mtime":0})
+    for filename, table in [("edges.tsv.gz",edge_table),("upstream.tsv.gz",upstream)]:
+        table.to_csv(dest/filename,sep="\t",index=False,lineterminator="\n",
+                     compression={"method":"gzip","mtime":0})
     manifest = dict(slug=SLUG, label=LABEL, models=f"datasets/{SLUG}/models.tsv",
-                    edges=f"datasets/{SLUG}/edges.tsv.gz", source_checksums=sources, **checked)
+                    edges=f"datasets/{SLUG}/edges.tsv.gz", upstream=f"datasets/{SLUG}/upstream.tsv.gz",
+                    n_upstream_evidence=len(upstream), source_checksums=sources, **checked)
     (data/MANIFEST).write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
     path = data / "index.json"
     index = json.loads(path.read_text(encoding="utf-8"))

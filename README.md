@@ -33,3 +33,11 @@ python scripts/prepare_paper1_bn.py /path/to/inter-tissue-CoExpression
 ```
 
 The original snapshot generator keeps the Paper 1 entry when its manifest is present.
+
+### Focus on a module and inspect upstream support
+
+**Focus on a module** lists scores tested for the selected outcome. Configurations that selected that module as a direct parent appear first. Choose the specific regional component where the model offers more than one score. The graph keeps the routes involving the chosen score. The parent table includes all saved pathology and cell candidates for that score, with separate flags for selection in the archived fit and visibility under the current graph filters.
+
+**Upstream links** switches from the archived display to all selected links or every tested local link. The maximum distance is the longest directed route recorded in the selected graph. The expanded evidence can expose a three-hop path from pathology through a cell signature and a module to a cognitive outcome. Some fits saved only the outcome's own candidate parents. The explorer uses those fits as recorded.
+
+**Edge thresholds by hop** starts at the outcome. Hop 1 controls links into it, hop 2 controls links into the preceding nodes, and so on. Each hop has its own measure and minimum. An edge can appear at more than one hop if it lies on several surviving routes. The plot draws a node in each applicable column, and the edge table lists every qualifying hop for each distinct edge.
