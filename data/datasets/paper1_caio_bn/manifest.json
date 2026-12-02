@@ -1,0 +1,584 @@
+{
+  "slug": "paper1_caio_bn",
+  "viewer": "viewer.html",
+  "upstream": {
+    "00": {
+      "files": [
+        "upstream_00.00.gzpart",
+        "upstream_00.01.gzpart",
+        "upstream_00.02.gzpart"
+      ],
+      "sha256": "3878af7bcdf626d39b3b390549901d4db04bd88f5126e59341d601ff4a9d863c"
+    },
+    "01": {
+      "files": [
+        "upstream_01.00.gzpart",
+        "upstream_01.01.gzpart",
+        "upstream_01.02.gzpart"
+      ],
+      "sha256": "0fbd5e9f546c652475a0a2ebfcf268cebbc83d6f6e715969cea9be072e63a75f"
+    },
+    "02": {
+      "files": [
+        "upstream_02.00.gzpart",
+        "upstream_02.01.gzpart",
+        "upstream_02.02.gzpart"
+      ],
+      "sha256": "b18d6901ab23115a09a20d750b18734697e1e656d4526edd049c8dcdcaa79ca5"
+    },
+    "03": {
+      "files": [
+        "upstream_03.00.gzpart",
+        "upstream_03.01.gzpart",
+        "upstream_03.02.gzpart"
+      ],
+      "sha256": "f9add25642c1b7570169082b5ef59ec0efb38e0fab0fcf1bd84ff6e31d733af8"
+    },
+    "04": {
+      "files": [
+        "upstream_04.00.gzpart",
+        "upstream_04.01.gzpart",
+        "upstream_04.02.gzpart"
+      ],
+      "sha256": "1418492ade6e4a5654ff1fdddc073611c9add88e3f89368183c5cb665bcdffe4"
+    },
+    "05": {
+      "files": [
+        "upstream_05.00.gzpart",
+        "upstream_05.01.gzpart",
+        "upstream_05.02.gzpart"
+      ],
+      "sha256": "f7017be04c4925f6964dfa5364bc97f95ed289259faf8b4e66901251c9b3feb7"
+    },
+    "06": {
+      "files": [
+        "upstream_06.00.gzpart",
+        "upstream_06.01.gzpart",
+        "upstream_06.02.gzpart"
+      ],
+      "sha256": "498b3d8754dfe5683f5b9ba05563314b64b28236b2e7ccc2b4ab8e2a28c2825d"
+    },
+    "07": {
+      "files": [
+        "upstream_07.00.gzpart",
+        "upstream_07.01.gzpart",
+        "upstream_07.02.gzpart",
+        "upstream_07.03.gzpart"
+      ],
+      "sha256": "f08221b3ac109ed642d54e33b4184cfacf70292278c9003e6a176c8d279cfa63"
+    },
+    "08": {
+      "files": [
+        "upstream_08.00.gzpart",
+        "upstream_08.01.gzpart",
+        "upstream_08.02.gzpart"
+      ],
+      "sha256": "048b196e3e3167511641a7dbbbc0cae7e354c86a7ffbf816c230df211f56fcbf"
+    },
+    "09": {
+      "files": [
+        "upstream_09.00.gzpart",
+        "upstream_09.01.gzpart"
+      ],
+      "sha256": "efbeb5144ce8775ae78f4f625440bb5cdb272357e4d141f5ac447526bf9e3cd4"
+    }
+  },
+  "targets": [
+    {
+      "id": "slope_ref",
+      "label": "Overall cognitive slope (Caio, slope_ref)",
+      "n_models": 488,
+      "outcome": {
+        "files": [
+          "outcome_00.00.gzpart"
+        ],
+        "sha256": "c11562c782f650163f9a4d573c8deb57e525a3bd134e494adbdd8248899487ae"
+      },
+      "upstream_blocks": [
+        "00",
+        "01"
+      ],
+      "upstream_groups": [
+        "00u00",
+        "00u01",
+        "00u02",
+        "00u03",
+        "00u04",
+        "00u05",
+        "00u06",
+        "00u07",
+        "00u08",
+        "00u09",
+        "00u10",
+        "00u11",
+        "00u12",
+        "00u13",
+        "00u14",
+        "00u15",
+        "00u16",
+        "00u17",
+        "00u18",
+        "00u19",
+        "01u00",
+        "01u01",
+        "01u02",
+        "01u03",
+        "01u04",
+        "01u05",
+        "01u06",
+        "01u07",
+        "01u08",
+        "01u09",
+        "01u10",
+        "01u11",
+        "01u12",
+        "01u13",
+        "01u14",
+        "01u15",
+        "01u16",
+        "01u17",
+        "01u18",
+        "01u19"
+      ]
+    },
+    {
+      "id": "cogn_global",
+      "label": "Global cognition",
+      "n_models": 488,
+      "outcome": {
+        "files": [
+          "outcome_01.00.gzpart"
+        ],
+        "sha256": "6ae165fdd55c9c9ffca1e62cb1dbc2e5f53edcceccf3c015cabb92f862d97ac3"
+      },
+      "upstream_blocks": [
+        "01",
+        "02"
+      ],
+      "upstream_groups": [
+        "01u00",
+        "01u01",
+        "01u02",
+        "01u03",
+        "01u04",
+        "01u05",
+        "01u06",
+        "01u07",
+        "01u08",
+        "01u09",
+        "01u10",
+        "01u11",
+        "01u12",
+        "01u13",
+        "01u14",
+        "01u15",
+        "01u16",
+        "01u17",
+        "01u18",
+        "01u19",
+        "02u00",
+        "02u01",
+        "02u02",
+        "02u03",
+        "02u04",
+        "02u05",
+        "02u06",
+        "02u07",
+        "02u08",
+        "02u09",
+        "02u10",
+        "02u11",
+        "02u12",
+        "02u13",
+        "02u14",
+        "02u15",
+        "02u16",
+        "02u17",
+        "02u18",
+        "02u19"
+      ]
+    },
+    {
+      "id": "cogng_demog_slope",
+      "label": "Demographic-adjusted decline (manuscript)",
+      "n_models": 488,
+      "outcome": {
+        "files": [
+          "outcome_02.00.gzpart"
+        ],
+        "sha256": "dc24c8c12f61b37342b0aae22f589d91494d577919635f48bb172421e830bafc"
+      },
+      "upstream_blocks": [
+        "01",
+        "03"
+      ],
+      "upstream_groups": [
+        "01u00",
+        "01u01",
+        "01u02",
+        "01u03",
+        "01u04",
+        "01u05",
+        "01u06",
+        "01u07",
+        "01u08",
+        "01u09",
+        "01u10",
+        "01u11",
+        "01u12",
+        "01u13",
+        "01u14",
+        "01u15",
+        "01u16",
+        "01u17",
+        "01u18",
+        "01u19",
+        "03u00",
+        "03u01",
+        "03u02",
+        "03u03",
+        "03u04",
+        "03u05",
+        "03u06",
+        "03u07",
+        "03u08",
+        "03u09",
+        "03u10",
+        "03u11",
+        "03u12",
+        "03u13",
+        "03u14",
+        "03u15",
+        "03u16",
+        "03u17",
+        "03u18",
+        "03u19"
+      ]
+    },
+    {
+      "id": "cogng_path_slope",
+      "label": "Demographic- and pathology-adjusted decline (manuscript)",
+      "n_models": 488,
+      "outcome": {
+        "files": [
+          "outcome_03.00.gzpart"
+        ],
+        "sha256": "a03a4eba7c826e4e9012c902ab7c3c5161f355bc6794a59d043e5284fba840e2"
+      },
+      "upstream_blocks": [
+        "01",
+        "04"
+      ],
+      "upstream_groups": [
+        "01u00",
+        "01u01",
+        "01u02",
+        "01u03",
+        "01u04",
+        "01u05",
+        "01u06",
+        "01u07",
+        "01u08",
+        "01u09",
+        "01u10",
+        "01u11",
+        "01u12",
+        "01u13",
+        "01u14",
+        "01u15",
+        "01u16",
+        "01u17",
+        "01u18",
+        "01u19",
+        "04u00",
+        "04u01",
+        "04u02",
+        "04u03",
+        "04u04",
+        "04u05",
+        "04u06",
+        "04u07",
+        "04u08",
+        "04u09",
+        "04u10",
+        "04u11",
+        "04u12",
+        "04u13",
+        "04u14",
+        "04u15",
+        "04u16",
+        "04u17",
+        "04u18",
+        "04u19"
+      ]
+    },
+    {
+      "id": "LME_slope_last5",
+      "label": "LME slope · last5 (Caio)",
+      "n_models": 240,
+      "outcome": {
+        "files": [
+          "outcome_04.00.gzpart"
+        ],
+        "sha256": "8fa458d7fa17d2882f3ba66e683eb5202118bd16cde4933b82c327796af4d9ab"
+      },
+      "upstream_blocks": [
+        "05"
+      ],
+      "upstream_groups": [
+        "05u00",
+        "05u01",
+        "05u02",
+        "05u03",
+        "05u04",
+        "05u05",
+        "05u06",
+        "05u07",
+        "05u08",
+        "05u09",
+        "05u10",
+        "05u11",
+        "05u12",
+        "05u13",
+        "05u14",
+        "05u15",
+        "05u16",
+        "05u17",
+        "05u18",
+        "05u19"
+      ]
+    },
+    {
+      "id": "LME_slope_last7",
+      "label": "LME slope · last7 (Caio)",
+      "n_models": 240,
+      "outcome": {
+        "files": [
+          "outcome_05.00.gzpart"
+        ],
+        "sha256": "f82712a369d3f2538fce9216617a5138083006a2f88e8a29bf6542065bc185de"
+      },
+      "upstream_blocks": [
+        "06"
+      ],
+      "upstream_groups": [
+        "06u00",
+        "06u01",
+        "06u02",
+        "06u03",
+        "06u04",
+        "06u05",
+        "06u06",
+        "06u07",
+        "06u08",
+        "06u09",
+        "06u10",
+        "06u11",
+        "06u12",
+        "06u13",
+        "06u14",
+        "06u15",
+        "06u16",
+        "06u17",
+        "06u18",
+        "06u19"
+      ]
+    },
+    {
+      "id": "LME_slope_last9",
+      "label": "LME slope · last9 (Caio)",
+      "n_models": 240,
+      "outcome": {
+        "files": [
+          "outcome_06.00.gzpart"
+        ],
+        "sha256": "dc0181830455c315d918a5a94c430d010e77a634da1e497e0ad679275073a09e"
+      },
+      "upstream_blocks": [
+        "07"
+      ],
+      "upstream_groups": [
+        "07u00",
+        "07u01",
+        "07u02",
+        "07u03",
+        "07u04",
+        "07u05",
+        "07u06",
+        "07u07",
+        "07u08",
+        "07u09",
+        "07u10",
+        "07u11",
+        "07u12",
+        "07u13",
+        "07u14",
+        "07u15",
+        "07u16",
+        "07u17",
+        "07u18",
+        "07u19"
+      ]
+    },
+    {
+      "id": "slope_resid",
+      "label": "Residual slope component (Caio)",
+      "n_models": 240,
+      "outcome": {
+        "files": [
+          "outcome_07.00.gzpart"
+        ],
+        "sha256": "461e4937b0f8ae7019bd748a8d0c07c3ff856db1e111ffe769544b524772affe"
+      },
+      "upstream_blocks": [
+        "08"
+      ],
+      "upstream_groups": [
+        "08u00",
+        "08u01",
+        "08u02",
+        "08u03",
+        "08u04",
+        "08u05",
+        "08u06",
+        "08u07",
+        "08u08",
+        "08u09",
+        "08u10",
+        "08u11",
+        "08u12",
+        "08u13",
+        "08u14",
+        "08u15",
+        "08u16",
+        "08u17",
+        "08u18",
+        "08u19"
+      ]
+    },
+    {
+      "id": "slope_path",
+      "label": "Pathology slope component (Caio)",
+      "n_models": 240,
+      "outcome": {
+        "files": [
+          "outcome_08.00.gzpart"
+        ],
+        "sha256": "04a5e9c0e7d82b77c2372da810b37e1d58256b399c39ed3fed33c25f2c723dad"
+      },
+      "upstream_blocks": [
+        "08"
+      ],
+      "upstream_groups": [
+        "08u00",
+        "08u01",
+        "08u02",
+        "08u03",
+        "08u04",
+        "08u05",
+        "08u06",
+        "08u07",
+        "08u08",
+        "08u09",
+        "08u10",
+        "08u11",
+        "08u12",
+        "08u13",
+        "08u14",
+        "08u15",
+        "08u16",
+        "08u17",
+        "08u18",
+        "08u19"
+      ]
+    },
+    {
+      "id": "amylsqrt_est_8reg",
+      "label": "Amyloid",
+      "n_models": 96,
+      "outcome": {
+        "files": [
+          "outcome_09.00.gzpart"
+        ],
+        "sha256": "88bda2361bb2aba2c716f36d453031560c700b1c18314b866606c98c3f96c344"
+      },
+      "upstream_blocks": [
+        "09"
+      ],
+      "upstream_groups": [
+        "09u00",
+        "09u01",
+        "09u02",
+        "09u03",
+        "09u04",
+        "09u05",
+        "09u06",
+        "09u07"
+      ]
+    },
+    {
+      "id": "tangsqrt_est_8reg",
+      "label": "Tangles",
+      "n_models": 96,
+      "outcome": {
+        "files": [
+          "outcome_10.00.gzpart"
+        ],
+        "sha256": "344f6aeaa800778529921a01afd5b215ea15aa1685dfa5ab297a974861c93e7f"
+      },
+      "upstream_blocks": [
+        "09"
+      ],
+      "upstream_groups": [
+        "09u00",
+        "09u02",
+        "09u04",
+        "09u06",
+        "09u08",
+        "09u09",
+        "09u10",
+        "09u11"
+      ]
+    },
+    {
+      "id": "gpath",
+      "label": "Global pathology",
+      "n_models": 192,
+      "outcome": {
+        "files": [
+          "outcome_11.00.gzpart"
+        ],
+        "sha256": "874d67f62eeea3a68de64860a8e06852cf7ec99a41d63a311641385147362bd5"
+      },
+      "upstream_blocks": [
+        "09"
+      ],
+      "upstream_groups": [
+        "09u00",
+        "09u01",
+        "09u02",
+        "09u03",
+        "09u04",
+        "09u05",
+        "09u06",
+        "09u07",
+        "09u08",
+        "09u09",
+        "09u10",
+        "09u11",
+        "09u12",
+        "09u13",
+        "09u14",
+        "09u15"
+      ]
+    }
+  ],
+  "common": {
+    "files": [
+      "common.00.gzpart"
+    ],
+    "sha256": "f754f21175694ad8893edd518621e3fb09f514d83e50631ae9bf94b93c71c861"
+  },
+  "source_sha256": "936a8fea08cae840671ba4e3a75cbc286b19f36344ea433508b743e75f0da7ab",
+  "n_models": 3536
+}

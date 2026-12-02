@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 1 | Cognitive decline networks</title>
+<style>
+:root{color-scheme:light;--ink:#202f3e;--muted:#4d6173;--line:#d0dbe5;--panel:#fff;--background:#f3f6f8;--focus:#146486}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);font:15px/1.5 system-ui,sans-serif;color:var(--ink)}
+header{background:#112d3d;color:#fff;padding:28px clamp(18px,4vw,60px);border-bottom:5px solid #28a296}
+header h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.4rem)}
+header p{max-width:76ch;color:#dce8ed;margin:0}
+main{max-width:1780px;margin:auto;padding:22px clamp(12px,3vw,44px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;padding:17px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px 16px}
+label{display:grid;gap:4px;font-weight:650}
+select,input,button{width:100%;border:1px solid #a9bbc8;border-radius:5px;font:inherit;color:var(--ink);background:#fff;padding:7px 8px}
+select:focus,input:focus,button:focus{outline:2px solid var(--focus);outline-offset:2px}
+button{width:auto;cursor:pointer}button:hover{background:#ecf4f7}
+small,.secondary{font-size:.86rem;color:var(--muted)}
+.controls{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.workspace{display:grid;grid-template-columns:minmax(0,3fr) minmax(285px,1fr);gap:14px}
+.canvas-panel{padding:0;overflow:hidden}
+.graph-scroll{overflow:auto;max-height:72vh;background:#fcfdfe;border-bottom:1px solid var(--line)}
+canvas{display:block;cursor:crosshair}
+h2{font-size:1.12rem;margin:0 0 7px}
+h3{font-size:1rem;margin:13px 0 5px}
+p{margin:3px 0 9px}
+.toolbar,.legend{display:flex;gap:9px 16px;flex-wrap:wrap;align-items:center;padding:11px 15px}
+.toolbar{border-bottom:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:.75rem;height:.75rem;border-radius:50%;display:inline-block}
+.table-wrap{overflow:auto;max-height:55vh}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.86rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 7px;vertical-align:top}
+th{position:sticky;top:0;background:#f3f6f8}
+ol,ul{padding-left:20px}.route-step{padding:2px 0}.quiet{color:var(--muted)}
+details summary{cursor:pointer;font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.graph-scroll{max-height:58vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cognitive decline networks</h1>
+  <p>Explore the fixed CT and TS module networks from Paper 1, including Caio’s unadjusted slope. Start at an outcome and follow the connected branches.</p>
+</header>
+<main>
+  <section class="panel" aria-label="Choose a network">
+    <div class="fields">
+      <label>Outcome<select id="outcome"></select></label>
+      <label>Donor set<select id="sample"></select></label>
+      <label>Module representation<select id="view"></select></label>
+      <label>Pathology nodes<select id="pathology"></select></label>
+      <label>Demographic roots<select id="demographics"></select></label>
+      <label>Cell signatures<select id="cells"></select></label>
+      <label>Screen at the outcome<select id="screen"></select></label>
+    </div>
+    <p id="model-info" class="secondary" aria-live="polite">Loading aggregate networks…</p>
+    <div class="fields controls">
+      <label>Edges<select id="basis">
+        <option value="map">Selected in the full-sample fit</option>
+        <option value="bootstrap">Bootstrap selection frequency</option>
+        <option value="inclusion">Full-sample inclusion weight</option>
+      </select></label>
+      <label id="min-label" hidden>Minimum support (%)<input id="min" type="number" min="1" max="100" value="20"></label>
+      <label id="direct-label" hidden>Minimum support for first hop (%)<input id="direct" type="number" min="1" max="100" placeholder="Same as other hops"></label>
+      <label>Traversal<select id="direction"><option value="undirected">Full undirected component</option><option value="ancestors">Directed ancestors only</option></select></label>
+      <label>Display<select id="extra"><option value="yes">Tree and additional links</option><option value="no">Tree only</option></select></label>
+      <label>Depth<select id="depth"><option value="all">All depths</option></select></label>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="panel canvas-panel" aria-label="Network graph">
+      <div class="toolbar"><button id="less" aria-label="Smaller graph labels">−</button><button id="more" aria-label="Larger graph labels">+</button><button id="download">Download displayed edges</button><span class="secondary" id="graph-info"></span></div>
+      <div class="graph-scroll" id="scroll"><canvas id="graph" aria-label="Network tree. Use the node selector for a text view."></canvas></div>
+      <div class="legend secondary" id="legend"></div>
+    </section>
+    <section class="panel" aria-label="Find nodes and inspect paths">
+      <h2>Path to a node</h2>
+      <label>Find a node<select id="node"></select></label>
+      <div id="route" aria-live="polite"></div>
+      <details style="margin-top:14px">
+        <summary>Direct outcome links</summary>
+        <div class="table-wrap" id="parents"></div>
+      </details>
+      <details style="margin-top:10px">
+        <summary>How to read the tree</summary>
+        <p class="secondary">The outcome is on the left. Each column adds one hop. Solid lines show one shortest route per node. Dashed lines retain other links in the displayed graph, including alternate routes. The route details retain the direction used when fitting the network.</p>
+        <p class="secondary">The undirected view also crosses edges against their fitted direction and can connect branches through a common child. Joint bootstrap support counts draws in which every edge of the route was selected in its fitted direction in the same draw. Read the routes as model connections. Causal and mediation claims require independent evidence.</p>
+        <p class="secondary">A node can have no route at the current settings. The undirected graph only traverses fitted eligible relationships. The full edge tables also include zero-frequency and screened-out candidates.</p>
+      </details>
+    </section>
+  </div>
+</main>
+<script id="aggregate" type="application/octet-stream">%%AGGREGATE_DATA%%</script>
+<script>'use strict';
+function networkComponent(root, edges, ancestors, depthLimit, strength) {
+  const adjacent = new Map();
+  for (const edge of edges) {
+    const [from,to] = edge;
+    if (!adjacent.has(to)) adjacent.set(to,[]);
+    adjacent.get(to).push([from,edge]);
+    if (!ancestors) {
+      if (!adjacent.has(from)) adjacent.set(from,[]);
+      adjacent.get(from).push([to,edge]);
+    }
+  }
+  const depth = new Map([[root,0]]);
+  const parent = new Map();
+  const queue = [root];
+  for (const node of queue) {
+    if (depth.get(node)>=depthLimit) continue;
+    const neighbors = (adjacent.get(node)||[]).slice().sort((a,b)=>strength(b[1])-strength(a[1])||a[0]-b[0]);
+    for (const [other,edge] of neighbors) {
+      if (depth.has(other)) continue;
+      depth.set(other,depth.get(node)+1);
+      parent.set(other,[node,edge]);
+      queue.push(other);
+    }
+  }
+  const visible = edges.filter(([from,to])=>depth.has(from)&&depth.has(to));
+  return {depth,parent,visible};
+}
+
+function routeFor(root, node, parents) {
+  if (node===root) return [];
+  if (!parents.has(node)) return null;
+  const route = [];
+  let current = node;
+  while (current!==root) {
+    const [next,edge] = parents.get(current);
+    route.push([current,next,edge]);
+    current = next;
+  }
+  return route.reverse();
+}
+
+function jointCount(route) {
+  if (!route.length) return null;
+  let mask = route.map(([, , edge])=>BigInt('0x'+edge[6])).reduce((a,b)=>a&b);
+  let count = 0;
+  while (mask) {
+    mask &= mask-1n;
+    count++;
+  }
+  return count;
+}
+
+if (typeof module !== 'undefined') module.exports = {networkComponent,routeFor,jointCount};
+
+async function launchExplorer() {
+  const bytes = Uint8Array.from(atob(document.getElementById('aggregate').textContent),c=>c.charCodeAt(0));
+  const unpacked = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const data = await new Response(unpacked).json();
+  const $ = id=>document.getElementById(id);
+  const label = id=>data.nodes[id].label;
+  const parse = v=>Number.isNaN(Number(v))?v:Number(v);
+  const colors = {outcome:'#b43149',CT:'#007e77',TS:'#3d68a1',cell:'#8d518b',pathology:'#985618',demographics:'#556879'};
+  const names = {outcome:'Outcome',CT:'CT module',TS:'TS module',cell:'Cell signature',pathology:'Pathology',demographics:'Demographics and study'};
+  const controls = ['outcome','sample','view','pathology','demographics','cells','screen'];
+  const preferred = [String(data.models[0].target),'Outcome-specific','Global PC1','Amyloid + tangles','true','true','All'];
+  let current, component, allEdges, pos, selected, font = 12;
+  function options(field, values, previous, text) {
+    const dropdown = $(field);
+    dropdown.replaceChildren(...values.map(value=>new Option(text(value),String(value))));
+    dropdown.value = values.map(String).includes(String(previous)) ? String(previous) : String(values[0]);
+    dropdown.disabled = values.length<=1;
+  }
+  function choose() {
+    let candidates = data.models;
+    controls.forEach((field,i)=>{
+      const before = $(field).value || preferred[i];
+      const key = field==='outcome'?'target':field;
+      const vals = [...new Set(candidates.map(row=>row[key]))];
+      const format = field==='outcome'?label:value=>{
+        if (key==='screen') return value==='All'?'All eligible module scores':`Top ${value} module scores in each fit`;
+        return value===true?'Included':value===false?'Excluded':value;
+      };
+      options(field,vals,before,format);
+      candidates = candidates.filter(row=>String(row[key])===$(field).value);
+    });
+    current = candidates[0];
+    const eligible = new Set(data.views[current.view]);
+    allEdges = [...(data.outcomeEdges[current.model]||[]),
+      ...(data.upstreamEdges[current.upstream]||[]).filter(([,to])=>
+        !['CT','TS'].includes(data.nodes[to].kind)||eligible.has(to))];
+    const nodes = new Set([current.target,...eligible]);
+    for (const [from,to] of allEdges) {
+      nodes.add(from);
+      nodes.add(to);
+    }
+    const previousNode = $('node').value;
+    options('node',[current.target,...[...nodes].filter(node=>node!==current.target)
+      .sort((a,b)=>label(a).localeCompare(label(b),undefined,{numeric:true}))],
+      nodes.has(Number(previousNode))?previousNode:current.target,label);
+    if (previousNode==='') $('node').value = String(current.target);
+    $('model-info').textContent = `${current.n} donors · ${current.n_ct_modules} CT and ${current.n_ts_modules} TS modules · ${current.n_ct_nodes+current.n_ts_nodes} module scores · exact outcome parent set repeated in ${current.exact_parent_set_n}/${current.N_boot} draws`;
+    renderParents();
+    update();
+    centerOn(pos.has(selected)?selected:current.target);
+  }
+
+  function strength(edge) {
+    if ($('basis').value==='inclusion') return edge[5]??0;
+    return edge[3]/current.N_boot + 0.000001*(edge[5]??0);
+  }
+
+  function activeEdges() {
+    const mode = $('basis').value;
+    const min = parse($('min').value)||20;
+    const direct = parse($('direct').value)||min;
+    $('min-label').hidden = $('direct-label').hidden = mode==='map';
+    return allEdges.filter(edge=>{
+      if (mode==='map') return edge[2]===1;
+      const limit = edge.slice(0,2).includes(current.target)?direct:min;
+      return mode==='inclusion' ? edge[5]!==null&&100*edge[5]>=limit : 100*edge[3]>=current.N_boot*limit;
+    });
+  }
+
+  function update() {
+    const active = activeEdges();
+    const directed = $('direction').value==='ancestors';
+    // Compute the full depth before applying any depth filter to the display.
+    const full = networkComponent(current.target,active,directed,Infinity,strength);
+    const deepest = Math.max(...full.depth.values());
+    const before = $('depth').value;
+    options('depth',['all',...Array.from({length:deepest},(_,i)=>i+1)],before,
+            value=>value==='all'?'All depths':`Through ${value} hop${value===1?'':'s'}`);
+    component = $('depth').value==='all'?full:networkComponent(current.target,active,directed,
+                                                                  Number($('depth').value),strength);
+    const extra = component.visible.length-component.parent.size;
+    const displayed = $('extra').value==='yes'?component.visible.length:component.parent.size;
+    $('graph-info').textContent = `${component.depth.size} connected nodes · ${displayed} displayed links · ${extra} additional links in the component`;
+    selected = Number($('node').value);
+    draw();
+    showRoute();
+  }
+
+  function draw() {
+    const graph = $('graph');
+    const groups = [];
+    for (const [node,depth] of component.depth) {
+      if (!groups[depth]) groups[depth] = [];
+      groups[depth].push(node);
+    }
+    const row = font*2.05;
+    const col = Math.max(215,font*18);
+    const width = Math.max($('scroll').clientWidth,col*groups.length+28);
+    const height = Math.max(360,28+Math.max(...groups.map(g=>g.length))*row);
+    graph.width = width;
+    graph.height = height;
+    const ctx = graph.getContext('2d');
+    pos = new Map();
+    groups.forEach((group,depth)=>group.forEach((node,i)=>
+      pos.set(node,[23+depth*col,(height-group.length*row)/2+row*(i+.5)])));
+    ctx.textBaseline = 'middle';
+    const selectedPath = new Set((routeFor(current.target,selected,component.parent)||[]).map(step=>step[2]));
+    const tree = new Set([...component.parent.values()].map(([,edge])=>edge));
+    const drawEdge = edge=>{
+      const isTree=tree.has(edge), isFocus=selectedPath.has(edge);
+      if (!isTree&&$('extra').value==='no') return;
+      const [a,b] = edge.slice(0,2).map(k=>pos.get(k));
+      const mid = (a[0]+b[0])/2;
+      ctx.beginPath();
+      ctx.setLineDash(isTree?[ ]:[4,5]);
+      ctx.lineWidth = isFocus?2.7:isTree?1.4:1;
+      ctx.strokeStyle = isFocus?'#ac3350':isTree?'#8197a8':'#c2ccd4';
+      ctx.moveTo(a[0],a[1]);
+      if (a[0]===b[0]) ctx.bezierCurveTo(a[0]-17,a[1],a[0]-17,b[1],b[0],b[1]);
+      else ctx.bezierCurveTo(mid,a[1],mid,b[1],b[0],b[1]);
+      ctx.stroke();
+    };
+    ctx.font = `600 ${font}px system-ui`;
+    ctx.fillStyle = '#4d6173';
+    groups.forEach((_,depth)=>ctx.fillText(depth?`${depth} hop${depth===1?'':'s'}`:'Outcome',23+depth*col,14));
+    component.visible.filter(edge=>!tree.has(edge)).forEach(drawEdge);
+    component.visible.filter(edge=>tree.has(edge)).forEach(drawEdge);
+    for (const [node,[x,y]] of pos) {
+      const t = label(node), root = node===current.target, focused = node===selected;
+      ctx.font = `${root||focused?700:500} ${font}px system-ui`;
+      const textWidth = ctx.measureText(t).width;
+      ctx.fillStyle = root||focused?'#fce9ee':'#fcfdfe';
+      ctx.fillRect(x+6,y-font*.76,Math.min(textWidth+10,col-21),font*1.5);
+      ctx.beginPath();
+      ctx.arc(x,y,root?6:5,0,Math.PI*2);
+      ctx.fillStyle = root?colors.outcome:colors[data.nodes[node].kind];
+      ctx.fill();
+      ctx.fillStyle = '#213543';
+      ctx.fillText(t,x+10,y,col-26);
+    }
+  }
+
+  function textElement(tag,value,className='') {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    el.className = className;
+    return el;
+  }
+
+  function showRoute() {
+    const pane = $('route');
+    pane.replaceChildren();
+    pane.append(textElement('h3',label(selected)));
+    const find = data.nodes[selected];
+    if (find.genes) pane.append(textElement('p',`${find.genes} gene-region features`,'secondary'));
+    const route = routeFor(current.target,selected,component.parent);
+    if (route===null) {
+      pane.append(textElement('p','This node has no route in the graph at the current settings.','secondary'));
+      return;
+    }
+    if (!route.length) {
+      pane.append(textElement('p','Select a node to see the route from the outcome and its bootstrap support.','secondary'));
+      return;
+    }
+    pane.append(textElement('p',`${route.length} hop${route.length===1?'':'s'} · all links selected together in ${jointCount(route)}/${current.N_boot} draws`));
+    const steps = document.createElement('ol');
+    for (const [, , edge] of route) {
+      const p = edge[5]===null?'outside the observed screen':`${(100*edge[5]).toFixed(1)}% inclusion`;
+      steps.append(textElement('li',`${label(edge[0])} → ${label(edge[1])} · ${edge[3]}/${current.N_boot} draws · ${p}`,'route-step'));
+    }
+    pane.append(steps);
+  }
+
+  function renderParents() {
+    const table = document.createElement('table');
+    const head = table.createTHead().insertRow();
+    for (const h of ['Parent candidate','MAP','Observed inclusion','Bootstrap']) head.append(textElement('th',h));
+    const body = table.createTBody();
+    const entries = (data.outcomeEdges[current.model]||[]).slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]||(b[5]??0)-(a[5]??0));
+    for (const [source,,map,n,eligible,inc] of entries) {
+      const r = body.insertRow();
+      [label(source), map?'Yes':'',inc===null?'Outside screen':`${(100*inc).toFixed(1)}%`,
+        `${n}/${current.N_boot} selected · ${eligible}/${current.N_boot} eligible`]
+        .forEach(value=>r.append(textElement('td',value)));
+    }
+    $('parents').replaceChildren(table);
+  }
+
+  function locateNode() {
+    selected = Number($('node').value);
+    draw();
+    showRoute();
+    centerOn(selected);
+  }
+
+  function centerOn(node) {
+    if (!pos.has(node)) return;
+    const [x,y] = pos.get(node), scroll = $('scroll');
+    scroll.scrollTo({left:Math.max(0,x-scroll.clientWidth*.35),top:Math.max(0,y-scroll.clientHeight*.5)});
+  }
+
+  $('graph').addEventListener('click',event=>{
+    const box = $('graph').getBoundingClientRect();
+    const x = event.clientX-box.left, y = event.clientY-box.top;
+    for (const [node,[left,top]] of pos) {
+      if (x>=left-7&&x<=left+font*18-14&&Math.abs(y-top)<=font*.85) {
+        $('node').value = String(node);
+        selected = node;
+        draw();
+        showRoute();
+        break;
+      }
+    }
+  });
+  $('download').addEventListener('click',()=>{
+    const tree = new Set([...component.parent.values()].map(([,edge])=>edge));
+    const tsv = ['source\ttarget\ttree_link\tselected_in_MAP\tbootstrap_selected_n\tbootstrap_eligible_n\tobserved_inclusion'];
+    for (const edge of component.visible) {
+      const [a,b,m,f,e,inc] = edge;
+      if (tree.has(edge)||$('extra').value==='yes') tsv.push([data.nodes[a].id,data.nodes[b].id,+tree.has(edge),m,f,e,inc??'NA'].join('\t'));
+    }
+    const url=URL.createObjectURL(new Blob([tsv.join('\n')+'\n'],{type:'text/tab-separated-values'}));
+    const download=document.createElement('a');
+    download.href=url;
+    download.download=`${data.nodes[current.target].id}_${current.model}_displayed_edges.tsv`;
+    download.click();
+    setTimeout(()=>URL.revokeObjectURL(url),800);
+  });
+  controls.forEach(id=>$(id).addEventListener('change',choose));
+  ['basis','min','direct','direction','extra','depth'].forEach(id=>$(id).addEventListener('change',update));
+  $('node').addEventListener('change',locateNode);
+  $('more').addEventListener('click',()=>{font=Math.min(font+2,22);draw()});
+  $('less').addEventListener('click',()=>{font=Math.max(font-2,10);draw()});
+  Object.entries(colors).forEach(([type,color])=>{
+    const content=textElement('span',names[type]);
+    const swatch=textElement('i','','swatch');
+    swatch.style.background=color;
+    content.prepend(swatch);
+    $('legend').append(content);
+  });
+  choose();
+}
+
+if (typeof document !== 'undefined') launchExplorer().catch(error=>{
+  document.getElementById('model-info').textContent = 'The network data could not be loaded. Open this file in a current Chrome, Firefox or Edge browser.';
+  console.error(error);
+});
+</script>
+</body>
+</html>

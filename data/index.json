@@ -30,6 +30,12 @@
       "label": "Paper 1 \u00b7 ROSMAP Bayesian networks",
       "manifest": "datasets/paper1_rosmap_bn/manifest.json",
       "kind": "paper1_bn"
+    },
+    {
+      "slug": "paper1_caio_bn",
+      "label": "Paper 1 \u00b7 Caio cognitive decline networks",
+      "manifest": "datasets/paper1_caio_bn/manifest.json",
+      "kind": "paper1_caio_bn"
     }
   ],
   "target_annotations": {

@@ -1572,9 +1572,16 @@ def main() -> None:
     dataset_options = {item["label"]: item for item in index["datasets"]}
     with st.sidebar:
         st.title("CINDERellA")
-        dataset_label = st.selectbox("Results folder", list(dataset_options))
+        requested = st.query_params.get("results")
+        default = next((i for i, item in enumerate(dataset_options.values()) if item["slug"] == requested), 0)
+        dataset_label = st.selectbox("Results folder", list(dataset_options), index=default)
     entry = dataset_options[dataset_label]
     manifest = load_manifest(entry["manifest"])
+    if entry.get("kind") == "paper1_caio_bn":
+        from caio_network_view import run_caio_view
+
+        run_caio_view((DATA_ROOT / entry["manifest"]).parent, manifest)
+        return
     if entry.get("kind") == "paper1_bn":
         renderer_mtime = (APP_ROOT / "paper1_network_view.py").stat().st_mtime_ns
         load_paper1_renderer(renderer_mtime)(manifest,load_tsv)

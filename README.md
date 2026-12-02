@@ -53,3 +53,15 @@ With a module selected, **Compare this module across outcomes** lists the config
 Under **Demographic-adjusted cognitive decline**, select **Demographics · regional cells · amyloid and tangles**. All four configurations use the same 276 matched donors and include age at baseline, sex, education and ROS/MAP study as roots. Amyloid and tangles can feed the regional cell signatures and the modules. AC, DLPFC and PCG each contribute six bulk expression signatures. The global and regional module options use a cap of three parents per node. The regional sensitivity uses marker signatures with overlaps removed.
 
 The default graph follows the parents selected in the fitted configuration. **Include tested outcome candidates** and **Upstream links** show alternatives. **Bootstrap support for paths** counts donor resamples where all the edges in a saved full-sample path were selected together. These are directed statistical models under a predefined order.
+
+### Paper 1 Caio cognitive decline networks
+
+Choose **Paper 1 · Caio cognitive decline networks** in **Results folder**. The page opens on the unadjusted cognitive slope (`slope_ref`). Use the explorer to change the donor set, module representation and included node groups, or to view the full undirected component and the fitted directions and joint bootstrap support for a selected route.
+
+The dataset is packaged from the verified aggregate-only standalone explorer:
+
+```bash
+python scripts/prepare_caio_networks.py /path/to/Caio_Cognition_Network_Explorer.html
+```
+
+The manifest records the source hash, counts and checksums of compressed data blocks. The package contains aggregate configuration and edge data. The original input phenotypes and donor-level expression stay in the analysis project.
