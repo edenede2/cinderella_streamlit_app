@@ -47,3 +47,9 @@ The original snapshot generator keeps the Paper 1 entry when its manifest is pre
 Under **Demographic-adjusted cognitive decline**, select **Global PC1 · all 125 CT modules**. This analysis keeps every eligible archived CT PC1 in competition on the same 415 donors, with a cap of three direct parents. The two configurations differ in whether amyloid and tangles are eligible. The model uses the same rank-normal transform and paired 500 donor draws as the previous E2 comparison, with the full panel fixed in every draw. **Global PC1 · all 153 eligible modules (CT and TS)** adds the 28 tissue-specific modules from the same discovery partition. Turn on **Include tested outcome candidates** to display every tested module edge.
 
 With a module selected, **Compare this module across outcomes** lists the configurations that tested the module for any outcome, with selection status and support.
+
+### Demographic, regional cell-signature and pathology nodes
+
+Under **Demographic-adjusted cognitive decline**, select **Demographics · regional cells · amyloid and tangles**. All four configurations use the same 276 matched donors and include age at baseline, sex, education and ROS/MAP study as roots. Amyloid and tangles can feed the regional cell signatures and the modules. AC, DLPFC and PCG each contribute six bulk expression signatures. The global and regional module options use a cap of three parents per node. The regional sensitivity uses marker signatures with overlaps removed.
+
+The default graph follows the parents selected in the fitted configuration. **Include tested outcome candidates** and **Upstream links** show alternatives. **Bootstrap support for paths** counts donor resamples where all the edges in a saved full-sample path were selected together. These are directed statistical models under a predefined order.

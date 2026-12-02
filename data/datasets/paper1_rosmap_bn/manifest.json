@@ -4,7 +4,8 @@
   "models": "datasets/paper1_rosmap_bn/models.tsv",
   "edges": "datasets/paper1_rosmap_bn/edges.tsv.gz",
   "upstream": "datasets/paper1_rosmap_bn/upstream.tsv.gz",
-  "n_upstream_evidence": 7512,
+  "paths": "datasets/paper1_rosmap_bn/paths.tsv",
+  "n_upstream_evidence": 15680,
   "source_checksums": {
     "paper1/20261129_regional_bn_quality_figures/tables/figure_panels.tsv": "7ef4ba2dbdc329f0c06d08fde9d2897bc5bbdf75f51cae2bcffd9afb357ebfc8",
     "paper1/20261129_regional_bn_quality_figures/tables/figure_edges.tsv": "a0c4f65e95d4f7d547bab556179e64ea4a644881992339cbeebe6c238eada7dd",
@@ -26,8 +27,11 @@
     "paper1/20261122_sfn_integrated/data/at/all_model_manifest.tsv": "2f71c631192c71be078df9c4f24c892a32e1d01dc258f70999fd2167da03f17e",
     "paper1/20261122_sfn_integrated/data/at/capacity_matched_model_summary.tsv": "44c8fe2af83d6127d716fae8f0745e145bdeb35b694349457113238450bed866",
     "paper1/20261202_all_ct_global_pc1_decline/tables/network_models.tsv": "f5110058e0984260bc4f738ffd1ebacaa211e5d2f24c5567b046d07bb7a5d8c4",
-    "paper1/20261202_all_ct_global_pc1_decline/tables/network_nodes.tsv": "00f92a45d2dda382e881b778963fd7a542519f96dede27f3d31e9fe9102f41d5"
+    "paper1/20261202_all_ct_global_pc1_decline/tables/network_nodes.tsv": "00f92a45d2dda382e881b778963fd7a542519f96dede27f3d31e9fe9102f41d5",
+    "paper1/20261202_layered_demographics_decline/tables/network_models.tsv": "a7836f6fe1d2955f1b1906528c5735afb04c13d06aced9f407724932218cf92e",
+    "paper1/20261202_layered_demographics_decline/tables/network_edges.tsv": "73a1cd4135fc7156d293052ba37d7a67f136939d197b591a3d1be531521534e6",
+    "paper1/20261202_layered_demographics_decline/tables/network_paths.tsv": "27bb7695e263e9957512e15486aeb6198841e406027993f58033229a8ba424a5"
   },
-  "n_models": 596,
-  "n_edges": 36424
+  "n_models": 600,
+  "n_edges": 36871
 }

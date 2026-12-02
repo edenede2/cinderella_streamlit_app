@@ -27,9 +27,14 @@ CELL_LABELS = {
     "ast":"Astrocytes", "mic":"Microglia", "neu":"Neurons",
     "end":"Endothelium", "oli":"Oligodendrocytes", "opc":"Oligodendrocyte precursors",
 }
+DEMOGRAPHIC_LABELS = {
+    "Demo:age":"Age at baseline", "Demo:sex":"Sex", "Demo:education":"Education (years)",
+    "Demo:study":"Study (ROS / MAP)",
+}
 REGIONS = {"AC","DLPFC","PCG"}
 STYLES = {
     "Target": ("#1E2747","diamond",24),
+    "Demographic / study": ("#325F96","triangle-up",19),
     "Pathology": ("#B45A35","square",17),
     "Cell signature": ("#745894","hexagon",19),
     "Module": ("#1C7776","circle",17),
@@ -40,6 +45,8 @@ STYLES = {
 def node_label(node: str) -> str:
     if node in OUTCOMES:
         return OUTCOMES[node]
+    if node in DEMOGRAPHIC_LABELS:
+        return DEMOGRAPHIC_LABELS[node]
     parts = node.split(":")
     if parts[0] in ("Cell","CellDisjoint"):
         _,region,cell = parts
@@ -59,6 +66,8 @@ def node_label(node: str) -> str:
 def node_kind(node, target):
     if node == target:
         return "Target"
+    if node in DEMOGRAPHIC_LABELS:
+        return "Demographic / study"
     if node in OUTCOMES:
         return "Pathology"
     if node.startswith(("Cell:", "CellDisjoint:")):
@@ -254,7 +263,7 @@ def inspect_module(view, choices, outcome_rows, upstream):
         st.dataframe(edge_table(direct)[["Source","Inclusion","Bootstrap","Selected"]],
                      use_container_width=True,hide_index=True)
     incoming = upstream.loc[upstream.target.isin(choices)].copy()
-    st.markdown("**Pathology and cell signatures tested as parents of the module**")
+    st.markdown("**Candidate parents tested for the module**")
     if incoming.empty:
         st.info("No upstream fit was saved for this score in this configuration.")
         return
@@ -281,6 +290,31 @@ def compare_module_across_outcomes(focus, edges, models):
                    "Selection refers to the best-fitting parent set in that particular configuration.")
         st.dataframe(table[["Outcome","Score","Analysis","Configuration","Donors","Selected",
                             "Inclusion","Bootstrap"]],use_container_width=True,hide_index=True)
+
+
+def show_joint_paths(saved, view, choices):
+    if saved.empty:
+        return
+    saved = saved.assign(nodes=saved.route.str.split(";"))
+    if choices:
+        saved = saved.loc[saved.nodes.map(lambda nodes: bool(choices.intersection(nodes)))]
+    if saved.empty:
+        return
+    display = []
+    for row in saved.sort_values("joint_MAP_frequency",ascending=False).itertuples(index=False):
+        states = [(node,row.length-i) for i,node in enumerate(row.nodes)]
+        is_visible = all(view.paths.has_edge(*pair) for pair in zip(states,states[1:]))
+        display.append({
+            "Path": " → ".join(map(node_label,row.nodes)),
+            "Hops":row.length,
+            "Selected together":f"{round(row.joint_MAP_frequency*row.bootstrap_draws)} of {row.bootstrap_draws}",
+            "Shown":"Yes" if is_visible else "No",
+        })
+    with st.expander("Bootstrap support for paths"):
+        st.caption("Each row was present in the best-fitting ordered graph on the full sample. "
+                   "Support counts resamples in which all arrows on that path were selected together. "
+                   "The rates describe this model with its specified ordering.")
+        st.dataframe(pd.DataFrame(display),use_container_width=True,hide_index=True)
 
 
 def run_paper1_view(manifest, load_tsv):
@@ -349,16 +383,16 @@ def run_paper1_view(manifest, load_tsv):
                                            ["Archived display","All selected","All tested"],
                                            index=1 if focus else 0,
                                            key=f"p1_upstream_{model_id}_{focus}")
-    graph_edges = combine_evidence(archived,candidates,local_mode)
-    if not show_all:
-        graph_edges = graph_edges.loc[graph_edges.selected]
+    visible_archive = archived if show_all else archived.loc[archived.kind.ne("outcome") | archived.selected]
+    graph_edges = combine_evidence(visible_archive,candidates,local_mode)
     limit = depth_limit(graph_edges,outcome)
     st.caption(f"Longest available route to this outcome: {limit} {'hop' if limit==1 else 'hops'}. "
                "Pathology roots and saved upstream fits set the limit. "
                "Use the upstream menu to check whether this configuration has additional tested connections.")
     depth = 0
     if limit:
-        depth = st.slider("Distance to target (hops)",0,limit,min(2,limit),
+        default_depth = min(4 if str(model.upstream_id).startswith("demographics|") else 2,limit)
+        depth = st.slider("Distance to target (hops)",0,limit,default_depth,
                           key=f"p1_depth_{model_id}_{focus}_{limit}")
     thresholds = {}
     if depth:
@@ -393,6 +427,9 @@ def run_paper1_view(manifest, load_tsv):
     if focus:
         inspect_module(view,choices,direct,candidates)
         compare_module_across_outcomes(focus,edges,model_catalog)
+    if "paths" in manifest and str(model.upstream_id).startswith("demographics|"):
+        saved_paths = load_tsv(manifest["paths"])
+        show_joint_paths(saved_paths.loc[saved_paths.model_id.eq(model_id)],view,choices)
     with st.expander("Source and interpretation"):
         st.code(model.source,language=None)
         st.write(

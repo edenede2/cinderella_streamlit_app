@@ -19,6 +19,8 @@ QUALITY = "20261129_regional_bn_quality_figures/tables"
 ENTROPY = "20261129_high_entropy_ct_networks/tables"
 HISTORICAL = "20261122_sfn_integrated/tables"
 ALL_CT = "20261202_all_ct_global_pc1_decline/tables"
+DEMO_RESULT = "20261202_layered_demographics_decline/tables"
+LAYERED_DEMO = "Demographics · regional cells · amyloid and tangles"
 FULL_PANEL = "Global PC1 · all 125 CT modules"
 FULL_JOINT_PANEL = "Global PC1 · all 153 eligible modules (CT and TS)"
 FIGURES = "Published figures (N1–N4)"
@@ -244,11 +246,46 @@ def export(project: Path, app: Path) -> dict:
                   f"paper1/{ALL_CT}/network_models.tsv",row.MAP)
         add_direct(id_,row.target,all_ct_nodes.get_group((row.panel,row.condition)))
 
+    layered = read(DEMO_RESULT, "network_models")
+    layered_edges = read(DEMO_RESULT, "network_edges")
+    if layered_edges.target.str.startswith("Demo:").any():
+        raise ValueError("Demographic and study nodes must be roots")
+    roots_per_fit = layered_edges.loc[layered_edges.source.str.startswith("Demo:")].groupby("key").source.nunique()
+    if not layered.set_index("key").n_demographic.eq(roots_per_fit).all():
+        raise ValueError("Demographic roots do not match the model manifest")
+    layered_routes = read(DEMO_RESULT, "network_paths")
+    demo_model_ids = {}
+    for row in layered.itertuples(index=False):
+        id_ = add(LAYERED_DEMO,row.target,f"{row.view} · {row.cell_mode}",row.view,
+                  "Amyloid and tangles eligible","Baseline age, sex, education and study as roots",
+                  row.cell_mode,row.n,row.cap,row.MAP_weight,row.exact_MAP_recurrence,row.bootstrap_draws,
+                  "Demographic and study nodes have only outgoing arrows. They may feed pathology, "
+                  "cell signatures, modules or decline. The regional signatures summarize bulk expression.",
+                  f"paper1/{DEMO_RESULT}/network_models.tsv",row.MAP)
+        demo_model_ids[row.key] = id_
+        details = layered_edges.loc[layered_edges.key.eq(row.key)]
+        directly = details.loc[details.target.eq(row.target)].rename(columns={"source":"node"})
+        add_direct(id_,row.target,directly)
+        upstream_rows = details.loc[details.target.ne(row.target)].rename(columns={"source":"parent"})
+        add_upstream(id_,row.MAP.split(";") if row.MAP else [],upstream_rows)
+    demo_upstream = layered_edges.loc[layered_edges.target_type.ne("outcome")].copy()
+    demo_upstream["evidence_id"] = "demographics|"+demo_upstream.key.map(demo_model_ids)
+    demo_upstream["kind"] = "upstream"
+    demo_upstream = demo_upstream.rename(columns={"MAP":"selected","MAP_frequency":"bootstrap_frequency"})
+    demo_paths = layered_routes.assign(model_id=layered_routes.key.map(demo_model_ids))[
+        ["model_id","route","length","joint_MAP_frequency","bootstrap_draws"]]
+    if demo_paths.model_id.isna().any() or not demo_paths.joint_MAP_frequency.between(0,1).all():
+        raise ValueError("Invalid demographic path recurrence")
     model_table = pd.DataFrame(models)
     edge_table = pd.DataFrame(edges, columns=EDGE_COLS)
-    upstream = pack_upstream(q_links.obj, high_links.obj)
+    upstream_columns = ["evidence_id",*EDGE_COLS[1:]]
+    upstream = pd.concat([pack_upstream(q_links.obj,high_links.obj),demo_upstream[upstream_columns]],
+                         ignore_index=True)
     evidence_ids = set(upstream.evidence_id)
-    model_table["upstream_id"] = [upstream_id(model) for model in model_table.itertuples(index=False)]
+    model_table["upstream_id"] = [
+        "demographics|"+model.model_id if model.family==LAYERED_DEMO else upstream_id(model)
+        for model in model_table.itertuples(index=False)
+    ]
     model_table.loc[~model_table.upstream_id.isin(evidence_ids),"upstream_id"] = ""
     checked = validate(model_table, edge_table)
     if upstream.duplicated(["evidence_id","source","target"]).any():
@@ -269,8 +306,10 @@ def export(project: Path, app: Path) -> dict:
     for filename, table in [("edges.tsv.gz",edge_table),("upstream.tsv.gz",upstream)]:
         table.to_csv(dest/filename,sep="\t",index=False,lineterminator="\n",
                      compression={"method":"gzip","mtime":0})
+    demo_paths.to_csv(dest/"paths.tsv",sep="\t",index=False,lineterminator="\n")
     manifest = dict(slug=SLUG, label=LABEL, models=f"datasets/{SLUG}/models.tsv",
                     edges=f"datasets/{SLUG}/edges.tsv.gz", upstream=f"datasets/{SLUG}/upstream.tsv.gz",
+                    paths=f"datasets/{SLUG}/paths.tsv",
                     n_upstream_evidence=len(upstream), source_checksums=sources, **checked)
     (data/MANIFEST).write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
     path = data / "index.json"

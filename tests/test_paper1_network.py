@@ -132,3 +132,18 @@ class Paper1AppTest(unittest.TestCase):
         comparison = app.dataframe[-1].value
         self.assertIn("Global PC1 · all 125 CT modules",set(comparison.Analysis))
         self.assertIn("Demographic-adjusted cognitive decline",set(comparison.Outcome))
+
+    def test_demographics_cells_and_pathology_network(self):
+        app = self.open_paper1()
+        widget(app,"selectbox","Analysis").select("Demographics · regional cells · amyloid and tangles").run()
+        self.assertFalse(app.exception)
+        direct = app.dataframe[0].value
+        self.assertEqual(set(direct.loc[direct.Hops.eq("1"),"Source"]),
+                         {"Age at baseline","Tangles","M1918"})
+        self.assertTrue(direct.Source.str.startswith("Astrocytes").any())
+        paths = app.dataframe[1].value
+        joint = paths.loc[paths.Path.str.contains("Age at baseline → Tangles"),"Selected together"]
+        self.assertEqual(joint.item(),"50 of 100")
+        widget(app,"selectbox","Upstream links").select("All tested").run()
+        self.assertEqual(widget(app,"slider","Distance to target (hops)").max,4)
+        self.assertFalse(app.exception)
