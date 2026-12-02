@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from prepare_paper1_bn import paper1_index_entry
+
 
 EDEN = Path("/media/psylab-6028/DATA/Eden")
 APP_ROOT = EDEN / "cinderella_streamlit_app"
@@ -350,7 +352,7 @@ def main() -> None:
                 "manifest": str((DATA_ROOT / "datasets" / item["slug"] / "manifest.json").relative_to(DATA_ROOT)),
             }
             for item in manifests
-        ],
+        ] + paper1_index_entry(DATA_ROOT),
         "target_annotations": {
             "genes": "target_annotations/gene_target_annotations_compact.tsv",
             "modules": "target_annotations/module_target_summary_level4.tsv",

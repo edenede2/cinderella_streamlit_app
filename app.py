@@ -12,6 +12,8 @@ import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
+from paper1_network_view import run_paper1_view
+
 
 APP_ROOT = Path(__file__).parent
 DATA_ROOT = APP_ROOT / "data"
@@ -79,12 +81,10 @@ TISSUE_PALETTE = [
 st.set_page_config(page_title="CINDERellA Results", layout="wide")
 
 
-@st.cache_data(show_spinner=False)
 def load_index() -> dict:
     return json.loads((DATA_ROOT / "index.json").read_text(encoding="utf-8"))
 
 
-@st.cache_data(show_spinner=False)
 def load_manifest(path: str) -> dict:
     return json.loads((DATA_ROOT / path).read_text(encoding="utf-8"))
 
@@ -1562,18 +1562,23 @@ def main() -> None:
         return
 
     index = load_index()
-    gene_ann = load_gene_annotations(index["target_annotations"]["genes"])
-
     dataset_options = {item["label"]: item for item in index["datasets"]}
     with st.sidebar:
         st.title("CINDERellA")
         dataset_label = st.selectbox("Results folder", list(dataset_options))
+    entry = dataset_options[dataset_label]
+    manifest = load_manifest(entry["manifest"])
+    if entry.get("kind") == "paper1_bn":
+        run_paper1_view(manifest, load_tsv)
+        return
+
+    with st.sidebar:
         view = st.radio("Result level", ["Module-level", "Gene-level"], horizontal=False)
         category_label = st.selectbox("Therapeutic annotation to color", list(THERAPEUTIC_CATEGORIES))
         category_key = THERAPEUTIC_CATEGORIES[category_label]
         ad_threshold = st.slider("Open Targets AD score threshold", 0.0, 1.0, 0.05, 0.005)
 
-    manifest = load_manifest(dataset_options[dataset_label]["manifest"])
+    gene_ann = load_gene_annotations(index["target_annotations"]["genes"])
     module_ann = load_module_annotations(manifest, index)
 
     st.title("CINDERellA Bayesian Network Results")

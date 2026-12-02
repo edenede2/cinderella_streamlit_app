@@ -1,0 +1,29 @@
+{
+  "slug": "paper1_rosmap_bn",
+  "label": "Paper 1 \u00b7 ROSMAP Bayesian networks",
+  "models": "datasets/paper1_rosmap_bn/models.tsv",
+  "edges": "datasets/paper1_rosmap_bn/edges.tsv.gz",
+  "source_checksums": {
+    "paper1/20261129_regional_bn_quality_figures/tables/figure_panels.tsv": "7ef4ba2dbdc329f0c06d08fde9d2897bc5bbdf75f51cae2bcffd9afb357ebfc8",
+    "paper1/20261129_regional_bn_quality_figures/tables/figure_edges.tsv": "a0c4f65e95d4f7d547bab556179e64ea4a644881992339cbeebe6c238eada7dd",
+    "paper1/20261129_regional_bn_quality_figures/tables/refit_models.tsv": "0b79d23e6edf2bccf3eea1c38cd1c2f2f09f36fcc91429116a983b4237644487",
+    "paper1/20261129_regional_bn_quality_figures/tables/refit_nodes.tsv": "9802fc3e8bcd90ff5ec0febafea510b8f26fa3a869c80cec53243858ef4c012a",
+    "paper1/20261129_regional_bn_quality_figures/tables/ordered_upstream_links.tsv": "9f1364f57fb138573f2c3ea0ae39835007228fdde5be8c6c17ec1e62253140f7",
+    "paper1/20261129_high_entropy_ct_networks/tables/network_models.tsv": "89bfa13e413ead1fd459d8b78f9beb175e355d573faca4627db845b09000d2c9",
+    "paper1/20261129_high_entropy_ct_networks/tables/network_nodes.tsv": "79bd91ab8cd21c2b689dec901a8a39700fb93e76ab151dc42a2b76f6cb13f816",
+    "paper1/20261129_high_entropy_ct_networks/tables/network_bootstrap_nodes.tsv": "7fc6b8e79fe4adbda596dde67b1d6f421d35fbafdadd7c5f8fe8a90df0876b25",
+    "paper1/20261129_high_entropy_ct_networks/tables/network_bootstrap_exact_sets.tsv": "5a4a767fd9162a48e2c99092f6eceeea6945a2674352fb789eb57a7419063eb5",
+    "paper1/20261129_high_entropy_ct_networks/tables/layered_upstream_edges.tsv": "df487eb040caeabb5fff017661c3d645dfa71a1db23c4988099b894c14394845",
+    "paper1/20261122_sfn_integrated/tables/cognitive_driver_model_fits.tsv": "52f95c96b27b20ba7b84ce055dbeae2621137eb9d5244ab72c32196e661515da",
+    "paper1/20261122_sfn_integrated/tables/cognitive_driver_all_candidates.tsv": "b1bfae006921818f6ea11f2b601935e945901db30072b5533a4785fda1f0bf62",
+    "paper1/20261122_sfn_integrated/data/at/observed_all_candidate_inclusion.tsv": "67cb8f04391e8982b0c434afd32ef69f9fbdbecf8a4a0080ae46c13917cc4b93",
+    "paper1/20261122_sfn_integrated/data/at/all_candidate_bootstrap_summary.tsv": "a01c95a9c0843b2baccf424d6078c41fcf06480e022a38c57d45467cad70b7a0",
+    "paper1/20261122_sfn_integrated/data/at/capacity_matched_node_inclusion.tsv": "0adb7e65a4c45c45be3ad1860b3408c0bd5d3e9e51a76db74acbb8a9e2effdc1",
+    "paper1/20261122_sfn_integrated/data/rank/exact_cognitive_model_summary_ABC.tsv": "bc53861539f66a49eb2f8b0fec0701a9f0e403aa1f39732340dbaa8dfe0591f8",
+    "paper1/20261118_rank_sensitivity/tables/cognitive_bootstrap_summary_ABC.tsv": "b4fa3a56d63627371d3277cb9cabe1aa6e6e687c9fea90bc4bfe976d74a82c61",
+    "paper1/20261122_sfn_integrated/data/at/all_model_manifest.tsv": "2f71c631192c71be078df9c4f24c892a32e1d01dc258f70999fd2167da03f17e",
+    "paper1/20261122_sfn_integrated/data/at/capacity_matched_model_summary.tsv": "44c8fe2af83d6127d716fae8f0745e145bdeb35b694349457113238450bed866"
+  },
+  "n_models": 592,
+  "n_edges": 35864
+}
