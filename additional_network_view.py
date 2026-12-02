@@ -31,14 +31,14 @@ def build_document(directory: Path, manifest: dict, target: dict) -> str:
     return (directory/manifest['viewer']).read_text().replace('%%AGGREGATE_DATA%%',packed)
 
 
-def run_caio_view(directory: Path, manifest: dict) -> None:
+def run_additional_view(directory: Path, manifest: dict) -> None:
     by_label = {target['label']:target for target in manifest['targets']}
     requested = st.query_params.get('outcome','slope_ref')
     default = next((i for i,target in enumerate(by_label.values()) if target['id']==requested),0)
-    st.title('Paper 1 · Caio cognitive decline networks')
+    st.title(manifest['label'])
     st.caption(f"{manifest['n_models']:,} fitted networks across {len(by_label)} outcomes. The graph shows aggregate network results.")
     with st.sidebar:
-        outcome = st.selectbox('Outcome',list(by_label),index=default,key='caio_outcome')
+        outcome = st.selectbox('Outcome',list(by_label),index=default,key='additional_outcome')
     target = by_label[outcome]
     st.caption(f"{target['n_models']:,} network configurations for {outcome}.")
     with st.spinner('Loading the network explorer…'):

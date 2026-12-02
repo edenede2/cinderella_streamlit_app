@@ -9,8 +9,17 @@ import json
 from pathlib import Path
 import re
 
-DATASET = Path(__file__).resolve().parents[1] / 'data/datasets/paper1_caio_bn'
+DATASET = Path(__file__).resolve().parents[1] / 'data/datasets/paper1_additional_bn'
 PART_BYTES = 640 * 1024
+LABEL = 'Additional results · 2026-12-02'
+OUTCOME_LABELS = {
+    'slope_ref': 'Unadjusted cognitive decline (slope_ref)',
+    'LME_slope_last5': 'LME slope · last5',
+    'LME_slope_last7': 'LME slope · last7',
+    'LME_slope_last9': 'LME slope · last9',
+    'slope_resid': 'Residual slope component',
+    'slope_path': 'Pathology slope component',
+}
 OUTCOMES = {
     'slope_ref', 'cogn_global', 'cogng_demog_slope', 'cogng_path_slope', 'slope_resid', 'slope_path',
     'LME_slope_last5', 'LME_slope_last7', 'LME_slope_last9', 'amylsqrt_est_8reg', 'tangsqrt_est_8reg', 'gpath',
@@ -63,7 +72,15 @@ def prepare(source, dest):
     assert not re.search(r'<script[^>]+\bsrc=|<link[^>]+\bhref=',html,re.I)
     template = html[:match.start(2)]+'%%AGGREGATE_DATA%%'+html[match.end(2):]
     dest.mkdir(parents=True,exist_ok=True)
+    template = re.sub(r'<title>[^<]*</title>', f'<title>{LABEL}</title>', template, count=1)
+    template = re.sub(r'<h1>[^<]*</h1>', f'<h1>{LABEL}</h1>', template, count=1)
+    template = re.sub(r'(<h1>[^<]*</h1>\s*)<p>[^<]*</p>',
+                      r'\1<p>Explore the CT and TS module networks and their connections to each outcome.</p>',
+                      template, count=1)
     (dest/'viewer.html').write_text(template)
+    for node in data['nodes']:
+        if node['id'] in OUTCOME_LABELS:
+            node['label'] = OUTCOME_LABELS[node['id']]
     upstream = defaultdict(dict)
     for key,edges in data['upstreamEdges'].items():
         upstream[key[:2]][key] = edges
@@ -81,7 +98,7 @@ def prepare(source, dest):
                             outcome=pack(dest,f'outcome_{index:02d}',body),upstream_blocks=blocks,
                             upstream_groups=sorted(keys)))
     common = pack(dest,'common',{key:data[key] for key in ('nodes','views')})
-    manifest = {'slug':dest.name,'viewer':'viewer.html','upstream':releases,'targets':choices,
+    manifest = {'slug':dest.name,'label':LABEL,'viewer':'viewer.html','upstream':releases,'targets':choices,
                 'common':common,'source_sha256':hashlib.sha256(raw).hexdigest(),
                 'n_models':len(data['models'])}
     (dest/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')

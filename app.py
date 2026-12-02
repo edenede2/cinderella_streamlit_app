@@ -1573,14 +1573,19 @@ def main() -> None:
     with st.sidebar:
         st.title("CINDERellA")
         requested = st.query_params.get("results")
+        dataset_slugs = {item["slug"] for item in dataset_options.values()}
+        if requested and requested not in dataset_slugs and st.query_params.get("outcome"):
+            # Outcome links may still point to a previous slug for this collection.
+            requested = "paper1_additional_bn"
+            st.query_params["results"] = requested
         default = next((i for i, item in enumerate(dataset_options.values()) if item["slug"] == requested), 0)
         dataset_label = st.selectbox("Results folder", list(dataset_options), index=default)
     entry = dataset_options[dataset_label]
     manifest = load_manifest(entry["manifest"])
-    if entry.get("kind") == "paper1_caio_bn":
-        from caio_network_view import run_caio_view
+    if entry.get("kind") == "paper1_additional_bn":
+        from additional_network_view import run_additional_view
 
-        run_caio_view((DATA_ROOT / entry["manifest"]).parent, manifest)
+        run_additional_view((DATA_ROOT / entry["manifest"]).parent, manifest)
         return
     if entry.get("kind") == "paper1_bn":
         renderer_mtime = (APP_ROOT / "paper1_network_view.py").stat().st_mtime_ns

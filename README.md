@@ -54,14 +54,14 @@ Under **Demographic-adjusted cognitive decline**, select **Demographics · regio
 
 The default graph follows the parents selected in the fitted configuration. **Include tested outcome candidates** and **Upstream links** show alternatives. **Bootstrap support for paths** counts donor resamples where all the edges in a saved full-sample path were selected together. These are directed statistical models under a predefined order.
 
-### Paper 1 Caio cognitive decline networks
+### Additional results · 2026-12-02
 
-Choose **Paper 1 · Caio cognitive decline networks** in **Results folder**. The page opens on the unadjusted cognitive slope (`slope_ref`). Use the explorer to change the donor set, module representation and included node groups, or to view the full undirected component and the fitted directions and joint bootstrap support for a selected route.
+Choose **Additional results · 2026-12-02** in **Results folder**. The page opens on the unadjusted cognitive slope (`slope_ref`). Use the explorer to change the donor set, module representation and included node groups, or to view the full undirected component and the fitted directions and joint bootstrap support for a selected route.
 
 The dataset is packaged from the verified aggregate-only standalone explorer:
 
 ```bash
-python scripts/prepare_caio_networks.py /path/to/Caio_Cognition_Network_Explorer.html
+python scripts/prepare_additional_networks.py /path/to/standalone_network_explorer.html
 ```
 
 The manifest records the source hash, counts and checksums of compressed data blocks. The package contains aggregate configuration and edge data. The original input phenotypes and donor-level expression stay in the analysis project.

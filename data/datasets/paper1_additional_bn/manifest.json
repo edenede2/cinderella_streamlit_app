@@ -1,5 +1,6 @@
 {
-  "slug": "paper1_caio_bn",
+  "slug": "paper1_additional_bn",
+  "label": "Additional results · 2026-12-02",
   "viewer": "viewer.html",
   "upstream": {
     "00": {
@@ -86,7 +87,7 @@
   "targets": [
     {
       "id": "slope_ref",
-      "label": "Overall cognitive slope (Caio, slope_ref)",
+      "label": "Unadjusted cognitive decline (slope_ref)",
       "n_models": 488,
       "outcome": {
         "files": [
@@ -314,7 +315,7 @@
     },
     {
       "id": "LME_slope_last5",
-      "label": "LME slope · last5 (Caio)",
+      "label": "LME slope · last5",
       "n_models": 240,
       "outcome": {
         "files": [
@@ -350,7 +351,7 @@
     },
     {
       "id": "LME_slope_last7",
-      "label": "LME slope · last7 (Caio)",
+      "label": "LME slope · last7",
       "n_models": 240,
       "outcome": {
         "files": [
@@ -386,7 +387,7 @@
     },
     {
       "id": "LME_slope_last9",
-      "label": "LME slope · last9 (Caio)",
+      "label": "LME slope · last9",
       "n_models": 240,
       "outcome": {
         "files": [
@@ -422,7 +423,7 @@
     },
     {
       "id": "slope_resid",
-      "label": "Residual slope component (Caio)",
+      "label": "Residual slope component",
       "n_models": 240,
       "outcome": {
         "files": [
@@ -458,7 +459,7 @@
     },
     {
       "id": "slope_path",
-      "label": "Pathology slope component (Caio)",
+      "label": "Pathology slope component",
       "n_models": 240,
       "outcome": {
         "files": [
@@ -577,7 +578,7 @@
     "files": [
       "common.00.gzpart"
     ],
-    "sha256": "f754f21175694ad8893edd518621e3fb09f514d83e50631ae9bf94b93c71c861"
+    "sha256": "a99b4c2f7461703c8ce0dcbacbbb16961679dcc17e6891b7bd0524de782fe202"
   },
   "source_sha256": "936a8fea08cae840671ba4e3a75cbc286b19f36344ea433508b743e75f0da7ab",
   "n_models": 3536
