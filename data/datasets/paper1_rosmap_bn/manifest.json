@@ -24,8 +24,10 @@
     "paper1/20261122_sfn_integrated/data/rank/exact_cognitive_model_summary_ABC.tsv": "bc53861539f66a49eb2f8b0fec0701a9f0e403aa1f39732340dbaa8dfe0591f8",
     "paper1/20261118_rank_sensitivity/tables/cognitive_bootstrap_summary_ABC.tsv": "b4fa3a56d63627371d3277cb9cabe1aa6e6e687c9fea90bc4bfe976d74a82c61",
     "paper1/20261122_sfn_integrated/data/at/all_model_manifest.tsv": "2f71c631192c71be078df9c4f24c892a32e1d01dc258f70999fd2167da03f17e",
-    "paper1/20261122_sfn_integrated/data/at/capacity_matched_model_summary.tsv": "44c8fe2af83d6127d716fae8f0745e145bdeb35b694349457113238450bed866"
+    "paper1/20261122_sfn_integrated/data/at/capacity_matched_model_summary.tsv": "44c8fe2af83d6127d716fae8f0745e145bdeb35b694349457113238450bed866",
+    "paper1/20261202_all_ct_global_pc1_decline/tables/network_models.tsv": "f5110058e0984260bc4f738ffd1ebacaa211e5d2f24c5567b046d07bb7a5d8c4",
+    "paper1/20261202_all_ct_global_pc1_decline/tables/network_nodes.tsv": "00f92a45d2dda382e881b778963fd7a542519f96dede27f3d31e9fe9102f41d5"
   },
-  "n_models": 592,
-  "n_edges": 35864
+  "n_models": 596,
+  "n_edges": 36424
 }

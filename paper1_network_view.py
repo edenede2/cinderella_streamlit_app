@@ -53,7 +53,7 @@ def node_label(node: str) -> str:
     if parts[-1] in {"shared","shared2","shared3"}:
         suffix = {"shared":"shared","shared2":"contrast 1","shared3":"contrast 2"}
         return f"{parts[0]} · {suffix[parts[-1]]}"
-    return parts[-1] if parts[0] == "CT" else parts[0]
+    return parts[-1] if parts[0] in {"CT","TS"} else parts[0]
 
 
 def node_kind(node, target):
@@ -67,12 +67,12 @@ def node_kind(node, target):
 
 
 SUPPORT_METRICS = {"Bootstrap selection":"bootstrap_frequency", "Inclusion weight":"inclusion"}
-MODULE_PATTERN = re.compile(r"^(SR:[^:]+:M\d+|(?:CT:)?M\d+)(?=:|$)")
+MODULE_PATTERN = re.compile(r"^(SR:[^:]+:M\d+|(?:(?:CT|TS):)?M\d+)(?=:|$)")
 
 
 def module_key(node):
     matched = MODULE_PATTERN.match(node)
-    return matched[1].removeprefix("CT:") if matched else ""
+    return matched[1].removeprefix("CT:").removeprefix("TS:") if matched else ""
 
 
 def depth_limit(edges, target):
@@ -193,14 +193,16 @@ def figure_for(view, target, focus):
             continue
         positions = [coordinates[state] for state in states]
         labels = ["<br>".join(wrap(node_label(node),23)) for node,_ in states]
-        for (x,y),label in zip(positions,labels):
-            annotations.append(dict(x=x,y=y,text=label,showarrow=False,xanchor="left",
-                                    xshift=size/2+4,yshift=0 if kind=="Target" else 16,
-                                    bgcolor="rgba(255,255,255,0.92)",borderpad=2,
-                                    font={"size":13,"color":"#232C43"},align="left"))
+        marker_sizes = [size if len(layers[hop])<=28 else 6 for _,hop in states]
+        for (x,y),label,marker_size in zip(positions,labels,marker_sizes):
+            if marker_size == size:
+                annotations.append(dict(x=x,y=y,text=label,showarrow=False,xanchor="left",
+                                        xshift=size/2+4,yshift=0 if kind=="Target" else 16,
+                                        bgcolor="rgba(255,255,255,0.92)",borderpad=2,
+                                        font={"size":13,"color":"#232C43"},align="left"))
         fig.add_trace(go.Scatter(x=[xy[0] for xy in positions],y=[xy[1] for xy in positions],
                                  mode="markers",text=labels,name=kind,
-                                 marker={"color":color,"symbol":symbol,"size":size,
+                                 marker={"color":color,"symbol":symbol,"size":marker_sizes,
                                          "line":{"color":"#ffffff","width":1}},
                                  customdata=[list(state) for state in states],
                                  hovertemplate="%{text}<br>Node: %{customdata[0]}"
@@ -267,15 +269,29 @@ def inspect_module(view, choices, outcome_rows, upstream):
     )
 
 
+def compare_module_across_outcomes(focus, edges, models):
+    tested = edges.loc[edges.kind.eq("outcome") & edges.source.map(module_key).eq(focus)]
+    details = tested.merge(models[["model_id","family","label","n"]],on="model_id",validate="many_to_one")
+    details = details.sort_values(["target","selected","inclusion"],ascending=[True,False,False])
+    table = edge_table(details).rename(columns={
+        "Target":"Outcome","Source":"Score","family":"Analysis","label":"Configuration","n":"Donors",
+    })
+    with st.expander("Compare this module across outcomes"):
+        st.caption("Includes every configuration that tested this score as an outcome parent. "
+                   "Selection refers to the best-fitting parent set in that particular configuration.")
+        st.dataframe(table[["Outcome","Score","Analysis","Configuration","Donors","Selected",
+                            "Inclusion","Bootstrap"]],use_container_width=True,hide_index=True)
+
+
 def run_paper1_view(manifest, load_tsv):
-    models = load_tsv(manifest["models"])
+    model_catalog = load_tsv(manifest["models"])
     edges = load_tsv(manifest["edges"])
     upstream = load_tsv(manifest["upstream"])
     st.title("Paper 1 · ROSMAP Bayesian networks")
     controls = st.columns(2)
-    outcome = controls[0].selectbox("Outcome", [o for o in OUTCOMES if models.target.eq(o).any()],
+    outcome = controls[0].selectbox("Outcome", [o for o in OUTCOMES if model_catalog.target.eq(o).any()],
                                     format_func=OUTCOMES.__getitem__)
-    models = models.loc[models.target.eq(outcome)]
+    models = model_catalog.loc[model_catalog.target.eq(outcome)]
     outcome_edges = edges.loc[edges.model_id.isin(models.model_id) & edges.kind.eq("outcome")].copy()
     outcome_edges["module"] = outcome_edges.source.map(module_key)
     module_options = sorted(set(outcome_edges.module)-{""},key=lambda key:(key.startswith("SR:"),key))
@@ -295,7 +311,8 @@ def run_paper1_view(manifest, load_tsv):
     if focus:
         labels = {key:f"{label} · {'selected parent' if support[key] else 'tested candidate'}"
                   for key,label in labels.items()}
-    model_id = selector[1].selectbox("Configuration",models.index,format_func=labels.__getitem__)
+    model_id = selector[1].selectbox("Configuration",models.index,format_func=labels.__getitem__,
+                                     key=f"p1_configuration_{outcome}_{focus}_{family}")
     model = models.loc[model_id]
     archived = edges.loc[edges.model_id.eq(model_id)]
     direct = archived.loc[archived.kind.eq("outcome")]
@@ -305,7 +322,8 @@ def run_paper1_view(manifest, load_tsv):
         alternate = direct.loc[direct.source.map(module_key).eq(focus)].sort_values(
             ["selected","inclusion"],ascending=False)
         if len(alternate)>1:
-            option = st.selectbox("Module score",alternate.source,format_func=node_label)
+            option = st.selectbox("Module score",alternate.source,format_func=node_label,
+                                  key=f"p1_score_{model_id}_{focus}")
             choices = {option}
         else:
             choices = set(alternate.source)
@@ -357,7 +375,9 @@ def run_paper1_view(manifest, load_tsv):
                                             key=f"p1_support_{model_id}_{focus}_{hop}")
                 thresholds[hop] = (SUPPORT_METRICS[score_type],support_pct/100)
     view = directed_view(graph_edges,outcome,depth,thresholds,focus=choices if focus else None)
-    shown = view.edges
+    shown = view.edges.sort_values(["selected","inclusion"],ascending=False)
+    if any(count>28 for count in pd.Series([hop for _,hop in view.paths]).value_counts()):
+        st.caption("Dense columns use hover labels. Choose a module to isolate its route or use the table to inspect all scores.")
     st.caption(f"{len(view.distance):,} unique nodes · {len(shown):,} unique edges. "
                "A node can appear in more than one column if it participates in routes of different lengths.")
     st.plotly_chart(figure_for(view,outcome,choices),use_container_width=True,
@@ -372,6 +392,7 @@ def run_paper1_view(manifest, load_tsv):
         st.info("No incoming edges meet the current distance and support filters.")
     if focus:
         inspect_module(view,choices,direct,candidates)
+        compare_module_across_outcomes(focus,edges,model_catalog)
     with st.expander("Source and interpretation"):
         st.code(model.source,language=None)
         st.write(

@@ -98,7 +98,8 @@ class Paper1AppTest(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertTrue(any(f"{key} · PCG → Demographic-adjusted cognitive decline" in m.value
                                 for m in app.markdown))
-            upstream = app.dataframe[-1].value
+            upstream = app.dataframe[-2].value
+            self.assertIn("Outcome",app.dataframe[-1].value.columns)
             self.assertIn("Amyloid",set(upstream.Source))
             self.assertIn("Tangles",set(upstream.Source))
             self.assertTrue(upstream.loc[upstream.Source.isin(["Amyloid","Tangles"]),"Selected"].eq("No").all())
@@ -116,3 +117,18 @@ class Paper1AppTest(unittest.TestCase):
         widget(app,"slider","Distance to target (hops)").set_value(3).run()
         data = app.dataframe[0].value
         self.assertTrue(data.Hops.str.contains("3").any())
+
+    def test_both_full_pc1_panels_available_for_decline(self):
+        app = self.open_paper1()
+        for label,size in [("Global PC1 · all 125 CT modules",125),
+                           ("Global PC1 · all 153 eligible modules (CT and TS)",153)]:
+            widget(app,"selectbox","Analysis").select(label).run()
+            self.assertFalse(app.exception)
+            widget(app,"toggle","Include tested outcome candidates").set_value(True).run()
+            table = app.dataframe[0].value
+            self.assertEqual(sum(table.Source.str.fullmatch(r"M[0-9]+")),size)
+        widget(app,"selectbox","Focus on a module").select("M660").run()
+        self.assertFalse(app.exception)
+        comparison = app.dataframe[-1].value
+        self.assertIn("Global PC1 · all 125 CT modules",set(comparison.Analysis))
+        self.assertIn("Demographic-adjusted cognitive decline",set(comparison.Outcome))

@@ -18,6 +18,9 @@ MANIFEST = f"datasets/{SLUG}/manifest.json"
 QUALITY = "20261129_regional_bn_quality_figures/tables"
 ENTROPY = "20261129_high_entropy_ct_networks/tables"
 HISTORICAL = "20261122_sfn_integrated/tables"
+ALL_CT = "20261202_all_ct_global_pc1_decline/tables"
+FULL_PANEL = "Global PC1 · all 125 CT modules"
+FULL_JOINT_PANEL = "Global PC1 · all 153 eligible modules (CT and TS)"
 FIGURES = "Published figures (N1–N4)"
 REGIONAL = "Regional PC1 · quality and cell signatures"
 HIGH_ENTROPY = "High-entropy CT · representation comparison"
@@ -227,6 +230,19 @@ def export(project: Path, app: Path) -> dict:
                  link.bootstrap_MAP_frequency, str(link.main_MAP)=="True")
         for node, inclusion, frequency in pathology_edges:
             edge(id_, node, row.outcome, "outcome", inclusion, frequency, node in winning)
+
+    all_ct_models = read(ALL_CT, "network_models")
+    all_ct_nodes = read(ALL_CT, "network_nodes").groupby(["panel","condition"],sort=False)
+    for row in all_ct_models.itertuples(index=False):
+        pathology = "Amyloid and tangles eligible" if row.condition=="AT" else "No pathology candidates"
+        family = FULL_PANEL if row.panel=="CT" else FULL_JOINT_PANEL
+        id_ = add(family,row.target,pathology,f"Global PC1 · {row.n_modules} candidates ({row.panel})",
+                  pathology,"Archived scores and matched donor set","No cell signatures",
+                  row.n,row.cap,row.MAP_weight,row.exact_MAP_recurrence,row.bootstrap_draws,
+                  f"Exact outcome-parent fit with all {row.n_modules} eligible {row.panel} scores and no screening. "
+                  "The fit supplies direct outcome links only.",
+                  f"paper1/{ALL_CT}/network_models.tsv",row.MAP)
+        add_direct(id_,row.target,all_ct_nodes.get_group((row.panel,row.condition)))
 
     model_table = pd.DataFrame(models)
     edge_table = pd.DataFrame(edges, columns=EDGE_COLS)

@@ -41,3 +41,9 @@ The original snapshot generator keeps the Paper 1 entry when its manifest is pre
 **Upstream links** switches from the archived display to all selected links or every tested local link. The maximum distance is the longest directed route recorded in the selected graph. The expanded evidence can expose a three-hop path from pathology through a cell signature and a module to a cognitive outcome. Some fits saved only the outcome's own candidate parents. The explorer uses those fits as recorded.
 
 **Edge thresholds by hop** starts at the outcome. Hop 1 controls links into it, hop 2 controls links into the preceding nodes, and so on. Each hop has its own measure and minimum. An edge can appear at more than one hop if it lies on several surviving routes. The plot draws a node in each applicable column, and the edge table lists every qualifying hop for each distinct edge.
+
+### Full CT panel for demographic-adjusted decline
+
+Under **Demographic-adjusted cognitive decline**, select **Global PC1 · all 125 CT modules**. This analysis keeps every eligible archived CT PC1 in competition on the same 415 donors, with a cap of three direct parents. The two configurations differ in whether amyloid and tangles are eligible. The model uses the same rank-normal transform and paired 500 donor draws as the previous E2 comparison, with the full panel fixed in every draw. **Global PC1 · all 153 eligible modules (CT and TS)** adds the 28 tissue-specific modules from the same discovery partition. Turn on **Include tested outcome candidates** to display every tested module edge.
+
+With a module selected, **Compare this module across outcomes** lists the configurations that tested the module for any outcome, with selection status and support.
