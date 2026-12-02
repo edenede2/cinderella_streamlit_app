@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from importlib import reload
 import json
 import math
 import re
@@ -11,8 +12,6 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
-
-from paper1_network_view import run_paper1_view
 
 
 APP_ROOT = Path(__file__).parent
@@ -79,6 +78,14 @@ TISSUE_PALETTE = [
 
 
 st.set_page_config(page_title="CINDERellA Results", layout="wide")
+
+
+@st.cache_resource(show_spinner=False, max_entries=1)
+def load_paper1_renderer(mtime_ns: int):
+    """Refresh the imported renderer when Streamlit Cloud replaces its source."""
+    import paper1_network_view
+
+    return reload(paper1_network_view).run_paper1_view
 
 
 def load_index() -> dict:
@@ -1569,7 +1576,8 @@ def main() -> None:
     entry = dataset_options[dataset_label]
     manifest = load_manifest(entry["manifest"])
     if entry.get("kind") == "paper1_bn":
-        run_paper1_view(manifest, load_tsv)
+        renderer_mtime = (APP_ROOT / "paper1_network_view.py").stat().st_mtime_ns
+        load_paper1_renderer(renderer_mtime)(manifest,load_tsv)
         return
 
     with st.sidebar:
