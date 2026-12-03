@@ -37,8 +37,10 @@ def run_additional_view(directory: Path, manifest: dict) -> None:
     default = next((i for i,target in enumerate(by_label.values()) if target['id']==requested),0)
     st.title(manifest['label'])
     st.caption(f"{manifest['n_models']:,} fitted networks across {len(by_label)} outcomes. The graph shows aggregate network results.")
+    if 'validation_panels' in manifest:
+        st.caption('The validation fits use donors who lacked at least one brain region and were excluded from module discovery. Select a tissue-coverage group under **Validation panel**.')
     with st.sidebar:
-        outcome = st.selectbox('Outcome',list(by_label),index=default,key='additional_outcome')
+        outcome = st.selectbox('Outcome',list(by_label),index=default,key=manifest['slug']+'_outcome')
     target = by_label[outcome]
     st.caption(f"{target['n_models']:,} network configurations for {outcome}.")
     with st.spinner('Loading the network explorer…'):

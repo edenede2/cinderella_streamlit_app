@@ -36,6 +36,12 @@
       "label": "Additional results \u00b7 2026-12-02",
       "manifest": "datasets/paper1_additional_bn/manifest.json",
       "kind": "paper1_additional_bn"
+    },
+    {
+      "slug": "paper1_additional_validation_bn",
+      "label": "Additional results \u00b7 Validation \u00b7 2026-12-02",
+      "manifest": "datasets/paper1_additional_validation_bn/manifest.json",
+      "kind": "paper1_additional_bn"
     }
   ],
   "target_annotations": {

@@ -65,3 +65,13 @@ python scripts/prepare_additional_networks.py /path/to/standalone_network_explor
 ```
 
 The manifest records the source hash, counts and checksums of compressed data blocks. The package contains aggregate configuration and edge data. The original input phenotypes and donor-level expression stay in the analysis project.
+
+### Additional results · Validation · 2026-12-02
+
+Choose **Additional results · Validation · 2026-12-02** in **Results folder** for the 5,448 networks fitted in donors with incomplete tissue coverage. The **Outcome** and **Validation panel** controls cover 12 outcomes and six tissue-coverage panels. The page opens on unadjusted cognitive decline in the DLPFC+PCG-only panel. The validation networks use discovery-fitted module and cell-score loadings projected onto measured regions. The discovery results remain available under **Additional results · 2026-12-02**.
+
+Package the verified aggregate validation explorer for deployment with:
+
+```bash
+python scripts/prepare_additional_networks.py /path/to/Additional_Results_Validation_Explorer.html --validation
+```
