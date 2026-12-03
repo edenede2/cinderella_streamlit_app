@@ -17,6 +17,42 @@ def read_block(directory, block):
     return json.loads(gzip.decompress(binary))
 
 
+ASSETS = Path(__file__).resolve().parent / 'assets'
+
+
+def prepare_visuals(template):
+    markup = (ASSETS/'outcome_heatmaps.html').read_text(encoding='utf-8')
+    script = (ASSETS/'outcome_heatmaps.js').read_text(encoding='utf-8')
+    edge_options = ('<label>Edge correlation labels<select id="edge-correlation-labels">'
+                    '<option value="path">Selected route</option>'
+                    '<option value="all">All displayed links</option>'
+                    '<option value="off">Off</option></select></label>')
+    replacements = [
+        ('<label>Depth<select', edge_options+'<label>Depth<select'),
+        ('<button id="download">', '<button id="graph-png" type="button">Download graph PNG</button><button id="download">'),
+        ('</main>', markup+'</main>'),
+        ("'use strict';", "'use strict';\n"+script),
+        ('  const data = await new Response(unpacked).json();',
+         '  const data = await new Response(unpacked).json();\n  const visuals = bindOutcomeVisuals(data);'),
+        ('    current = candidates[0];', '    current = candidates[0];\n    visuals.setModel(current);'),
+        ('    const drawEdge = edge=>{', '    const edgeLabels = [];\n    const drawEdge = edge=>{'),
+        ('      ctx.stroke();\n    };',
+         '      ctx.stroke();\n      const mark = visuals.edgeLabel(edge,a,b,isFocus);\n      if (mark) edgeLabels.push(mark);\n    };'),
+        ('    component.visible.filter(edge=>tree.has(edge)).forEach(drawEdge);',
+         '    component.visible.filter(edge=>tree.has(edge)).forEach(drawEdge);\n    visuals.paintLabels(ctx,edgeLabels,font);'),
+        ('draws · ${p}`', 'draws · ${p}${visuals.routeText(edge)}`'),
+        ("  $('node').addEventListener('change',locateNode);",
+         "  $('node').addEventListener('change',locateNode);\n  $('edge-correlation-labels').addEventListener('change',draw);"),
+        ('Solid lines show one shortest route per node.',
+         'You can label each displayed link with the rank-normal correlation r. Solid lines show one shortest route per node.'),
+    ]
+    for old,new in replacements:
+        if template.count(old)!=1:
+            raise ValueError('Could not attach the outcome visuals to the network viewer.')
+        template = template.replace(old,new,1)
+    return template
+
+
 @st.cache_data(show_spinner=False,max_entries=2)
 def build_document(directory: Path, manifest: dict, target: dict) -> str:
     data = read_block(directory,manifest['common'])
@@ -26,9 +62,17 @@ def build_document(directory: Path, manifest: dict, target: dict) -> str:
     for key in target['upstream_blocks']:
         block = read_block(directory,manifest['upstream'][key])
         data['upstreamEdges'].update((group,edges) for group,edges in block.items() if group in needed)
+    template = (directory/manifest['viewer']).read_text(encoding='utf-8')
+    visuals = manifest.get('outcome_visuals')
+    if visuals:
+        data['outcomeHeatmaps'] = read_block(directory,visuals['heatmaps'][target['id']])
+        cohorts = set(target['upstream_blocks'])
+        data['edgeCorrelations'] = {k:v for k,v in read_block(directory,visuals['edge_correlations']).items()
+                                    if k in cohorts}
+        template = prepare_visuals(template)
     raw = json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
     packed = base64.b64encode(gzip.compress(raw,compresslevel=3,mtime=0)).decode()
-    return (directory/manifest['viewer']).read_text().replace('%%AGGREGATE_DATA%%',packed)
+    return template.replace('%%AGGREGATE_DATA%%',packed)
 
 
 def run_additional_view(directory: Path, manifest: dict) -> None:
@@ -44,4 +88,5 @@ def run_additional_view(directory: Path, manifest: dict) -> None:
     target = by_label[outcome]
     st.caption(f"{target['n_models']:,} network configurations for {outcome}.")
     with st.spinner('Loading the network explorer…'):
-        components.html(build_document(directory,manifest,target),height=1180,scrolling=True)
+        height = 1480 if 'outcome_visuals' in manifest else 1180
+        components.html(build_document(directory,manifest,target),height=height,scrolling=True)

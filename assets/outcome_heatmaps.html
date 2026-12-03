@@ -1,0 +1,40 @@
+<section class="panel" id="outcome-heatmaps" aria-label="Outcome heatmaps">
+  <h2>Correlations and selection frequencies for the outcome</h2>
+  <p class="secondary">Correlation is Pearson r on rank-normal scores before adjustment. Selection frequency is the share of bootstrap draws in which a direct edge to the outcome was selected. Both heatmaps use the candidates for the current model.</p>
+  <div class="heatmap-controls">
+    <label>Find a candidate<input id="heatmap-query" type="search" placeholder="Module or node name"></label>
+    <label>Order rows<select id="heatmap-sort">
+      <option value="frequency">Selection frequency</option>
+      <option value="correlation">Absolute correlation</option>
+      <option value="node">Node name</option>
+    </select></label>
+    <button id="heatmap-png" type="button">Download heatmaps PNG</button>
+  </div>
+  <div class="heatmap-legends">
+    <div><span>Correlation (r)</span><div class="heatmap-scale correlation-scale"></div><div class="heatmap-ticks"><span>−1</span><span>0</span><span>+1</span></div></div>
+    <div><span>Selection frequency</span><div class="heatmap-scale frequency-scale"></div><div class="heatmap-ticks"><span>0%</span><span>50%</span><span>100%</span></div></div>
+  </div>
+  <p class="secondary" id="heatmap-status" aria-live="polite"></p>
+  <div class="heatmap-results">
+    <table aria-label="Correlations and bootstrap selection frequencies for direct outcome candidates">
+      <thead><tr><th scope="col">Candidate node</th><th scope="col">Correlation (r)</th><th scope="col">Selection frequency</th></tr></thead>
+      <tbody id="heatmap-values"></tbody>
+    </table>
+  </div>
+</section>
+<style>
+.heatmap-controls{display:grid;grid-template-columns:minmax(160px,260px) minmax(160px,225px) auto;gap:12px;align-items:end;justify-content:start;margin:12px 0}
+.heatmap-legends{display:grid;grid-template-columns:repeat(2,minmax(115px,205px));gap:14px;font-size:.83rem;color:#4d6173;margin:8px 0}
+.heatmap-scale{height:.55rem;margin:.18rem 0;border:1px solid #ccd8e0;border-radius:3px}
+.correlation-scale{background:linear-gradient(90deg,#b65521,#f8fafc,#225d9b)}
+.frequency-scale{background:linear-gradient(90deg,#f8fafc,#245387)}
+.heatmap-ticks{display:flex;justify-content:space-between}
+.heatmap-results{max-height:485px;overflow:auto}
+.heatmap-results th{z-index:1;top:0;background:#eef3f7}
+.heatmap-results th[scope="row"]{position:static;text-align:left;color:#223747;background:#fff;font-weight:500}
+.heatmap-results td{font-variant-numeric:tabular-nums;text-align:center;font-weight:650;min-width:7ch}
+.heatmap-results td:last-child{min-width:9ch}
+.heatmap-results tr:hover th[scope="row"]{background:#ecf5fc}
+.heatmap-results th[scope="col"]:not(:first-child){text-align:center}
+@media(max-width:600px){.heatmap-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.heatmap-controls button{justify-self:start}}
+</style>

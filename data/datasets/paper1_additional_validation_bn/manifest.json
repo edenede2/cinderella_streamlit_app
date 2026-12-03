@@ -2422,5 +2422,91 @@
   },
   "source_sha256": "27d76d062cb4b606a2d6afdf5b19ce336b1e13877837d507a21b2c76910b8b99",
   "n_models": 5448,
-  "validation_panels": 6
+  "validation_panels": 6,
+  "outcome_visuals": {
+    "definition": "Pearson correlation of rank-normal scores on the fitted sample",
+    "heatmaps": {
+      "slope_ref": {
+        "files": [
+          "visual_outcome_00.00.gzpart"
+        ],
+        "sha256": "fd3e941feb4b3970a16a637befd6e24b74ba22e662af36cf94b93422ef58aad3"
+      },
+      "cogn_global": {
+        "files": [
+          "visual_outcome_01.00.gzpart"
+        ],
+        "sha256": "c499f42420557d060d1448867cb0245459a61c87b03a90152e2bd53c5d7e42e8"
+      },
+      "cogng_demog_slope": {
+        "files": [
+          "visual_outcome_02.00.gzpart"
+        ],
+        "sha256": "c795fdc268bdb1754e071341119244e3bd1d1af60d6f625e6e2320ae90399ebd"
+      },
+      "cogng_path_slope": {
+        "files": [
+          "visual_outcome_03.00.gzpart"
+        ],
+        "sha256": "cc0e7341f13c2a08a3343bfd63b2d6f42d11dfbc814aa684c7937af3194561f7"
+      },
+      "LME_slope_last5": {
+        "files": [
+          "visual_outcome_04.00.gzpart"
+        ],
+        "sha256": "30a6569758d1a9908328214d6def26222b94a291e40e30d239cf58b1b1ca15e1"
+      },
+      "LME_slope_last7": {
+        "files": [
+          "visual_outcome_05.00.gzpart"
+        ],
+        "sha256": "30e4452600a0c716ff767e39c6d65c4bca974adbde08cb12c74ff4c9031b537e"
+      },
+      "LME_slope_last9": {
+        "files": [
+          "visual_outcome_06.00.gzpart"
+        ],
+        "sha256": "20743bdbddf191a36f70a5d0bf826a5f8ac4be97a0a75f43fe35c9e0972eae4e"
+      },
+      "slope_resid": {
+        "files": [
+          "visual_outcome_07.00.gzpart"
+        ],
+        "sha256": "ad72325e4b7173b04819925628925a0d405e0b5a43a2223ead004e73dcbbdb14"
+      },
+      "slope_path": {
+        "files": [
+          "visual_outcome_08.00.gzpart"
+        ],
+        "sha256": "b703e8cf887ba60a19efd7bb31f026115c9e929198e1bdd971efd637ab795453"
+      },
+      "amylsqrt_est_8reg": {
+        "files": [
+          "visual_outcome_09.00.gzpart"
+        ],
+        "sha256": "76285ca0766b18cd1ebda67edabc66cddc2a4e4403f60c3e5335c8d4a2f7bea8"
+      },
+      "tangsqrt_est_8reg": {
+        "files": [
+          "visual_outcome_10.00.gzpart"
+        ],
+        "sha256": "a4305d886c0a8d712ebbed490639bddb5b091b7260ec7b9f7e3c8a48daa7d4ad"
+      },
+      "gpath": {
+        "files": [
+          "visual_outcome_11.00.gzpart"
+        ],
+        "sha256": "712dabf3a71557078c33c4261bd55f4f71df3a3e436734af6575f9734c5f3190"
+      }
+    },
+    "edge_correlations": {
+      "files": [
+        "visual_upstream.00.gzpart",
+        "visual_upstream.01.gzpart"
+      ],
+      "sha256": "24b69b17163e4f6a5cca0783343155f6b89a6d22a5fd920c72f04739a2502bdf"
+    },
+    "n_outcome_candidate_rows": 626672,
+    "n_displayable_upstream_pairs": 222587
+  }
 }

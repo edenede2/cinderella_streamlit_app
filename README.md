@@ -75,3 +75,7 @@ Package the verified aggregate validation explorer for deployment with:
 ```bash
 python scripts/prepare_additional_networks.py /path/to/Additional_Results_Validation_Explorer.html --validation
 ```
+
+The two **Additional results** explorers show paired heatmaps for the current outcome and model below the graph. Correlations are marginal Pearson r on rank-normal scores on the displayed donor sample. Frequencies count direct-edge selection across the bootstrap draws. The edge-label control shows the same pairwise r values for the links in the graph, and both the graph and the heatmaps can be exported as PNG.
+
+To rebuild the visual data after packaging the networks, run `python scripts/prepare_outcome_visuals.py /path/to/aggregate/tables` and add `--validation` for the incomplete-region validation tables.
