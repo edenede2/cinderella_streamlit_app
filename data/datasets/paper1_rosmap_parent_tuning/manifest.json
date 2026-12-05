@@ -1,0 +1,217 @@
+{
+  "slug": "paper1_rosmap_parent_tuning",
+  "label": "ROSMAP cognitive networks \u00b7 parent-cap sensitivity",
+  "viewer": "viewer.html",
+  "n_models": 35,
+  "viewer_sha256": "07c824b2b8df3457f4dd928ef3a61c8d303bda51699ba7b7806902e26ab4caa8",
+  "december_viewer_git_blob": "6d3fb67c8fecf7e95a010af08552cf4da5770b8d",
+  "common": {
+    "files": [
+      "common.json.gz"
+    ],
+    "sha256": "465572ef571569c8958d699a5ca59fb28e49ea2422799a022d740e64afbfe4b0"
+  },
+  "upstream": {
+    "g00": {
+      "files": [
+        "g00.json.gz"
+      ],
+      "sha256": "da247f064ca5532c524a15e5fca28bcd689a03a9a2f6780dd0f04446c81839cf"
+    },
+    "g01": {
+      "files": [
+        "g01.json.gz"
+      ],
+      "sha256": "6f5db51d22a25120e41a73d8e72a728fe5867112819400b682f34f5fce856dec"
+    },
+    "g02": {
+      "files": [
+        "g02.json.gz"
+      ],
+      "sha256": "4633d174ba03ef3dbea4c8333c26e5377008312a7bf1c39371510b6b77b049a0"
+    },
+    "g03": {
+      "files": [
+        "g03.json.gz"
+      ],
+      "sha256": "e6047c726db180508b5a82cc493f9941130a9375a5bace9977b7b96c31f80a4e"
+    },
+    "g04": {
+      "files": [
+        "g04.json.gz"
+      ],
+      "sha256": "7ed808966c107eb1bb8ba440e965f8aeca1c8e225e787455fc36859ab6620f52"
+    },
+    "g05": {
+      "files": [
+        "g05.json.gz"
+      ],
+      "sha256": "7594b284fd9b4edb18e18605a19a97f15350e06afe59554320a490d66a113e08"
+    },
+    "g06": {
+      "files": [
+        "g06.json.gz"
+      ],
+      "sha256": "343205ea518643d84381ef1a052e01011ad8abbdb83858f517efd232f13ad63a"
+    }
+  },
+  "targets": [
+    {
+      "id": "slope_ref",
+      "label": "Unadjusted cognitive decline",
+      "n_models": 5,
+      "upstream_blocks": [
+        "g01"
+      ],
+      "upstream_groups": [
+        "g01u3",
+        "g01u2",
+        "g01u4",
+        "g01u5",
+        "g01u6"
+      ],
+      "outcome": {
+        "files": [
+          "slope_ref.json.gz"
+        ],
+        "sha256": "d736b67ed996cd514cf6c3be59a1ffd1dea2635b934b5126d4822cce14131b87"
+      }
+    },
+    {
+      "id": "cogn_global",
+      "label": "Global cognition",
+      "n_models": 5,
+      "upstream_blocks": [
+        "g00"
+      ],
+      "upstream_groups": [
+        "g00u2",
+        "g00u3",
+        "g00u4",
+        "g00u5",
+        "g00u6"
+      ],
+      "outcome": {
+        "files": [
+          "cogn_global.json.gz"
+        ],
+        "sha256": "3a8306f904b8e53afae69f57937453ffb45f881270fbee9d1dd698c14d30d55f"
+      }
+    },
+    {
+      "id": "cogng_demog_slope",
+      "label": "Demographics-adjusted decline",
+      "n_models": 10,
+      "upstream_blocks": [
+        "g02",
+        "g03"
+      ],
+      "upstream_groups": [
+        "g02u2",
+        "g02u3",
+        "g02u4",
+        "g02u5",
+        "g02u6",
+        "g03u2",
+        "g03u3",
+        "g03u4",
+        "g03u5",
+        "g03u6"
+      ],
+      "outcome": {
+        "files": [
+          "cogng_demog_slope.json.gz"
+        ],
+        "sha256": "06ea5075e7b1ff7bbc450403e8d830553b09e44324d7c703bd55d0c6a465931a"
+      }
+    },
+    {
+      "id": "cogng_path_slope",
+      "label": "Demographics + pathology-adjusted decline",
+      "n_models": 10,
+      "upstream_blocks": [
+        "g04",
+        "g05"
+      ],
+      "upstream_groups": [
+        "g04u2",
+        "g04u3",
+        "g04u4",
+        "g04u5",
+        "g04u6",
+        "g05u2",
+        "g05u3",
+        "g05u4",
+        "g05u5",
+        "g05u6"
+      ],
+      "outcome": {
+        "files": [
+          "cogng_path_slope.json.gz"
+        ],
+        "sha256": "f5b3da533c590f62faa4a746be8a9c5b4ad3b818b822eceddf2ba131dec60920"
+      }
+    },
+    {
+      "id": "slope_resid",
+      "label": "Pathology-adjusted decline",
+      "n_models": 5,
+      "upstream_blocks": [
+        "g06"
+      ],
+      "upstream_groups": [
+        "g06u2",
+        "g06u3",
+        "g06u4",
+        "g06u5",
+        "g06u6"
+      ],
+      "outcome": {
+        "files": [
+          "slope_resid.json.gz"
+        ],
+        "sha256": "d25407b2a70567b2d2fb6fb970ee3396342b3823141f0ce421f816cd3f75f6e3"
+      }
+    }
+  ],
+  "outcome_visuals": {
+    "heatmaps": {
+      "slope_ref": {
+        "files": [
+          "heatmap_slope_ref.json.gz"
+        ],
+        "sha256": "cdca6f5fea35d8a478195cb29b6e0e5e9a16a7d94ae7caba616e8227e540d6cc"
+      },
+      "cogn_global": {
+        "files": [
+          "heatmap_cogn_global.json.gz"
+        ],
+        "sha256": "f78ca0bd4bc4f847b4bf3633fcdd371aa9c31ad0929789d49f668e61c3f4e1b4"
+      },
+      "cogng_demog_slope": {
+        "files": [
+          "heatmap_cogng_demog_slope.json.gz"
+        ],
+        "sha256": "e71d408886cc048e1288e08787e3fc7b9ec51282a6aa15e76458baf17e9bb1cc"
+      },
+      "cogng_path_slope": {
+        "files": [
+          "heatmap_cogng_path_slope.json.gz"
+        ],
+        "sha256": "bf17ef6ba4d7fb802b2583095cfd955e354c3aba20c26bb9d78451e6f3942662"
+      },
+      "slope_resid": {
+        "files": [
+          "heatmap_slope_resid.json.gz"
+        ],
+        "sha256": "dced061fe203ae093b6cc4ae72abe38e40dbd7b9f5f7970c7d3baaf5ce04fa86"
+      }
+    },
+    "edge_correlations": {
+      "files": [
+        "edge_correlations.json.gz"
+      ],
+      "sha256": "fe78635b1c959f68aa72aa99a754922c2d52a74751f73ee1f83188b8c7833569"
+    }
+  }
+}
