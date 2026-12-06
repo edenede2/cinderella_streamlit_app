@@ -53,6 +53,33 @@ def prepare_visuals(template):
     return template
 
 
+def prepare_kegg_colors(template):
+    script = (ASSETS/'kegg_network_colors.js').read_text(encoding='utf-8')
+    options = ('<label>Module colors<select id="module-colors">'
+               '<option value="type">Module type</option><option value="kegg">KEGG enrichment</option>'
+               '</select></label>'
+               '<label id="kegg-pathway-field" hidden>KEGG pathway<select id="kegg-pathway"></select></label>')
+    replacements = [
+        ('<label>Traversal<select', options+'<label>Traversal<select'),
+        ("'use strict';", "'use strict';\n"+script),
+        ('  const label = id=>data.nodes[id].label;',
+         '  const kegg = bindKeggColors(data, $);\n  const label = id=>data.nodes[id].label;'),
+        ('ctx.fillStyle = root?colors.outcome:colors[data.nodes[node].kind];',
+         'ctx.fillStyle = root?colors.outcome:kegg.color(data.nodes[node], colors);'),
+        ('    for (const [node,[x,y]] of pos) {',
+         '    kegg.renderLegend([...pos.keys()].map(i=>data.nodes[i]));\n    for (const [node,[x,y]] of pos) {'),
+        ('    const find = data.nodes[selected];',
+         '    const find = data.nodes[selected];\n    kegg.showNode(pane,find);'),
+        ("  $('node').addEventListener('change',locateNode);",
+         "  $('node').addEventListener('change',locateNode);\n  kegg.listen(()=>{draw(); showRoute();});"),
+    ]
+    for old,new in replacements:
+        if template.count(old)!=1:
+            raise ValueError('Could not attach KEGG colors to this network template.')
+        template = template.replace(old,new,1)
+    return template
+
+
 @st.cache_data(show_spinner=False,max_entries=2)
 def build_document(directory: Path, manifest: dict, target: dict) -> str:
     data = read_block(directory,manifest['common'])
@@ -70,6 +97,9 @@ def build_document(directory: Path, manifest: dict, target: dict) -> str:
         data['edgeCorrelations'] = {k:v for k,v in read_block(directory,visuals['edge_correlations']).items()
                                     if k in cohorts}
         template = prepare_visuals(template)
+    if annotation := manifest.get('kegg_enrichment'):
+        data['kegg'] = read_block(directory, annotation)
+        template = prepare_kegg_colors(template)
     raw = json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
     packed = base64.b64encode(gzip.compress(raw,compresslevel=3,mtime=0)).decode()
     return template.replace('%%AGGREGATE_DATA%%',packed)

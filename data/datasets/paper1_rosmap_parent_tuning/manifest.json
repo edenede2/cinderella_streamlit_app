@@ -213,5 +213,11 @@
       ],
       "sha256": "fe78635b1c959f68aa72aa99a754922c2d52a74751f73ee1f83188b8c7833569"
     }
+  },
+  "kegg_enrichment": {
+    "files": [
+      "kegg_expanded.json.gz"
+    ],
+    "sha256": "3ab7caf6d0af8de5673ded9993706cf9e67ef2882a07ddfa663cb34f1146a463"
   }
 }
