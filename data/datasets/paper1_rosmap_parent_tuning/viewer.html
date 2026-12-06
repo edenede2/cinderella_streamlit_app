@@ -62,14 +62,16 @@ details summary{cursor:pointer;font-weight:650}
     <div class="fields controls">
       <label>Edges<select id="basis">
         <option value="map">Selected in the full-sample fit</option>
+        <option value="bootstrap">Bootstrap frequency for outcome edges</option>
         <option value="inclusion">Exact BIC edge weight</option>
       </select></label>
-      <label id="min-label" hidden>Minimum support (%)<input id="min" type="number" min="1" max="100" value="20"></label>
-      <label id="direct-label" hidden>Minimum support for first hop (%)<input id="direct" type="number" min="1" max="100" placeholder="Same as other hops"></label>
+      <label id="min-label" hidden>Upstream BIC weight ≥ (%)<input id="min" type="number" min="0" max="100" step="0.1" value="20"></label>
+      <label id="direct-label" hidden><span id="direct-title">Outcome bootstrap frequency ≥ (%)</span><input id="direct" type="number" min="0" max="100" step="0.1" placeholder="Same threshold as upstream"></label>
       <label>Traversal<select id="direction"><option value="undirected">Full undirected component</option><option value="ancestors">Directed ancestors only</option></select></label>
       <label>Display<select id="extra"><option value="yes">Tree and additional links</option><option value="no">Tree only</option></select></label>
       <label>Depth<select id="depth"><option value="all">All depths</option></select></label>
     </div>
+    <p id="edge-filter-note" class="secondary" hidden>Direct outcome links use selection frequency across donor bootstrap draws. Upstream links use exact BIC edge weight.</p>
   </section>
   <div class="workspace">
     <section class="panel canvas-panel" aria-label="Network graph">
@@ -156,7 +158,6 @@ async function launchExplorer() {
   const data = await new Response(unpacked).json();
   const $ = id=>document.getElementById(id);
   const label = id=>data.nodes[id].label;
-  const parse = v=>Number.isNaN(Number(v))?v:Number(v);
   const colors = {outcome:'#b43149',CT:'#007e77',TS:'#3d68a1',cell:'#8d518b',pathology:'#985618',demographics:'#556879'};
   const names = {outcome:'Outcome',CT:'CT module',TS:'TS module',cell:'Cell signature',pathology:'Pathology',demographics:'Demographics and study'};
   const controls = ['outcome','arm','cap','sample','view','pathology','demographics','cells','screen'];
@@ -204,18 +205,32 @@ async function launchExplorer() {
   }
 
   function strength(edge) {
+    if ($('basis').value==='bootstrap' && edge[1]===current.target && edge[3]!==null && edge[4]>0) {
+      return edge[3]/edge[4];
+    }
     return edge[5]??0;
+  }
+
+  function threshold(id, fallback) {
+    const value = $(id).valueAsNumber;
+    return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
   }
 
   function activeEdges() {
     const mode = $('basis').value;
-    const min = parse($('min').value)||20;
-    const direct = parse($('direct').value)||min;
+    const upstream = threshold('min', 20);
+    const direct = threshold('direct', upstream);
     $('min-label').hidden = $('direct-label').hidden = mode==='map';
-    return allEdges.filter(edge=>{
-      if (mode==='map') return edge[2]===1;
-      const limit = edge.slice(0,2).includes(current.target)?direct:min;
-      return mode==='inclusion' ? edge[5]!==null&&100*edge[5]>=limit : 100*edge[3]>=current.N_boot*limit;
+    $('edge-filter-note').hidden = mode!=='bootstrap';
+    $('direct-title').textContent = mode==='bootstrap'
+      ? 'Outcome bootstrap frequency ≥ (%)' : 'Outcome BIC weight ≥ (%)';
+    return allEdges.filter(([, target, map, selected, draws, bic])=>{
+      if (mode==='map') return map===1;
+      const outcome = target===current.target;
+      if (outcome && mode==='bootstrap') {
+        return selected!==null && draws>0 && 100*selected>=draws*direct;
+      }
+      return bic!==null && 100*bic>=(outcome ? direct : upstream);
     });
   }
 
