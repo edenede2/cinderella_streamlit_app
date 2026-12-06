@@ -1583,9 +1583,9 @@ def main() -> None:
     entry = dataset_options[dataset_label]
     manifest = load_manifest(entry["manifest"])
     if entry.get("kind") == "paper1_additional_bn":
-        from additional_network_view import run_additional_view
+        import additional_network_view
 
-        run_additional_view((DATA_ROOT / entry["manifest"]).parent, manifest)
+        reload(additional_network_view).run_additional_view((DATA_ROOT / entry["manifest"]).parent, manifest)
         return
     if entry.get("kind") == "paper1_bn":
         renderer_mtime = (APP_ROOT / "paper1_network_view.py").stat().st_mtime_ns
