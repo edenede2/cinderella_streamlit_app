@@ -13,6 +13,7 @@ import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
+from module_correlations import show_correlations
 
 APP_ROOT = Path(__file__).parent
 DATA_ROOT = APP_ROOT / "data"
@@ -1350,6 +1351,7 @@ def run_module_view(manifest: dict, category_key: str | None, module_ann: pd.Dat
         edges = load_tsv(run["edges"])
         active_label = selected_label
         driver_pheno = run["phenotype"]
+        matrix_runs = [run["id"]]
     else:
         defaults = sorted(labels)[: min(3, len(labels))]
         selected = st.multiselect("Phenotypes to combine", sorted(labels), default=defaults, key="module_pheno_combo")
@@ -1359,6 +1361,7 @@ def run_module_view(manifest: dict, category_key: str | None, module_ann: pd.Dat
         nodes, edges, run = combine_runs([labels[item] for item in selected], "combined_module_phenotypes")
         active_label = " + ".join(selected)
         driver_pheno = None
+        matrix_runs = [labels[item]["id"] for item in selected]
 
     threshold = st.slider("Edge frequency threshold", 0.0, 1.0, 0.05, 0.005, key="module_threshold")
     max_edges = st.slider("Maximum displayed edges", 25, 700, 220, 25, key="module_max_edges")
@@ -1429,6 +1432,8 @@ def run_module_view(manifest: dict, category_key: str | None, module_ann: pd.Dat
         else:
             st.info("No selection table was available in this snapshot.")
 
+    show_correlations(DATA_ROOT / "datasets" / manifest["slug"], manifest, matrix_runs)
+
 
 def run_gene_view(manifest: dict, category_key: str | None, module_ann: pd.DataFrame, gene_ann: pd.DataFrame, ad_threshold: float) -> None:
     runs = manifest["gene_runs"]
@@ -1447,6 +1452,7 @@ def run_gene_view(manifest: dict, category_key: str | None, module_ann: pd.DataF
         edges = load_tsv(run["edges"])
         active_label = selected
         driver_pheno = run["phenotype"]
+        matrix_phenotypes = {driver_pheno}
     else:
         defaults = sorted(labels)[: min(3, len(labels))]
         selected_runs = st.multiselect("Gene-level runs to combine", sorted(labels), default=defaults, key="gene_run_combo")
@@ -1456,6 +1462,7 @@ def run_gene_view(manifest: dict, category_key: str | None, module_ann: pd.DataF
         nodes, edges, run = combine_runs([labels[item] for item in selected_runs], "combined_gene_runs")
         active_label = " + ".join(selected_runs)
         driver_pheno = None
+        matrix_phenotypes = {labels[item]["phenotype"] for item in selected_runs}
 
     threshold = st.slider("Edge frequency threshold", 0.0, 1.0, 0.05, 0.005, key="gene_threshold")
     max_edges = st.slider("Maximum displayed edges", 25, 700, 220, 25, key="gene_max_edges")
@@ -1533,6 +1540,8 @@ def run_gene_view(manifest: dict, category_key: str | None, module_ann: pd.DataF
                         record[col] = category_value(ann, col, ad_threshold)
             ann_rows.append(record)
         st.dataframe(pd.DataFrame(ann_rows), use_container_width=True, height=500)
+    matrix_runs = [r["id"] for r in manifest["module_runs"] if r["phenotype"] in matrix_phenotypes]
+    show_correlations(DATA_ROOT / "datasets" / manifest["slug"], manifest, matrix_runs)
 
 
 def render_source_info() -> None:
@@ -1589,7 +1598,7 @@ def main() -> None:
         return
     if entry.get("kind") == "paper1_bn":
         renderer_mtime = (APP_ROOT / "paper1_network_view.py").stat().st_mtime_ns
-        load_paper1_renderer(renderer_mtime)(manifest,load_tsv)
+        load_paper1_renderer(renderer_mtime)(manifest,load_tsv,(DATA_ROOT / entry["manifest"]).parent)
         return
 
     with st.sidebar:

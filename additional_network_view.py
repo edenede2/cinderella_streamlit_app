@@ -100,6 +100,12 @@ def build_document(directory: Path, manifest: dict, target: dict) -> str:
     if annotation := manifest.get('kegg_enrichment'):
         data['kegg'] = read_block(directory, annotation)
         template = prepare_kegg_colors(template)
+    if correlation := manifest.get('module_correlations'):
+        from module_correlations import load_payload, prepare_correlations
+
+        data['moduleCorrelations'] = load_payload(directory, correlation, [m['model'] for m in data['models']],
+                                                  read_block)
+        template = prepare_correlations(template)
     raw = json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
     packed = base64.b64encode(gzip.compress(raw,compresslevel=3,mtime=0)).decode()
     return template.replace('%%AGGREGATE_DATA%%',packed)
@@ -119,4 +125,6 @@ def run_additional_view(directory: Path, manifest: dict) -> None:
     st.caption(f"{target['n_models']:,} network configurations for {outcome}.")
     with st.spinner('Loading the network explorer…'):
         height = 1480 if 'outcome_visuals' in manifest else 1180
+        if manifest.get('module_correlations'):
+            height += 1160
         components.html(build_document(directory,manifest,target),height=height,scrolling=True)

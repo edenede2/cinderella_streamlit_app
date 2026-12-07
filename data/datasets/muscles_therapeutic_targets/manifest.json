@@ -413,5 +413,21 @@
     "all_module_phenotype_correlations": "datasets/muscles_therapeutic_targets/tables/all_module_phenotype_correlations.tsv",
     "driver_genes_all_phenotypes": "datasets/muscles_therapeutic_targets/tables/driver_genes_all_phenotypes.tsv"
   },
-  "module_annotations": "datasets/muscles_therapeutic_targets/tables/module_target_summary.tsv"
+  "module_annotations": "datasets/muscles_therapeutic_targets/tables/module_target_summary.tsv",
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "0908875b07d4b78d8d475e0df72407d13539ef140c4a011acfe32c7be86c70f8"
+    },
+    "contexts": {
+      "inputs": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart"
+        ],
+        "sha256": "452af2f2d274b56bf2e6dac12c4e90ddc0f8b8439ebbc3ee40ff820967a46590"
+      }
+    }
+  }
 }

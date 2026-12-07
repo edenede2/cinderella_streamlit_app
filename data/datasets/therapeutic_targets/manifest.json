@@ -402,5 +402,21 @@
     "driver_genes_all_phenotypes": "datasets/therapeutic_targets/tables/driver_genes_all_phenotypes.tsv",
     "driver_genes_therapeutic": "datasets/therapeutic_targets/tables/driver_genes_therapeutic_summary.tsv"
   },
-  "module_annotations": "datasets/therapeutic_targets/tables/module_target_summary.tsv"
+  "module_annotations": "datasets/therapeutic_targets/tables/module_target_summary.tsv",
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "3b1c3988c578a4f1eda5e6f76fed1aa5e3e55ac43326aa9e7a9dd77a7c67583a"
+    },
+    "contexts": {
+      "inputs": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart"
+        ],
+        "sha256": "42b5e8055731028fbeb6a0ec3292a3d3335285424722c1fa4d6b11fb8dfad0a2"
+      }
+    }
+  }
 }

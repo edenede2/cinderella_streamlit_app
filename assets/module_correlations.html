@@ -1,0 +1,25 @@
+<style>
+  #module-correlations{margin:28px 0 12px;padding:20px;border:1px solid #ccd9e3;border-radius:12px;background:#fff;color:#173047;font:15px/1.45 system-ui,sans-serif}
+  #module-correlations h2{font-size:22px;margin:0 0 8px}
+  #module-correlations h3{font-size:16px;margin:0}
+  #module-correlations p{margin:4px 0 10px}
+  #module-correlations [hidden]{display:none !important}
+  .module-corr-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 6px}
+  .module-corr-toolbar button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #aabdc9;border-radius:6px;background:#f8fbff;color:#173047;cursor:pointer}
+  .module-corr-scroll{max-height:510px;overflow:auto;border:1px solid #dce5ec;border-radius:5px;background:#f9fbfd}
+  .module-corr-scroll[data-matrix="phenotype"]{max-height:355px}
+  .module-corr-scroll canvas{display:block;touch-action:manipulation}
+  .module-corr-scroll canvas:focus-visible{outline:2px solid #215b9b;outline-offset:-2px}
+  .module-corr-readout{min-height:25px;color:#314b63;font-size:14px}
+  .module-corr-legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:#314b63}
+  .module-corr-ramp{width:118px;height:10px;border-radius:8px;background:linear-gradient(to right,#ad461e,#fafbfc,#225d9b);border:1px solid #ccd9e3}
+  .module-corr-na{width:12px;height:10px;background:#dce4ea;display:inline-block;margin-left:8px}
+  @media(max-width:540px){#module-correlations{padding:12px}}
+</style>
+<section id="module-correlations" aria-labelledby="module-corr-title">
+  <h2 id="module-corr-title">Screened score correlations</h2>
+  <p id="module-corr-summary"></p>
+  <div class="module-corr-legend" aria-label="Correlation color scale"><span>−1</span><span class="module-corr-ramp"></span><span>+1</span><span class="module-corr-na"></span><span>Unavailable</span></div>
+  <p id="module-corr-unavailable" hidden>Correlation data are unavailable for this configuration.</p>
+  <div id="module-corr-charts"></div>
+</section>

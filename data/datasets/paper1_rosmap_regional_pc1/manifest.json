@@ -309,5 +309,27 @@
       "kegg_regional.json.gz"
     ],
     "sha256": "2c53b8b37a0511fbd1631376b9236b02af1519afa96e9f817915eb76c0dd70d1"
+  },
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "de52120755fae01fad95747c96b616c9f6b8d02b3623319e688bcfb0cd52e5dd"
+    },
+    "contexts": {
+      "raw_pc1": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart"
+        ],
+        "sha256": "49536141574db200d57b229e6c10776ab4aa40469bc20a15de3fe98e9b4acab2"
+      },
+      "demog_residual": {
+        "files": [
+          "module_correlations/matrix001.00.gzpart"
+        ],
+        "sha256": "13bca5663cb3efe80ef2433fd9d02469785c3ddd912008a41017738d3241d6b8"
+      }
+    }
   }
 }

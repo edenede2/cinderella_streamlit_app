@@ -111,5 +111,21 @@
     "normality": "datasets/parallel_phenos_40/tables/normality_test_results.tsv",
     "selected_modules": "datasets/parallel_phenos_40/tables/reduced_modules_table.tsv"
   },
-  "module_annotations": "datasets/parallel_phenos_40/tables/module_target_summary.tsv"
+  "module_annotations": "datasets/parallel_phenos_40/tables/module_target_summary.tsv",
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "d1f243118557a0fa7f36d2e69c2159edf99d7ed9e8aaec56bf30b9a817e5c620"
+    },
+    "contexts": {
+      "inputs": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart"
+        ],
+        "sha256": "e86dd7e002769808ed67be51662156fa179753747eb753555d4f642c1af2a8fe"
+      }
+    }
+  }
 }

@@ -2514,5 +2514,375 @@
       "kegg_expanded.json.gz"
     ],
     "sha256": "3ab7caf6d0af8de5673ded9993706cf9e67ef2882a07ddfa663cb34f1146a463"
+  },
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "19f064cf209e9cae4b4d0fdef0ee607eceaf90d4602530f4e26688ab7859c2c7"
+    },
+    "contexts": {
+      "0000": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart"
+        ],
+        "sha256": "669855be2a941d93de42343fe94d2864b04386474e4e50ee1f18c58c3829e802"
+      },
+      "0001": {
+        "files": [
+          "module_correlations/matrix001.00.gzpart"
+        ],
+        "sha256": "3975e5c94bf89851fbe36390971c318f47db2c3168c5ed864b87823550e34429"
+      },
+      "0002": {
+        "files": [
+          "module_correlations/matrix002.00.gzpart"
+        ],
+        "sha256": "248c1eb40859bdbab9192be775975b6ac54b38e64266b4c7c48e2a7071e2e3e1"
+      },
+      "0003": {
+        "files": [
+          "module_correlations/matrix003.00.gzpart"
+        ],
+        "sha256": "ae693c2d0316d4271a18820a13149a3c25d843adc6795e1b7055df63dbabf5df"
+      },
+      "0004": {
+        "files": [
+          "module_correlations/matrix004.00.gzpart"
+        ],
+        "sha256": "40b35b524310022970cd7dc49ddd65c89f707f07e3878f2ecb810e6e4ef5a6f2"
+      },
+      "0005": {
+        "files": [
+          "module_correlations/matrix005.00.gzpart"
+        ],
+        "sha256": "4e80038414a7a596bed96367fb6b63d28f9feb7369351483b35f6fccdf5e62d0"
+      },
+      "0006": {
+        "files": [
+          "module_correlations/matrix006.00.gzpart"
+        ],
+        "sha256": "ccdd60160694976263c99e494ea6ade302a1db329afd825bdf3902675d6ca519"
+      },
+      "0007": {
+        "files": [
+          "module_correlations/matrix007.00.gzpart"
+        ],
+        "sha256": "6f8985772b2e8f70294a2a1d340396f322f5edf39840517f52e752d4d4820ddf"
+      },
+      "0008": {
+        "files": [
+          "module_correlations/matrix008.00.gzpart"
+        ],
+        "sha256": "c20f3dcede951d0529da315db5525a21a4482de5471e6010fad547fe526a447e"
+      },
+      "0009": {
+        "files": [
+          "module_correlations/matrix009.00.gzpart"
+        ],
+        "sha256": "878a190400b4887c08abc56b0b7439327c9847fb74100f0de2895acf485fa393"
+      },
+      "0100": {
+        "files": [
+          "module_correlations/matrix010.00.gzpart"
+        ],
+        "sha256": "d3ec89428f2bceccc81a034b2ca0feb243703e8ba24fbde76fda5ff130b5a8d6"
+      },
+      "0101": {
+        "files": [
+          "module_correlations/matrix011.00.gzpart"
+        ],
+        "sha256": "9ebc79b189bb5adeab751881678b9b0a0676f32fb7c6fa833fb908492cd31961"
+      },
+      "0102": {
+        "files": [
+          "module_correlations/matrix012.00.gzpart"
+        ],
+        "sha256": "54910d97c65da55e52a37da2ecd6f8e69ddd36df49e50eccb2adbefb0d681528"
+      },
+      "0103": {
+        "files": [
+          "module_correlations/matrix013.00.gzpart"
+        ],
+        "sha256": "c5c9a9cbbbd45881251274f4556164e515e2fa33a3f90e056308418782d18bd6"
+      },
+      "0104": {
+        "files": [
+          "module_correlations/matrix014.00.gzpart"
+        ],
+        "sha256": "1f3db44d41e921edace0aa884404b75abae86cba0850d4e4975c0c34214586d2"
+      },
+      "0105": {
+        "files": [
+          "module_correlations/matrix015.00.gzpart"
+        ],
+        "sha256": "77494dac45e54a1ede43331d54c21a3afc4f5ba16320358c7a5b262e56d49042"
+      },
+      "0106": {
+        "files": [
+          "module_correlations/matrix016.00.gzpart"
+        ],
+        "sha256": "2d4572a468fa88a19d377ed79eaf71ef72b3c0507b7af11811cfb8c9778213f8"
+      },
+      "0107": {
+        "files": [
+          "module_correlations/matrix017.00.gzpart"
+        ],
+        "sha256": "8748ac2562e87e9a837fae942b22a5452bfe3bb6841f3832cbd2189d4be22612"
+      },
+      "0108": {
+        "files": [
+          "module_correlations/matrix018.00.gzpart"
+        ],
+        "sha256": "f61c1c1d111558e9b17745c3c84ab795bac13ef6fc43ca36960fad0f3bfb1dd8"
+      },
+      "0109": {
+        "files": [
+          "module_correlations/matrix019.00.gzpart"
+        ],
+        "sha256": "af8fd3bbbe14991f832b13afebaa4fe27d0fe9d790678506da841ba0e187c828"
+      },
+      "0200": {
+        "files": [
+          "module_correlations/matrix020.00.gzpart"
+        ],
+        "sha256": "e11c8580b67c0b357d72842fe24dc3fa78e590c224d4708fdca88deef051db7c"
+      },
+      "0201": {
+        "files": [
+          "module_correlations/matrix021.00.gzpart"
+        ],
+        "sha256": "947d173d1a6e826d1c11f0bd1f2c1ad3f6e6ff9df77069ad1cb8075094bb597d"
+      },
+      "0202": {
+        "files": [
+          "module_correlations/matrix022.00.gzpart"
+        ],
+        "sha256": "63e3d410590a09e1fb4f3ee264a913e305453e834b6e807c37c03ffc8e63b3e9"
+      },
+      "0203": {
+        "files": [
+          "module_correlations/matrix023.00.gzpart"
+        ],
+        "sha256": "697ddb4e1e536ea0298adece2d3c1960b4cabae72b8f844b5790648253fc29a7"
+      },
+      "0204": {
+        "files": [
+          "module_correlations/matrix024.00.gzpart"
+        ],
+        "sha256": "b9af720d82d80fce081a37307fed30a9acf50c2e59aeb59be2e1b43a77e5c522"
+      },
+      "0205": {
+        "files": [
+          "module_correlations/matrix025.00.gzpart"
+        ],
+        "sha256": "c418da0ae581523171f2053de7f63a09594a6c50cf62fa84f8fdcbe78d3c5e28"
+      },
+      "0206": {
+        "files": [
+          "module_correlations/matrix026.00.gzpart"
+        ],
+        "sha256": "cecc5af9b9d8b51f77bdf34ed84715df6a91382946af6eefc94212e3890a78e0"
+      },
+      "0207": {
+        "files": [
+          "module_correlations/matrix027.00.gzpart"
+        ],
+        "sha256": "5da0ef46e4ef756d31a1aaedffd4b581885cd88d2540c3b4c3c05adc38db8f23"
+      },
+      "0208": {
+        "files": [
+          "module_correlations/matrix028.00.gzpart"
+        ],
+        "sha256": "c8df0ba2fb5ed629a722e572bee512a3deb3e893887ce091f323c5c0de3d4ff5"
+      },
+      "0209": {
+        "files": [
+          "module_correlations/matrix029.00.gzpart"
+        ],
+        "sha256": "8d0364a9223c517ec175dcad60cc7b181d81b9ceddf53c449ce0d35c1771cabf"
+      },
+      "0300": {
+        "files": [
+          "module_correlations/matrix030.00.gzpart"
+        ],
+        "sha256": "27fc67c3ee6cab4149ff315e5ba3cab7db1fc7c32a882cb9fcf6c1bdd09fec9a"
+      },
+      "0301": {
+        "files": [
+          "module_correlations/matrix031.00.gzpart"
+        ],
+        "sha256": "2eecd5553f5ded705d83e0f4c3f3b15c569594dbecc3f6bc1eecacd32ca583ab"
+      },
+      "0302": {
+        "files": [
+          "module_correlations/matrix032.00.gzpart"
+        ],
+        "sha256": "59d09fc84e871063ddeb46e32eb48ed7de682324e67caefe89c2db2e0d888724"
+      },
+      "0303": {
+        "files": [
+          "module_correlations/matrix033.00.gzpart"
+        ],
+        "sha256": "7e8654a66f3a52dd67a15a952b8bd47e10957679b29c1d2c941977a68ed6598a"
+      },
+      "0304": {
+        "files": [
+          "module_correlations/matrix034.00.gzpart"
+        ],
+        "sha256": "7631afb18e92fcb100cee05e85cea0d356810a5e8b65862d7ce382bfd4500292"
+      },
+      "0305": {
+        "files": [
+          "module_correlations/matrix035.00.gzpart"
+        ],
+        "sha256": "c3745e0089ad7ce216556efc5dd7a76a9ae15fc57bbfcd6ca76231125d624442"
+      },
+      "0306": {
+        "files": [
+          "module_correlations/matrix036.00.gzpart"
+        ],
+        "sha256": "4ba13de81af572a851c717ba1ab40d6bf74e1dd9b6f9eaba611d80f459a138f9"
+      },
+      "0307": {
+        "files": [
+          "module_correlations/matrix037.00.gzpart"
+        ],
+        "sha256": "a38bce3736665f2ee359579bbddefb2ff9f8897e9018fa19431308c10769967b"
+      },
+      "0308": {
+        "files": [
+          "module_correlations/matrix038.00.gzpart"
+        ],
+        "sha256": "f38eda225a367ec425cf4368a791b37319d21a275273f8e5a08f508c38ffca43"
+      },
+      "0309": {
+        "files": [
+          "module_correlations/matrix039.00.gzpart"
+        ],
+        "sha256": "c32e4a26c8e3434367dd6c2a3f31a9cbb11a82148db70923ddee82704a4bf6d6"
+      },
+      "0400": {
+        "files": [
+          "module_correlations/matrix040.00.gzpart"
+        ],
+        "sha256": "706a68c5c0aa23b5d4a8bd9d7f40d382121aa286d560b2107eb2eb3a1e70583d"
+      },
+      "0401": {
+        "files": [
+          "module_correlations/matrix041.00.gzpart"
+        ],
+        "sha256": "a86625234c2921b6fda846319af61a74fea8181a1a2c626d4039fe9fbe875811"
+      },
+      "0402": {
+        "files": [
+          "module_correlations/matrix042.00.gzpart"
+        ],
+        "sha256": "029e9aff58618c61c60b4612bea504a054365c81e71f5c1a65430241be4f6ce8"
+      },
+      "0403": {
+        "files": [
+          "module_correlations/matrix043.00.gzpart"
+        ],
+        "sha256": "11025675e00d6c6a0f01b57bb1ab5df5e3b32e5bac6976c0057ab54aa985819b"
+      },
+      "0404": {
+        "files": [
+          "module_correlations/matrix044.00.gzpart"
+        ],
+        "sha256": "4030df997b4788674552a7fcaba145ed443bca4d1c23bc57a3bd994d9b075f3c"
+      },
+      "0405": {
+        "files": [
+          "module_correlations/matrix045.00.gzpart"
+        ],
+        "sha256": "25cc84589aa295dd92e445cf5265b5f4927299180da383e075f8a63aa3af1a68"
+      },
+      "0406": {
+        "files": [
+          "module_correlations/matrix046.00.gzpart"
+        ],
+        "sha256": "2f4f5e5e02b63700c8836b7dd3331b98a637c958ae3a99e0b4db6e38c5aad797"
+      },
+      "0407": {
+        "files": [
+          "module_correlations/matrix047.00.gzpart"
+        ],
+        "sha256": "22747672ea8e5ad5864eae66dedd173f9ae07d75cf08e66241d38f5be3767ac9"
+      },
+      "0408": {
+        "files": [
+          "module_correlations/matrix048.00.gzpart"
+        ],
+        "sha256": "1494b2e16c8230ea296b02496ac75663f20766e9e60ce049de51e048af4be9f1"
+      },
+      "0409": {
+        "files": [
+          "module_correlations/matrix049.00.gzpart"
+        ],
+        "sha256": "19c10855eadaa813f22973377b5df97ba4119f49a0009bebbf9f314b026db25f"
+      },
+      "0500": {
+        "files": [
+          "module_correlations/matrix050.00.gzpart"
+        ],
+        "sha256": "316c39cd934ed1a03dd336968150a0b6055060704332eb68e544524d2cfe3144"
+      },
+      "0501": {
+        "files": [
+          "module_correlations/matrix051.00.gzpart"
+        ],
+        "sha256": "91a866db354a8e3f8416894237440429d39a921a4aa1e410cc4c87a619cdb090"
+      },
+      "0502": {
+        "files": [
+          "module_correlations/matrix052.00.gzpart"
+        ],
+        "sha256": "e2637d1f5345c210a761b42b249daad8f2172f0df533e4e40e556479f01ff167"
+      },
+      "0503": {
+        "files": [
+          "module_correlations/matrix053.00.gzpart"
+        ],
+        "sha256": "136ada263a9395eae411332244b2435a4cf4d1890acbd8d053d602850c84d5bc"
+      },
+      "0504": {
+        "files": [
+          "module_correlations/matrix054.00.gzpart"
+        ],
+        "sha256": "449b4d3faff4ad352c9c6f749c4ab203999a4957d6611d1f4335dc3f271a110e"
+      },
+      "0505": {
+        "files": [
+          "module_correlations/matrix055.00.gzpart"
+        ],
+        "sha256": "ee9d46c078bafb635674ad786d414b09369dcaebbf046acfb4a3f958429c8c93"
+      },
+      "0506": {
+        "files": [
+          "module_correlations/matrix056.00.gzpart"
+        ],
+        "sha256": "893fbada7039888e372b64b48dd6d0c57a5943dc08857db35f427da05e662cf8"
+      },
+      "0507": {
+        "files": [
+          "module_correlations/matrix057.00.gzpart"
+        ],
+        "sha256": "40e6a5394e1f367d383fdc1cec315546763ce727b98804fa0453111eb9bd02f4"
+      },
+      "0508": {
+        "files": [
+          "module_correlations/matrix058.00.gzpart"
+        ],
+        "sha256": "d51802710cad061cd1a9226ef24d24aea60837b08e117207d58c2e09ae1ef3d6"
+      },
+      "0509": {
+        "files": [
+          "module_correlations/matrix059.00.gzpart"
+        ],
+        "sha256": "e2bbb1e0987f3439fbe4115a3abc21b1befed36f7dacc6a54b3d941fa7293a8c"
+      }
+    }
   }
 }

@@ -401,5 +401,21 @@
     "all_module_phenotype_correlations": "datasets/brain_control_therapeutic_targets/tables/all_module_phenotype_correlations.tsv",
     "driver_genes_all_phenotypes": "datasets/brain_control_therapeutic_targets/tables/driver_genes_all_phenotypes.tsv"
   },
-  "module_annotations": "datasets/brain_control_therapeutic_targets/tables/module_target_summary.tsv"
+  "module_annotations": "datasets/brain_control_therapeutic_targets/tables/module_target_summary.tsv",
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "17a2a6b040e18bc7b06057f1acf0267afcc1e40651c2db7b6dd708c280bc6e9d"
+    },
+    "contexts": {
+      "inputs": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart"
+        ],
+        "sha256": "f80c5190393f4631d49cca35ff0b7bcea4ffeb2bac9c688c83aa39853afa3676"
+      }
+    }
+  }
 }

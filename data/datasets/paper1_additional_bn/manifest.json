@@ -673,5 +673,80 @@
       "kegg_expanded.json.gz"
     ],
     "sha256": "3ab7caf6d0af8de5673ded9993706cf9e67ef2882a07ddfa663cb34f1146a463"
+  },
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "d24327f5e40327a0a9663a2632d58372e90b9c6961c32dc8bf5ab8ec77e8d9b9"
+    },
+    "contexts": {
+      "00": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart",
+          "module_correlations/matrix000.01.gzpart"
+        ],
+        "sha256": "2acbd5cee21e4382bfc83a6b8c29a57747812a6f5cd42224374206e567166ecf"
+      },
+      "01": {
+        "files": [
+          "module_correlations/matrix001.00.gzpart",
+          "module_correlations/matrix001.01.gzpart"
+        ],
+        "sha256": "2ac6faaf54b47881082aa570cdd23677b0ff842404271b72f61c1c84e1c55d63"
+      },
+      "02": {
+        "files": [
+          "module_correlations/matrix002.00.gzpart",
+          "module_correlations/matrix002.01.gzpart"
+        ],
+        "sha256": "f65a6cf69e5b0f83b9e421b4cd5760e180cc8a7a818202ef982dfcfb463ffd86"
+      },
+      "03": {
+        "files": [
+          "module_correlations/matrix003.00.gzpart",
+          "module_correlations/matrix003.01.gzpart"
+        ],
+        "sha256": "edb893e0e20be7d097d37cc224bb81ecfd1d1b120ffc560df048adced82e9894"
+      },
+      "04": {
+        "files": [
+          "module_correlations/matrix004.00.gzpart",
+          "module_correlations/matrix004.01.gzpart"
+        ],
+        "sha256": "5c8649bc7f2d185f2a19e5f42f0275dee4ac8f6442f25a3affe01bcfced41cf9"
+      },
+      "05": {
+        "files": [
+          "module_correlations/matrix005.00.gzpart"
+        ],
+        "sha256": "b4304295e53c1313f5c991445bc86d12d7a11cdbc12f843b6f9667a74e9ebd73"
+      },
+      "06": {
+        "files": [
+          "module_correlations/matrix006.00.gzpart"
+        ],
+        "sha256": "598083ceb9350de9cf37e23991e7abedc6053678146e14250b9f2ee01fce0f2c"
+      },
+      "07": {
+        "files": [
+          "module_correlations/matrix007.00.gzpart"
+        ],
+        "sha256": "ac421bfa987aa3653fe33544c06f2427faa049303d23b86428ec62b66d773b5c"
+      },
+      "08": {
+        "files": [
+          "module_correlations/matrix008.00.gzpart"
+        ],
+        "sha256": "2d19fde8ef821ef8a2e04c2b1b912c32a0a939ff896ebc2260d2d05767b2291b"
+      },
+      "09": {
+        "files": [
+          "module_correlations/matrix009.00.gzpart"
+        ],
+        "sha256": "887044bff5139a64c84477405ea324f8d687b8a93998d8ba59f829c58ddbe93a"
+      }
+    }
   }
 }

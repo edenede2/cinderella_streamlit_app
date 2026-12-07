@@ -317,7 +317,7 @@ def show_joint_paths(saved, view, choices):
         st.dataframe(pd.DataFrame(display),use_container_width=True,hide_index=True)
 
 
-def run_paper1_view(manifest, load_tsv):
+def run_paper1_view(manifest, load_tsv, directory=None):
     model_catalog = load_tsv(manifest["models"])
     edges = load_tsv(manifest["edges"])
     upstream = load_tsv(manifest["upstream"])
@@ -438,3 +438,8 @@ def run_paper1_view(manifest, load_tsv):
             "Upstream fits are local to their target node. Paths assemble these local fits under the specified "
             "ordering and describe conditional associations."
         )
+
+    if directory is not None:
+        from module_correlations import show_correlations
+
+        show_correlations(directory, manifest, [model_id])

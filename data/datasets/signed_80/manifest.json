@@ -539,5 +539,21 @@
     "selected_modules": "datasets/signed_80/tables/reduced_modules_table.tsv",
     "driver_genes_summary": "datasets/signed_80/tables/driver_genes_summary.tsv"
   },
-  "module_annotations": "datasets/signed_80/tables/module_target_summary.tsv"
+  "module_annotations": "datasets/signed_80/tables/module_target_summary.tsv",
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "6bee1f53ba8a02ae511e3cfb0d63737e16df256ec057628a1527f419d8a6b469"
+    },
+    "contexts": {
+      "inputs": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart"
+        ],
+        "sha256": "737a5198688a54a1771f4e0f118d664942afe8681f965c3983e467593b4dc20c"
+      }
+    }
+  }
 }

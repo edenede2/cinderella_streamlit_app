@@ -33,5 +33,136 @@
     "paper1/20261202_layered_demographics_decline/tables/network_paths.tsv": "27bb7695e263e9957512e15486aeb6198841e406027993f58033229a8ba424a5"
   },
   "n_models": 600,
-  "n_edges": 36871
+  "n_edges": 36871,
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "f3f2efb4e467f84f06fded13378f9eda23d3624c5bd320fa7de8656c984b1e95"
+    },
+    "contexts": {
+      "Original": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart",
+          "module_correlations/matrix000.01.gzpart"
+        ],
+        "sha256": "79975cb36b520cefe73bfdd86ad0a7838f75b6f7a81bd4948418e6e38f30915b"
+      },
+      "RIN + PMI + sequencing QC": {
+        "files": [
+          "module_correlations/matrix001.00.gzpart"
+        ],
+        "sha256": "3bb86bc83ef16ae694275bc06f7424a1bf903c3351f52b64886855912837b026"
+      },
+      "RIN + PMI": {
+        "files": [
+          "module_correlations/matrix002.00.gzpart"
+        ],
+        "sha256": "ccabe176fdd232c456d8db44fa1e0ce13f00e8b02454216904d75929c9bd6168"
+      },
+      "at_cogn_global": {
+        "files": [
+          "module_correlations/matrix003.00.gzpart"
+        ],
+        "sha256": "aafcb6328a2ba794178e0e06fc34e10f188c964eaf71506364c41098c5368060"
+      },
+      "at_cogng_demog_slope": {
+        "files": [
+          "module_correlations/matrix004.00.gzpart"
+        ],
+        "sha256": "baf6b6a18911c15b2ada6689cf1971a74635a81a4eef3dc2db461862f9b80bc3"
+      },
+      "single_gpath_cogn_global_box": {
+        "files": [
+          "module_correlations/matrix005.00.gzpart"
+        ],
+        "sha256": "a02835f53e1a97cc154b50b46289a4a9a3db175e884c6083adb9a59daf8eaa5b"
+      },
+      "single_gpath_cogn_global_rank": {
+        "files": [
+          "module_correlations/matrix006.00.gzpart"
+        ],
+        "sha256": "ef68900c116cf835b96d02f9f90a3c6bb84dfdb10f3ac57c9d2db5f7c47ddd76"
+      },
+      "single_gpath_cogng_demog_slope_box": {
+        "files": [
+          "module_correlations/matrix007.00.gzpart"
+        ],
+        "sha256": "08d7b84f917d276ffd7c6bd4ee9dc692b6a995acffa3a87b1452369ffd9adfc8"
+      },
+      "single_gpath_cogng_demog_slope_rank": {
+        "files": [
+          "module_correlations/matrix008.00.gzpart"
+        ],
+        "sha256": "b596e6fc5ed3958615f6dba162464a11d5cd05deb518ed81e2844d45cb2c69b2"
+      },
+      "single_tangsqrt_est_8reg_cogn_global_box": {
+        "files": [
+          "module_correlations/matrix009.00.gzpart"
+        ],
+        "sha256": "61600309416c0be861d1d2e3d119b3f2b86af64595e77cc53a5c1ecf41020f64"
+      },
+      "single_tangsqrt_est_8reg_cogn_global_rank": {
+        "files": [
+          "module_correlations/matrix010.00.gzpart"
+        ],
+        "sha256": "6bf3f700c156a3cf9fb845ed32498388fecf3f2255f4fb82249f82674ae7d2fa"
+      },
+      "single_tangsqrt_est_8reg_cogng_demog_slope_box": {
+        "files": [
+          "module_correlations/matrix011.00.gzpart"
+        ],
+        "sha256": "0ae54d05c02829940a653a56e41202ba8aa4ae9c0365a5835bbb593955cacc9f"
+      },
+      "single_tangsqrt_est_8reg_cogng_demog_slope_rank": {
+        "files": [
+          "module_correlations/matrix012.00.gzpart"
+        ],
+        "sha256": "361322a6ea6af0114d0176ccd7ad54ef244e4f014fae194a7608f07713adde3e"
+      },
+      "single_amylsqrt_est_8reg_cogn_global_box": {
+        "files": [
+          "module_correlations/matrix013.00.gzpart"
+        ],
+        "sha256": "3a11ea912eb66ce7960aef551f24b27296c9082f0196532318853288d144125c"
+      },
+      "single_amylsqrt_est_8reg_cogn_global_rank": {
+        "files": [
+          "module_correlations/matrix014.00.gzpart"
+        ],
+        "sha256": "f54865b890774dddd64356c5784cbbf7acbaf4d2401ba5d4d0677d1f145ab06a"
+      },
+      "single_amylsqrt_est_8reg_cogng_demog_slope_box": {
+        "files": [
+          "module_correlations/matrix015.00.gzpart"
+        ],
+        "sha256": "39e226f42fbe7f3d9824af7723d87b6713af85b1a217d812f7f69ef4bebd6933"
+      },
+      "single_amylsqrt_est_8reg_cogng_demog_slope_rank": {
+        "files": [
+          "module_correlations/matrix016.00.gzpart"
+        ],
+        "sha256": "b5280b2f92cf7437481a3cf5d5b157eeb2783b9577b3d8957b70acce7f218fb0"
+      },
+      "early": {
+        "files": [
+          "module_correlations/matrix017.00.gzpart"
+        ],
+        "sha256": "d42e8423fff47246b02691d679efe49a0157ede18d28b945051b5ee8a17ea16e"
+      },
+      "all_joint": {
+        "files": [
+          "module_correlations/matrix018.00.gzpart"
+        ],
+        "sha256": "393c36068dc9af645b3831449797dd05afce65ffe84c4301a5b3672ec2320a83"
+      },
+      "layered": {
+        "files": [
+          "module_correlations/matrix019.00.gzpart"
+        ],
+        "sha256": "4a334e666da9db2c34f58ed5983c60b013b90c6e1a9bcd693cbc7a79f274fcb0"
+      }
+    }
+  }
 }
