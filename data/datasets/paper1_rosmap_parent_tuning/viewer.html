@@ -43,7 +43,7 @@ details summary{cursor:pointer;font-weight:650}
 <body>
 <header>
   <h1>ROSMAP cognitive networks · parent-cap sensitivity</h1>
-  <p>Explore the 277-donor networks across five parent caps. Defaults use the previously selected candidate roster and the smallest cap within 0.5% of the minimum held-out RMSE at that K.</p>
+  <p>Compare candidate counts K from 20 to 120 and parent caps from 2 to 6. Each whole-module PC1 uses genes from the regions comprising its L4 module.</p>
 </header>
 <main>
   <section class="panel" aria-label="Choose a network">
@@ -54,7 +54,7 @@ details summary{cursor:pointer;font-weight:650}
       <label>Pathology nodes<select id="pathology"></select></label>
       <label>Demographic roots<select id="demographics"></select></label>
       <label>Cell signatures<select id="cells"></select></label>
-      <label>Screen at the outcome<select id="screen"></select></label>
+      <label>Candidate scores (K)<select id="screen"></select></label>
 <label>Module score treatment<select id="arm"></select></label>
 <label>Maximum parents per node<select id="cap"></select></label>
     </div>
@@ -160,8 +160,9 @@ async function launchExplorer() {
   const label = id=>data.nodes[id].label;
   const colors = {outcome:'#b43149',CT:'#007e77',TS:'#3d68a1',cell:'#8d518b',pathology:'#985618',demographics:'#556879'};
   const names = {outcome:'Outcome',CT:'CT module',TS:'TS module',cell:'Cell signature',pathology:'Pathology',demographics:'Demographics and study'};
-  const controls = ['outcome','arm','cap','sample','view','pathology','demographics','cells','screen'];
-  const preferred = [String(data.models.find(m=>data.nodes[m.target].id===new URLSearchParams(location.search).get('outcome'))?.target??data.models[0].target),null,null,'Matched complete-region donors','Global PC1','Amyloid + tangles','true','true','All'];
+  const controls = ['outcome','arm','screen','cap','sample','view','pathology','demographics','cells'];
+  const requestedOutcome = new URLSearchParams(location.search).get('outcome');
+  const preferredOutcome = data.models.find(m=>data.nodes[m.target].id===requestedOutcome)?.target ?? data.models[0].target;
   let current, component, allEdges, pos, selected, font = 12;
   function options(field, values, previous, text) {
     const dropdown = $(field);
@@ -171,10 +172,15 @@ async function launchExplorer() {
   }
   function choose() {
     let candidates = data.models;
-    controls.forEach((field,i)=>{
-      const before = $(field).value || preferred[i];
+    controls.forEach(field=>{
       const key = field==='outcome'?'target':field;
       const vals = [...new Set(candidates.map(row=>row[key]))];
+      if (field==='screen'||field==='cap') vals.sort((a,b)=>a-b);
+      const fallback = field==='outcome' ? preferredOutcome
+        : field==='screen' ? candidates.find(m=>m.recommended)?.screen
+        : field==='cap' ? (candidates.find(m=>m.recommended)?.cap ?? candidates[0].default_cap)
+        : undefined;
+      const before = $(field).value || fallback;
       const format = field==='outcome'?label:value=>{
         if (key==='screen') return value==='All'?'All eligible module scores':`Top ${value} module scores in each fit`;
         return value===true?'Included':value===false?'Excluded':value;
@@ -397,8 +403,9 @@ async function launchExplorer() {
     setTimeout(()=>URL.revokeObjectURL(url),800);
   });
   controls.forEach(id=>$(id).addEventListener('change',()=>{
-    if(id==='outcome') $('arm').selectedIndex=-1;
-    if(id==='outcome'||id==='arm') $('cap').selectedIndex=-1;
+    if(id==='outcome') {
+      for(const field of ['arm','screen','cap']) $(field).selectedIndex=-1;
+    }
     choose();
   }));
   ['basis','min','direct','direction','extra','depth'].forEach(id=>$(id).addEventListener('change',update));
