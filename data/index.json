@@ -54,6 +54,18 @@
       "label": "ROSMAP cognitive networks \u00b7 regional module PC1s",
       "manifest": "datasets/paper1_rosmap_regional_pc1/manifest.json",
       "kind": "paper1_additional_bn"
+    },
+    {
+      "slug": "paper1_rosmap_root_sink_global",
+      "label": "ROSMAP cognitive networks \u00b7 root/sink prior \u00b7 whole-module PC1",
+      "manifest": "datasets/paper1_rosmap_root_sink_global/manifest.json",
+      "kind": "paper1_additional_bn"
+    },
+    {
+      "slug": "paper1_rosmap_root_sink_regional",
+      "label": "ROSMAP cognitive networks \u00b7 root/sink prior \u00b7 regional PC1",
+      "manifest": "datasets/paper1_rosmap_root_sink_regional/manifest.json",
+      "kind": "paper1_additional_bn"
     }
   ],
   "target_annotations": {

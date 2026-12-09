@@ -1,0 +1,430 @@
+{
+  "slug": "paper1_rosmap_root_sink_global",
+  "label": "ROSMAP cognitive networks · root/sink prior · whole-module PC1",
+  "viewer": "viewer.html",
+  "n_models": 210,
+  "viewer_sha256": "5c54e546ed094b96e9a71cebddef018a01e0861bf9fe12a00baa40d39c076e55",
+  "common": {
+    "files": [
+      "grid_common.json.gz"
+    ],
+    "sha256": "42070765296f3c4638a372a21b0b17a2b20f926dbd65c31e1ac5788ecc53a42d"
+  },
+  "upstream": {
+    "g00r": {
+      "files": [
+        "root_sink_upstream_g00r.00.gzpart",
+        "root_sink_upstream_g00r.01.gzpart"
+      ],
+      "sha256": "03326291de9be8c0a4d3f13182a80bf4f9d13cc3ec0d31e4eb59e9c046251019"
+    },
+    "g01r": {
+      "files": [
+        "root_sink_upstream_g01r.00.gzpart",
+        "root_sink_upstream_g01r.01.gzpart"
+      ],
+      "sha256": "a29c423f5043ceced9b4084bc8edb9c51b5b0ab0871f759e7d7b92f4de1d1aae"
+    },
+    "g02r": {
+      "files": [
+        "root_sink_upstream_g02r.00.gzpart",
+        "root_sink_upstream_g02r.01.gzpart"
+      ],
+      "sha256": "66fb585d0880999322b4dd48eba6fae549d99b590a271440daae0ccc47bd69f5"
+    },
+    "g02d": {
+      "files": [
+        "root_sink_upstream_g02d.00.gzpart",
+        "root_sink_upstream_g02d.01.gzpart"
+      ],
+      "sha256": "dede62438830e1de8d141ec0ba7bd44d570f40759ee6d92beecc08d90299a394"
+    },
+    "g03r": {
+      "files": [
+        "root_sink_upstream_g03r.00.gzpart",
+        "root_sink_upstream_g03r.01.gzpart"
+      ],
+      "sha256": "1be5d40929919bb4ee37bac29bcb3c3f34b77b755f42d8de6d5d5905d9089291"
+    },
+    "g03d": {
+      "files": [
+        "root_sink_upstream_g03d.00.gzpart",
+        "root_sink_upstream_g03d.01.gzpart"
+      ],
+      "sha256": "bd48e1ff305f0dad1187f69915364320656795015445cf45a7e9a1dba59fed29"
+    },
+    "g04r": {
+      "files": [
+        "root_sink_upstream_g04r.00.gzpart",
+        "root_sink_upstream_g04r.01.gzpart"
+      ],
+      "sha256": "820571380062ebac66cc29ea7e865ba360355900e7a2a0149e6dc49e0f73bc3e"
+    }
+  },
+  "targets": [
+    {
+      "id": "slope_ref",
+      "label": "Unadjusted cognitive decline",
+      "n_models": 30,
+      "upstream_blocks": [
+        "g00r"
+      ],
+      "upstream_groups": [
+        "g00ruk040p3",
+        "g00ruk020p2",
+        "g00ruk020p3",
+        "g00ruk020p4",
+        "g00ruk020p5",
+        "g00ruk020p6",
+        "g00ruk040p2",
+        "g00ruk040p4",
+        "g00ruk040p5",
+        "g00ruk040p6",
+        "g00ruk060p2",
+        "g00ruk060p3",
+        "g00ruk060p4",
+        "g00ruk060p5",
+        "g00ruk060p6",
+        "g00ruk080p2",
+        "g00ruk080p3",
+        "g00ruk080p4",
+        "g00ruk080p5",
+        "g00ruk080p6",
+        "g00ruk100p2",
+        "g00ruk100p3",
+        "g00ruk100p4",
+        "g00ruk100p5",
+        "g00ruk100p6",
+        "g00ruk120p2",
+        "g00ruk120p3",
+        "g00ruk120p4",
+        "g00ruk120p5",
+        "g00ruk120p6"
+      ],
+      "outcome": {
+        "files": [
+          "root_sink_outcome_00.json.gz"
+        ],
+        "sha256": "3e9f8585b64e583843b0ccae2fe3ba68231b5eb2c9a864eda98c798f5eb89f0b"
+      }
+    },
+    {
+      "id": "cogn_global",
+      "label": "Global cognition",
+      "n_models": 30,
+      "upstream_blocks": [
+        "g01r"
+      ],
+      "upstream_groups": [
+        "g01ruk040p2",
+        "g01ruk020p2",
+        "g01ruk020p3",
+        "g01ruk020p4",
+        "g01ruk020p5",
+        "g01ruk020p6",
+        "g01ruk040p3",
+        "g01ruk040p4",
+        "g01ruk040p5",
+        "g01ruk040p6",
+        "g01ruk060p2",
+        "g01ruk060p3",
+        "g01ruk060p4",
+        "g01ruk060p5",
+        "g01ruk060p6",
+        "g01ruk080p2",
+        "g01ruk080p3",
+        "g01ruk080p4",
+        "g01ruk080p5",
+        "g01ruk080p6",
+        "g01ruk100p2",
+        "g01ruk100p3",
+        "g01ruk100p4",
+        "g01ruk100p5",
+        "g01ruk100p6",
+        "g01ruk120p2",
+        "g01ruk120p3",
+        "g01ruk120p4",
+        "g01ruk120p5",
+        "g01ruk120p6"
+      ],
+      "outcome": {
+        "files": [
+          "root_sink_outcome_01.json.gz"
+        ],
+        "sha256": "c3bf71706f9723ec4fe6613cbb00472f95e280af1864b0a2cf50fb9757da6a99"
+      }
+    },
+    {
+      "id": "cogng_demog_slope",
+      "label": "Demographics-adjusted decline",
+      "n_models": 60,
+      "upstream_blocks": [
+        "g02r",
+        "g02d"
+      ],
+      "upstream_groups": [
+        "g02ruk040p2",
+        "g02ruk020p2",
+        "g02ruk020p3",
+        "g02ruk020p4",
+        "g02ruk020p5",
+        "g02ruk020p6",
+        "g02ruk040p3",
+        "g02ruk040p4",
+        "g02ruk040p5",
+        "g02ruk040p6",
+        "g02ruk060p2",
+        "g02ruk060p3",
+        "g02ruk060p4",
+        "g02ruk060p5",
+        "g02ruk060p6",
+        "g02ruk080p2",
+        "g02ruk080p3",
+        "g02ruk080p4",
+        "g02ruk080p5",
+        "g02ruk080p6",
+        "g02ruk100p2",
+        "g02ruk100p3",
+        "g02ruk100p4",
+        "g02ruk100p5",
+        "g02ruk100p6",
+        "g02ruk120p2",
+        "g02ruk120p3",
+        "g02ruk120p4",
+        "g02ruk120p5",
+        "g02ruk120p6",
+        "g02duk040p2",
+        "g02duk020p2",
+        "g02duk020p3",
+        "g02duk020p4",
+        "g02duk020p5",
+        "g02duk020p6",
+        "g02duk040p3",
+        "g02duk040p4",
+        "g02duk040p5",
+        "g02duk040p6",
+        "g02duk060p2",
+        "g02duk060p3",
+        "g02duk060p4",
+        "g02duk060p5",
+        "g02duk060p6",
+        "g02duk080p2",
+        "g02duk080p3",
+        "g02duk080p4",
+        "g02duk080p5",
+        "g02duk080p6",
+        "g02duk100p2",
+        "g02duk100p3",
+        "g02duk100p4",
+        "g02duk100p5",
+        "g02duk100p6",
+        "g02duk120p2",
+        "g02duk120p3",
+        "g02duk120p4",
+        "g02duk120p5",
+        "g02duk120p6"
+      ],
+      "outcome": {
+        "files": [
+          "root_sink_outcome_02.json.gz"
+        ],
+        "sha256": "45a8fcd7973c16a0c1778351c6c1d7c5b1334b6cb8733ab59bc6d1db209f8f13"
+      }
+    },
+    {
+      "id": "cogng_path_slope",
+      "label": "Demographics + pathology-adjusted decline",
+      "n_models": 60,
+      "upstream_blocks": [
+        "g03r",
+        "g03d"
+      ],
+      "upstream_groups": [
+        "g03ruk100p2",
+        "g03ruk020p2",
+        "g03ruk020p3",
+        "g03ruk020p4",
+        "g03ruk020p5",
+        "g03ruk020p6",
+        "g03ruk040p2",
+        "g03ruk040p3",
+        "g03ruk040p4",
+        "g03ruk040p5",
+        "g03ruk040p6",
+        "g03ruk060p2",
+        "g03ruk060p3",
+        "g03ruk060p4",
+        "g03ruk060p5",
+        "g03ruk060p6",
+        "g03ruk080p2",
+        "g03ruk080p3",
+        "g03ruk080p4",
+        "g03ruk080p5",
+        "g03ruk080p6",
+        "g03ruk100p3",
+        "g03ruk100p4",
+        "g03ruk100p5",
+        "g03ruk100p6",
+        "g03ruk120p2",
+        "g03ruk120p3",
+        "g03ruk120p4",
+        "g03ruk120p5",
+        "g03ruk120p6",
+        "g03duk100p2",
+        "g03duk020p2",
+        "g03duk020p3",
+        "g03duk020p4",
+        "g03duk020p5",
+        "g03duk020p6",
+        "g03duk040p2",
+        "g03duk040p3",
+        "g03duk040p4",
+        "g03duk040p5",
+        "g03duk040p6",
+        "g03duk060p2",
+        "g03duk060p3",
+        "g03duk060p4",
+        "g03duk060p5",
+        "g03duk060p6",
+        "g03duk080p2",
+        "g03duk080p3",
+        "g03duk080p4",
+        "g03duk080p5",
+        "g03duk080p6",
+        "g03duk100p3",
+        "g03duk100p4",
+        "g03duk100p5",
+        "g03duk100p6",
+        "g03duk120p2",
+        "g03duk120p3",
+        "g03duk120p4",
+        "g03duk120p5",
+        "g03duk120p6"
+      ],
+      "outcome": {
+        "files": [
+          "root_sink_outcome_03.json.gz"
+        ],
+        "sha256": "ccee3507feb7a38058fe4fe1988986e0945710e1f2b47b2e9db61d0fbbf5cffe"
+      }
+    },
+    {
+      "id": "slope_resid",
+      "label": "Pathology-adjusted decline",
+      "n_models": 30,
+      "upstream_blocks": [
+        "g04r"
+      ],
+      "upstream_groups": [
+        "g04ruk040p2",
+        "g04ruk020p2",
+        "g04ruk020p3",
+        "g04ruk020p4",
+        "g04ruk020p5",
+        "g04ruk020p6",
+        "g04ruk040p3",
+        "g04ruk040p4",
+        "g04ruk040p5",
+        "g04ruk040p6",
+        "g04ruk060p2",
+        "g04ruk060p3",
+        "g04ruk060p4",
+        "g04ruk060p5",
+        "g04ruk060p6",
+        "g04ruk080p2",
+        "g04ruk080p3",
+        "g04ruk080p4",
+        "g04ruk080p5",
+        "g04ruk080p6",
+        "g04ruk100p2",
+        "g04ruk100p3",
+        "g04ruk100p4",
+        "g04ruk100p5",
+        "g04ruk100p6",
+        "g04ruk120p2",
+        "g04ruk120p3",
+        "g04ruk120p4",
+        "g04ruk120p5",
+        "g04ruk120p6"
+      ],
+      "outcome": {
+        "files": [
+          "root_sink_outcome_04.json.gz"
+        ],
+        "sha256": "b6d60e2576110f12915e9b447e49ac693a97dbbce69725e6bbb07f808a6a6610"
+      }
+    }
+  ],
+  "outcome_visuals": {
+    "heatmaps": {
+      "slope_ref": {
+        "files": [
+          "grid_heatmap_00.json.gz"
+        ],
+        "sha256": "56d140c55011af03cd442fad79cf94d0e63ed581063bbb3677f4b254eb421879"
+      },
+      "cogn_global": {
+        "files": [
+          "grid_heatmap_01.json.gz"
+        ],
+        "sha256": "e6a25a67dcec1ff1619eaf5d0de437ba0a4d70daae1c8a79fbad7c3226bc0a61"
+      },
+      "cogng_demog_slope": {
+        "files": [
+          "grid_heatmap_02.json.gz"
+        ],
+        "sha256": "003e464c2453e9aed629e99a0dc6cca90e411b5c6f678cc41ec445a2eec2dd03"
+      },
+      "cogng_path_slope": {
+        "files": [
+          "grid_heatmap_03.json.gz"
+        ],
+        "sha256": "0c3648b7f4b1bb8b3c7e09bd129def76d3fda133ccb2548c546f374b867731f2"
+      },
+      "slope_resid": {
+        "files": [
+          "grid_heatmap_04.json.gz"
+        ],
+        "sha256": "d6bc9f02e66ac59d8c58ce3ef4154bc64ac51b970c29557ad9445863a24f59d3"
+      }
+    },
+    "edge_correlations": {
+      "files": [
+        "root_sink_correlations.00.gzpart",
+        "root_sink_correlations.01.gzpart",
+        "root_sink_correlations.02.gzpart",
+        "root_sink_correlations.03.gzpart"
+      ],
+      "sha256": "32d62647e8b77f2099c6bff1816a81fbd057d2f9d4fe1fe6c5308c284756227f"
+    }
+  },
+  "kegg_enrichment": {
+    "files": [
+      "kegg_expanded.json.gz"
+    ],
+    "sha256": "3ab7caf6d0af8de5673ded9993706cf9e67ef2882a07ddfa663cb34f1146a463"
+  },
+  "module_correlations": {
+    "index": {
+      "files": [
+        "module_correlations/index.00.gzpart"
+      ],
+      "sha256": "2e5f1fc47821bb47977f80e99446f8061087d90e4935929beb668b69cf39e023"
+    },
+    "contexts": {
+      "raw_pc1": {
+        "files": [
+          "module_correlations/matrix000.00.gzpart"
+        ],
+        "sha256": "3c93ad0665486b6896f64b1bab193add446faac6079afa0c007dc90c4d3003c9"
+      },
+      "demog_residual": {
+        "files": [
+          "module_correlations/matrix001.00.gzpart"
+        ],
+        "sha256": "b3f944adcaff5ce1975992f04acfcc70b44348cb2d84e0012200e717b59cbc36"
+      }
+    }
+  },
+  "upstream_method": "Finite tempered graph search. Frequencies describe retained graph draws."
+}
