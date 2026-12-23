@@ -55,19 +55,26 @@ def prepare_visuals(template):
     return template
 
 
-def prepare_kegg_colors(template):
+def prepare_kegg_colors(template, include_go=False):
     script = (ASSETS/'kegg_network_colors.js').read_text(encoding='utf-8')
+    go_modes = ('<option value="go">GO enrichment</option>'
+                '<option value="kegg-go">KEGG + GO enrichment</option>') if include_go else ''
+    go_field = ('<label id="go-search-field" hidden>Find GO term'
+                '<input id="go-term-filter" type="search" placeholder="GO term name or ID"></label>'
+                '<label id="go-term-field" hidden>GO term<select id="go-term"></select></label>'
+                if include_go else '')
     options = ('<label>Module colors<select id="module-colors">'
                '<option value="type">Module type</option><option value="kegg">KEGG enrichment</option>'
-               '</select></label>'
-               '<label id="kegg-pathway-field" hidden>KEGG pathway<select id="kegg-pathway"></select></label>')
+               + go_modes + '</select></label>'
+               '<label id="kegg-pathway-field" hidden>KEGG pathway<select id="kegg-pathway"></select></label>'
+               + go_field)
+    marker_fill = 'ctx.fillStyle = root?colors.outcome:kegg.color(data.nodes[node], colors);'
     replacements = [
         ('<label>Traversal<select', options+'<label>Traversal<select'),
         ("'use strict';", "'use strict';\n"+script),
         ('  const label = id=>data.nodes[id].label;',
          '  const kegg = bindKeggColors(data, $);\n  const label = id=>data.nodes[id].label;'),
-        ('ctx.fillStyle = root?colors.outcome:colors[data.nodes[node].kind];',
-         'ctx.fillStyle = root?colors.outcome:kegg.color(data.nodes[node], colors);'),
+        ('ctx.fillStyle = root?colors.outcome:colors[data.nodes[node].kind];', marker_fill),
         ('    for (const [node,[x,y]] of pos) {',
          '    kegg.renderLegend([...pos.keys()].map(i=>data.nodes[i]));\n    for (const [node,[x,y]] of pos) {'),
         ('    const find = data.nodes[selected];',
@@ -75,9 +82,22 @@ def prepare_kegg_colors(template):
         ("  $('node').addEventListener('change',locateNode);",
          "  $('node').addEventListener('change',locateNode);\n  kegg.listen(()=>{draw(); showRoute();});"),
     ]
+    if include_go:
+        replacements += [
+            ('ctx.arc(x,y,root?6:5,0,Math.PI*2);',
+             'const outline = kegg.outline(data.nodes[node]);\n'
+             '      ctx.arc(x,y,(root||outline)?6:5,0,Math.PI*2);'),
+            ("      ctx.fill();\n      ctx.fillStyle = '#213543';",
+             '      ctx.fill();\n'
+             '      if (outline) {\n'
+             '        ctx.save(); ctx.setLineDash([]); ctx.lineWidth = 2; ctx.strokeStyle = outline;\n'
+             '        ctx.stroke(); ctx.restore();\n'
+             '      }\n'
+             "      ctx.fillStyle = '#213543';"),
+        ]
     for old,new in replacements:
         if template.count(old)!=1:
-            raise ValueError('Could not attach KEGG colors to this network template.')
+            raise ValueError('Could not attach enrichment colors to this network template.')
         template = template.replace(old,new,1)
     return template
 
@@ -108,7 +128,9 @@ def build_document(directory: Path, manifest: dict, target: dict) -> str:
             template = prepare_visuals(template)
     if annotation := manifest.get('kegg_enrichment'):
         data['kegg'] = read_block(directory, annotation)
-        template = prepare_kegg_colors(template)
+        if go_annotation := manifest.get('go_enrichment'):
+            data['go'] = read_block(directory, go_annotation)
+        template = prepare_kegg_colors(template, include_go='go' in data)
     if correlation := manifest.get('module_correlations'):
         from module_correlations import load_payload, prepare_correlations
 

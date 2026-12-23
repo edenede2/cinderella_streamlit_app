@@ -446,5 +446,12 @@
   "upstream_chains": 2,
   "upstream_draws_per_chain": 1600,
   "viewer_sha256": "91653edd717aaa985270d14bf8affedcdaa0830f06efcfd6b02b5eee87baa3e8",
-  "upstream_edge_records": 1717983
+  "upstream_edge_records": 1717983,
+  "go_enrichment": {
+    "files": [
+      "go_enrichment.00.gzpart",
+      "go_enrichment.01.gzpart"
+    ],
+    "sha256": "651ebf99a23cddbf458709f28b3cf5d581f96737657ce826ba29c1dfb4332d61"
+  }
 }
