@@ -13,7 +13,7 @@ import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
-from module_composition import archived_composition, show_composition
+import module_composition
 from regional_enrichment import ARCHIVED_PARTITIONS
 from module_correlations import show_correlations
 
@@ -84,7 +84,13 @@ st.set_page_config(page_title="CINDERellA Results", layout="wide")
 
 
 @st.cache_resource(show_spinner=False, max_entries=1)
-def load_paper1_renderer(mtime_ns: int):
+def refresh_module_composition(mtime_ns: int):
+    """Refresh the shared helper after a Cloud update in a running process."""
+    return reload(module_composition)
+
+
+@st.cache_resource(show_spinner=False, max_entries=1)
+def load_paper1_renderer(mtime_ns: int, composition_mtime_ns: int):
     """Refresh the imported renderer when Streamlit Cloud replaces its source."""
     import paper1_network_view
 
@@ -1366,7 +1372,7 @@ def run_module_view(manifest: dict, category_key: str | None, module_ann: pd.Dat
         matrix_runs = [labels[item]["id"] for item in selected]
 
     module_labels = nodes.loc[nodes['is_phenotype'].astype(int).eq(0), 'pretty_name']
-    composition = archived_composition(module_ann, module_labels)
+    composition = module_composition.archived_composition(module_ann, module_labels)
 
     threshold = st.slider("Edge frequency threshold", 0.0, 1.0, 0.05, 0.005, key="module_threshold")
     max_edges = st.slider("Maximum displayed edges", 25, 700, 220, 25, key="module_max_edges")
@@ -1421,8 +1427,10 @@ def run_module_view(manifest: dict, category_key: str | None, module_ann: pd.Dat
         )
         st.plotly_chart(fig, use_container_width=True)
 
-    show_composition(composition, key=f"{manifest['slug']}_module_composition_{'_'.join(matrix_runs)}",
-                     enrichment_partition=ARCHIVED_PARTITIONS.get(manifest['slug'],'rosmap'))
+    module_composition.show_composition(
+        composition, key=f"{manifest['slug']}_module_composition_{'_'.join(matrix_runs)}",
+        enrichment_partition=ARCHIVED_PARTITIONS.get(manifest['slug'], "rosmap"),
+    )
 
     tab1, tab2, tab3 = st.tabs(["Drivers", "Heatmap", "Selection table"])
     with tab1:
@@ -1585,6 +1593,8 @@ def main() -> None:
         st.error("Missing data/index.json. Run `python scripts/prepare_data.py` first.")
         return
 
+    composition_mtime = (APP_ROOT / "module_composition.py").stat().st_mtime_ns
+    refresh_module_composition(composition_mtime)
     index = load_index()
     dataset_options = {item["label"]: item for item in index["datasets"]}
     with st.sidebar:
@@ -1606,7 +1616,7 @@ def main() -> None:
         return
     if entry.get("kind") == "paper1_bn":
         renderer_mtime = (APP_ROOT / "paper1_network_view.py").stat().st_mtime_ns
-        load_paper1_renderer(renderer_mtime)(manifest,load_tsv,(DATA_ROOT / entry["manifest"]).parent)
+        load_paper1_renderer(renderer_mtime, composition_mtime)(manifest, load_tsv, (DATA_ROOT / entry["manifest"]).parent)
         return
 
     with st.sidebar:
