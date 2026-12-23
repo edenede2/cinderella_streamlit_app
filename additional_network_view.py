@@ -1,8 +1,10 @@
 """Show the approved, aggregate-only Paper 1 network explorer."""
 
 import base64
+import csv
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -83,20 +85,27 @@ def prepare_kegg_colors(template):
 @st.cache_data(show_spinner=False,max_entries=2)
 def build_document(directory: Path, manifest: dict, target: dict) -> str:
     data = read_block(directory,manifest['common'])
-    data.update(read_block(directory,target['outcome']))
-    needed = set(target['upstream_groups'])
-    data['upstreamEdges'] = {}
-    for key in target['upstream_blocks']:
-        block = read_block(directory,manifest['upstream'][key])
-        data['upstreamEdges'].update((group,edges) for group,edges in block.items() if group in needed)
     template = (directory/manifest['viewer']).read_text(encoding='utf-8')
-    visuals = manifest.get('outcome_visuals')
-    if visuals:
-        data['outcomeHeatmaps'] = read_block(directory,visuals['heatmaps'][target['id']])
-        cohorts = set(target['upstream_blocks'])
-        data['edgeCorrelations'] = {k:v for k,v in read_block(directory,visuals['edge_correlations']).items()
-                                    if k in cohorts}
+    if variant := target.get('active_variant'):
+        data.update(read_block(directory, variant['data']))
         template = prepare_visuals(template)
+        from module_correlations import prepare_correlations
+
+        template = prepare_correlations(template)
+    else:
+        data.update(read_block(directory,target['outcome']))
+        needed = set(target['upstream_groups'])
+        data['upstreamEdges'] = {}
+        for key in target['upstream_blocks']:
+            block = read_block(directory,manifest['upstream'][key])
+            data['upstreamEdges'].update((group,edges) for group,edges in block.items() if group in needed)
+        visuals = manifest.get('outcome_visuals')
+        if visuals:
+            data['outcomeHeatmaps'] = read_block(directory,visuals['heatmaps'][target['id']])
+            cohorts = set(target['upstream_blocks'])
+            data['edgeCorrelations'] = {k:v for k,v in read_block(directory,visuals['edge_correlations']).items()
+                                        if k in cohorts}
+            template = prepare_visuals(template)
     if annotation := manifest.get('kegg_enrichment'):
         data['kegg'] = read_block(directory, annotation)
         template = prepare_kegg_colors(template)
@@ -122,9 +131,31 @@ def run_additional_view(directory: Path, manifest: dict) -> None:
     with st.sidebar:
         outcome = st.selectbox('Outcome',list(by_label),index=default,key=manifest['slug']+'_outcome')
     target = by_label[outcome]
-    st.caption(f"{target['n_models']:,} network configurations for {outcome}.")
+    if variants := target.get('variants'):
+        requested_inputs = st.query_params.get('inputs', 'all__raw_pc1')
+        default_input = next((i for i, item in enumerate(variants) if item['id'] == requested_inputs), 0)
+        indexed = {item['label']: item for item in variants}
+        with st.sidebar:
+            selection = st.selectbox('Network inputs', list(indexed), index=default_input,
+                                     key=manifest['slug']+'_inputs')
+        variant = indexed[selection]
+        target = {**target, 'active_variant': variant}
+        st.caption(f"{target['n_models']:,} configurations for {outcome} across {len(variants)} input variants. "
+                   f"The selected variant contains {variant['n_models']} configurations.")
+        payload = read_block(directory, variant['data'])
+        summaries = [{'model_id': model['model'], **model['summary']} for model in payload['models']]
+        result = io.StringIO()
+        fields = list(dict.fromkeys(field for row in summaries for field in row))
+        writer = csv.DictWriter(result, fieldnames=fields, delimiter='\t')
+        writer.writeheader()
+        writer.writerows(summaries)
+        st.download_button('Download configuration summaries (TSV)', result.getvalue(),
+                           file_name=f"{manifest['slug']}_{target['id']}_{variant['id']}.tsv",
+                           mime='text/tab-separated-values')
+    else:
+        st.caption(f"{target['n_models']:,} network configurations for {outcome}.")
     with st.spinner('Loading the network explorer…'):
-        height = 1480 if 'outcome_visuals' in manifest else 1180
-        if manifest.get('module_correlations'):
+        height = 1480 if 'outcome_visuals' in manifest or 'active_variant' in target else 1180
+        if manifest.get('module_correlations') or 'active_variant' in target:
             height += 1160
         components.html(build_document(directory,manifest,target),height=height,scrolling=True)
