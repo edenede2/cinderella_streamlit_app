@@ -27,6 +27,23 @@ WHOLE_MODULE_VIEWERS = {'paper1_additional_bn', 'paper1_rosmap_parent_tuning',
                         'paper1_rosmap_root_sink_global', 'paper1_rosmap_expanded_pathology_global'}
 
 
+def prepare_opening_view(template):
+    choices = (
+        ('<option value="inclusion">', '<option value="inclusion" selected>'),
+        ('<input id="direct" type="number"', '<input id="direct" value="25" type="number"'),
+        ('<option value="ancestors">', '<option value="ancestors" selected>'),
+        ('    const dropdown = $(field);',
+         "    const dropdown = $(field);\n"
+         "    const opening = {screen:'40',cap:'4'}[field];\n"
+         "    if (!dropdown.value && values.some(value=>String(value)===opening)) previous = opening;"),
+    )
+    for old, new in choices:
+        if template.count(old) != 1:
+            raise ValueError('Could not set the opening network controls.')
+        template = template.replace(old, new, 1)
+    return template.replace(' · Default for this score treatment', ' · Stability recommendation for this score treatment')
+
+
 def prepare_visuals(template):
     markup = (ASSETS/'outcome_heatmaps.html').read_text(encoding='utf-8')
     script = (ASSETS/'outcome_heatmaps.js').read_text(encoding='utf-8')
@@ -81,7 +98,7 @@ def prepare_module_composition(template):
 def prepare_kegg_colors(template, include_go=False):
     script = (ASSETS/'kegg_network_colors.js').read_text(encoding='utf-8')
     go_modes = ('<option value="go">GO enrichment</option>'
-                '<option value="kegg-go">KEGG + GO enrichment</option>') if include_go else ''
+                '<option value="kegg-go" selected>KEGG + GO enrichment</option>') if include_go else ''
     go_field = ('<label id="go-aspect-field" hidden>GO aspect<select id="go-aspect">'
                 '<option value="all">All aspects</option><option value="Biological process">Biological process (BP)</option>'
                 '<option value="Cellular component">Cellular component (CC)</option>'
@@ -91,8 +108,9 @@ def prepare_kegg_colors(template, include_go=False):
                 '<input id="go-term-filter" type="search" placeholder="GO term name or ID"></label>'
                 '<label id="go-term-field" hidden>GO term<select id="go-term"></select></label>'
                 if include_go else '')
-    options = ('<label>Module colors<select id="module-colors">'
-               '<option value="type">Module type</option><option value="kegg">KEGG enrichment</option>'
+    kegg_selected = '' if include_go else ' selected'
+    options = ('<label>Module colors<select id="module-colors"><option value="type">Module type</option>'
+               f'<option value="kegg"{kegg_selected}>KEGG enrichment</option>'
                + go_modes + '</select></label>'
                '<label id="kegg-pathway-field" hidden>KEGG pathway<select id="kegg-pathway"></select></label>'
                + go_field)
@@ -130,10 +148,30 @@ def prepare_kegg_colors(template, include_go=False):
     return template
 
 
+def matching_go_annotation(directory, manifest, kegg):
+    if annotation := manifest.get('go_enrichment'):
+        return read_block(directory, annotation)
+    # Older ROSMAP viewers can share the frozen annotation for the same feature roster.
+    representation = {'L4': 'global', 'region': 'regional'}.get(kegg['scope'])
+    if representation is None:
+        return None
+    source = directory.parent/f'paper1_rosmap_expanded_pathology_{representation}'
+    registry = source/'manifest.json'
+    if not registry.is_file():
+        return None
+    annotation = json.loads(registry.read_text(encoding='utf-8')).get('go_enrichment')
+    if not annotation:
+        return None
+    go = read_block(source, annotation)
+    if go['scope'] == kegg['scope'] and set(go['eligible']) == set(kegg['eligible']):
+        return go
+    return None
+
+
 @st.cache_data(show_spinner=False,max_entries=2)
 def build_document(directory: Path, manifest: dict, target: dict) -> str:
     data = read_block(directory,manifest['common'])
-    template = (directory/manifest['viewer']).read_text(encoding='utf-8')
+    template = prepare_opening_view((directory/manifest['viewer']).read_text(encoding='utf-8'))
     if manifest['slug'] in WHOLE_MODULE_VIEWERS:
         data['moduleComposition'] = rosmap_composition()
         data['moduleEnrichment'] = load_regional_enrichment('rosmap')
@@ -160,8 +198,8 @@ def build_document(directory: Path, manifest: dict, target: dict) -> str:
             template = prepare_visuals(template)
     if annotation := manifest.get('kegg_enrichment'):
         data['kegg'] = read_block(directory, annotation)
-        if go_annotation := manifest.get('go_enrichment'):
-            data['go'] = read_block(directory, go_annotation)
+        if go := matching_go_annotation(directory, manifest, data['kegg']):
+            data['go'] = go
         template = prepare_kegg_colors(template, include_go='go' in data)
     if correlation := manifest.get('module_correlations'):
         from module_correlations import load_payload, prepare_correlations
