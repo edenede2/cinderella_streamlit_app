@@ -8,6 +8,8 @@ function bindKeggColors(data, $) {
     const {eligible, hits, note, q_max, scope, terms} = data[key];
     const eligibleNodes = new Set(eligible);
     const select = $(input);
+    const aspect = key==='go' ? $('go-aspect') : null;
+    const aspectMatches = index => !aspect || aspect.value==='all' || terms[index][2]===aspect.value;
     const termGroup = term => term[2] || defaultGroup;
     const categories = [...new Set(terms.map(termGroup))].sort();
     const categoryColors = new Map(categories.map((category,i)=>[category,palette[i % palette.length]]));
@@ -19,7 +21,7 @@ function bindKeggColors(data, $) {
       const list = document.createDocumentFragment();
       list.append(new Option(topLabel,'top'));
       for (const [i,label,id] of options) {
-        if (`${label} ${id}`.toLowerCase().includes(query)) {
+        if (aspectMatches(i) && `${label} ${id}`.toLowerCase().includes(query)) {
           list.append(new Option(`${label} · ${id.replace('KEGG_','')}`,String(i)));
         }
       }
@@ -35,8 +37,9 @@ function bindKeggColors(data, $) {
       if (!eligibleNodes.has(nodeKey)) return {text:`No ${name} annotation`,color:missing};
       const entries = hits[nodeKey] || [];
       if (select.value==='top') {
-        if (!entries.length) return {text:`No enrichment at ${threshold}`,color:muted};
-        const [i,q,overlap] = entries[0];
+        const top = entries.find(([index])=>aspectMatches(index));
+        if (!top) return {text:`No enrichment at ${threshold}`,color:muted};
+        const [i,q,overlap] = top;
         const category = termGroup(terms[i]);
         return {text:category,color:categoryColors.get(category),name:terms[i][1],q,overlap};
       }
@@ -85,7 +88,10 @@ function bindKeggColors(data, $) {
   function renderLegend(visibleNodes) {
     $('legend').hidden = mode.value!=='type';
     clinical.hidden = mode.value==='type';
-    if (go) $('go-search-field').hidden = !enabled(go);
+    if (go) {
+      $('go-aspect-field').hidden = !enabled(go);
+      $('go-search-field').hidden = !enabled(go);
+    }
     for (const item of libraries) {
       const active = enabled(item);
       $(item.field).hidden = !active;
@@ -143,10 +149,15 @@ function bindKeggColors(data, $) {
     listen(redraw) {
       mode.addEventListener('change',redraw);
       for (const item of libraries) item.select.addEventListener('change',redraw);
-      if (go) $('go-term-filter').addEventListener('input',event=>{
-        go.showOptions(event.target.value.trim().toLowerCase());
-        redraw();
-      });
+      if (go) {
+        const search = $('go-term-filter');
+        function applyGoFilters() {
+          go.showOptions(search.value.trim().toLowerCase());
+          redraw();
+        }
+        search.addEventListener('input',applyGoFilters);
+        $('go-aspect').addEventListener('change',applyGoFilters);
+      }
     }
   };
 }

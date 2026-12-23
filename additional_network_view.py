@@ -11,6 +11,8 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
+from module_composition import rosmap_composition
+
 
 def read_block(directory, block):
     binary = b''.join((directory/name).read_bytes() for name in block['files'])
@@ -20,6 +22,8 @@ def read_block(directory, block):
 
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
+WHOLE_MODULE_VIEWERS = {'paper1_additional_bn', 'paper1_rosmap_parent_tuning',
+                        'paper1_rosmap_root_sink_global', 'paper1_rosmap_expanded_pathology_global'}
 
 
 def prepare_visuals(template):
@@ -55,11 +59,32 @@ def prepare_visuals(template):
     return template
 
 
+def prepare_module_composition(template):
+    script = (ASSETS/'module_composition.js').read_text(encoding='utf-8')
+    style = (ASSETS/'module_composition.css').read_text(encoding='utf-8')
+    updates = [
+        ('</style>', style+'\n</style>'),
+        ("'use strict';", "'use strict';\n"+script),
+        ('    const find = data.nodes[selected];',
+         '    const find = data.nodes[selected];\n    showModuleComposition(pane,find,data.moduleComposition);'),
+    ]
+    for old,new in updates:
+        if template.count(old)!=1:
+            raise ValueError('Could not attach regional module composition to the viewer.')
+        template = template.replace(old,new,1)
+    return template
+
+
 def prepare_kegg_colors(template, include_go=False):
     script = (ASSETS/'kegg_network_colors.js').read_text(encoding='utf-8')
     go_modes = ('<option value="go">GO enrichment</option>'
                 '<option value="kegg-go">KEGG + GO enrichment</option>') if include_go else ''
-    go_field = ('<label id="go-search-field" hidden>Find GO term'
+    go_field = ('<label id="go-aspect-field" hidden>GO aspect<select id="go-aspect">'
+                '<option value="all">All aspects</option><option value="Biological process">Biological process (BP)</option>'
+                '<option value="Cellular component">Cellular component (CC)</option>'
+                '<option value="Molecular function">Molecular function (MF)</option>'
+                '</select></label>'
+                '<label id="go-search-field" hidden>Find GO term'
                 '<input id="go-term-filter" type="search" placeholder="GO term name or ID"></label>'
                 '<label id="go-term-field" hidden>GO term<select id="go-term"></select></label>'
                 if include_go else '')
@@ -106,6 +131,9 @@ def prepare_kegg_colors(template, include_go=False):
 def build_document(directory: Path, manifest: dict, target: dict) -> str:
     data = read_block(directory,manifest['common'])
     template = (directory/manifest['viewer']).read_text(encoding='utf-8')
+    if manifest['slug'] in WHOLE_MODULE_VIEWERS:
+        data['moduleComposition'] = rosmap_composition()
+        template = prepare_module_composition(template)
     if variant := target.get('active_variant'):
         data.update(read_block(directory, variant['data']))
         template = prepare_visuals(template)

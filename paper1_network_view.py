@@ -13,6 +13,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from module_composition import rosmap_composition, show_composition, whole_module_id
+
 
 OUTCOMES = {
     "cogng_demog_slope": "Demographic-adjusted cognitive decline",
@@ -361,9 +363,17 @@ def run_paper1_view(manifest, load_tsv, directory=None):
             choices = {option}
         else:
             choices = set(alternate.source)
-    st.caption(f"{model.view} · {model.pathology} · {model.quality} · {model.cell_mode} · "
+    score_view = model["view"]
+    st.caption(f"{score_view} · {model.pathology} · {model.quality} · {model.cell_mode} · "
                f"{model.n:,} donors · up to {model.cap} direct parents")
     st.caption(model.upstream_note)
+    if score_view.startswith('Global PC1') or score_view == 'CT':
+        node_ids = set(archived.source) | set(archived.target) | set(candidates.source) | set(candidates.target)
+        modules = {whole_module_id(node) for node in node_ids}
+        counts = rosmap_composition()
+        show_composition({module: counts[module] for module in modules if module in counts},
+                         key=f'p1_composition_{model_id}_{focus}', preferred=focus)
+
     if not focus:
         a,b = st.columns(2)
         a.metric("Best-set weight",pretty_fraction(model.map_weight))

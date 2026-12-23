@@ -13,6 +13,7 @@ import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
+from module_composition import archived_composition, show_composition
 from module_correlations import show_correlations
 
 APP_ROOT = Path(__file__).parent
@@ -1363,6 +1364,9 @@ def run_module_view(manifest: dict, category_key: str | None, module_ann: pd.Dat
         driver_pheno = None
         matrix_runs = [labels[item]["id"] for item in selected]
 
+    module_labels = nodes.loc[nodes['is_phenotype'].astype(int).eq(0), 'pretty_name']
+    composition = archived_composition(module_ann, module_labels)
+
     threshold = st.slider("Edge frequency threshold", 0.0, 1.0, 0.05, 0.005, key="module_threshold")
     max_edges = st.slider("Maximum displayed edges", 25, 700, 220, 25, key="module_max_edges")
     conditions = node_condition_controls("module", nodes, is_gene_level=False, module_ann=module_ann)
@@ -1415,6 +1419,8 @@ def run_module_view(manifest: dict, category_key: str | None, module_ann: pd.Dat
             is_gene_level=False,
         )
         st.plotly_chart(fig, use_container_width=True)
+
+    show_composition(composition, key=f"{manifest['slug']}_module_composition_{'_'.join(matrix_runs)}")
 
     tab1, tab2, tab3 = st.tabs(["Drivers", "Heatmap", "Selection table"])
     with tab1:

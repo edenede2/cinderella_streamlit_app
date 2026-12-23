@@ -1,0 +1,5 @@
+.module-composition{margin:10px 0 14px;padding:9px 0;border-bottom:1px solid #d0dbe5}
+.module-composition h4{margin:0 0 3px;font-size:.93rem}
+.module-composition-row{display:grid;grid-template-columns:4.15em minmax(2.5em,1fr) 7.6em;gap:7px;align-items:center;margin:3px 0;font-size:.84rem}
+.module-composition-row meter{width:100%;height:.7rem;accent-color:#007f73}
+.module-composition-row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
