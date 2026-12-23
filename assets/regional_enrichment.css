@@ -1,0 +1,10 @@
+.module-regional-enrichment{margin:10px 0 6px}
+.regional-enrichment-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:6px;margin:8px 0;font-size:.85rem}
+.regional-enrichment-controls select,.regional-enrichment-controls input{font-size:inherit;padding:3px 5px}
+.regional-enrichment-scroll{overflow-x:auto;max-height:380px;margin-bottom:7px}
+.regional-enrichment-scroll table{min-width:360px;font-size:.78rem;font-variant-numeric:tabular-nums}
+.regional-enrichment-scroll th,.regional-enrichment-scroll td{padding:4px 5px}
+.regional-enrichment-scroll tbody th{position:static;background:transparent;font-weight:550;min-width:96px}
+.regional-enrichment-scroll th small{display:block;color:#536576;font-size:.72rem}
+.regional-enrichment-scroll td{white-space:nowrap}
+.regional-enrichment-repeat{font-weight:750;background:#d8eee8;color:#174e43}

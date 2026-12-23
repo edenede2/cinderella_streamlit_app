@@ -14,6 +14,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from module_composition import archived_composition, show_composition
+from regional_enrichment import ARCHIVED_PARTITIONS
 from module_correlations import show_correlations
 
 APP_ROOT = Path(__file__).parent
@@ -1420,7 +1421,8 @@ def run_module_view(manifest: dict, category_key: str | None, module_ann: pd.Dat
         )
         st.plotly_chart(fig, use_container_width=True)
 
-    show_composition(composition, key=f"{manifest['slug']}_module_composition_{'_'.join(matrix_runs)}")
+    show_composition(composition, key=f"{manifest['slug']}_module_composition_{'_'.join(matrix_runs)}",
+                     enrichment_partition=ARCHIVED_PARTITIONS.get(manifest['slug'],'rosmap'))
 
     tab1, tab2, tab3 = st.tabs(["Drivers", "Heatmap", "Selection table"])
     with tab1:

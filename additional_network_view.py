@@ -12,6 +12,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from module_composition import rosmap_composition
+from regional_enrichment import load_regional_enrichment
 
 
 def read_block(directory, block):
@@ -60,13 +61,15 @@ def prepare_visuals(template):
 
 
 def prepare_module_composition(template):
-    script = (ASSETS/'module_composition.js').read_text(encoding='utf-8')
-    style = (ASSETS/'module_composition.css').read_text(encoding='utf-8')
+    script = '\n'.join((ASSETS/name).read_text(encoding='utf-8')
+                       for name in ('module_composition.js','regional_enrichment.js'))
+    style = '\n'.join((ASSETS/name).read_text(encoding='utf-8')
+                      for name in ('module_composition.css','regional_enrichment.css'))
     updates = [
         ('</style>', style+'\n</style>'),
         ("'use strict';", "'use strict';\n"+script),
         ('    const find = data.nodes[selected];',
-         '    const find = data.nodes[selected];\n    showModuleComposition(pane,find,data.moduleComposition);'),
+         '    const find = data.nodes[selected];\n    showModuleComposition(pane,find,data.moduleComposition,data.moduleEnrichment);'),
     ]
     for old,new in updates:
         if template.count(old)!=1:
@@ -133,6 +136,7 @@ def build_document(directory: Path, manifest: dict, target: dict) -> str:
     template = (directory/manifest['viewer']).read_text(encoding='utf-8')
     if manifest['slug'] in WHOLE_MODULE_VIEWERS:
         data['moduleComposition'] = rosmap_composition()
+        data['moduleEnrichment'] = load_regional_enrichment('rosmap')
         template = prepare_module_composition(template)
     if variant := target.get('active_variant'):
         data.update(read_block(directory, variant['data']))

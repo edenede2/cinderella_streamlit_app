@@ -1,4 +1,4 @@
-function showModuleComposition(pane, node, counts) {
+function showModuleComposition(pane, node, counts, enrichment) {
   if (!['CT','TS'].includes(node.kind)) return;
   const id = node.id.match(/^(?:(?:CT|TS):)?(M\d+)(?::global)?$/i)?.[1];
   const regions = Object.entries(counts[id] || {});
@@ -28,5 +28,6 @@ function showModuleComposition(pane, node, counts) {
     line.append(region,bar,value);
     panel.append(line);
   }
+  if (enrichment) showRegionalEnrichment(panel,id,enrichment);
   pane.append(panel);
 }

@@ -1,0 +1,21 @@
+{
+  "rosmap": {
+    "files": [
+      "regional_enrichment_rosmap.00.gzpart",
+      "regional_enrichment_rosmap.01.gzpart"
+    ],
+    "sha256": "079afba9fe5af759a22f0cce0a9850e9a59342f7fc45097583608197b5341b55"
+  },
+  "control": {
+    "files": [
+      "regional_enrichment_control.json.gz"
+    ],
+    "sha256": "e41195dd518a400ca69de0454298b33c7e5104fb983a9204f8982792900dc740"
+  },
+  "muscle": {
+    "files": [
+      "regional_enrichment_muscle.json.gz"
+    ],
+    "sha256": "11932b5ca071906647c2c695977ff8fd1605f377131ec9f03130c3cb24b09f42"
+  }
+}

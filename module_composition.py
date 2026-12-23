@@ -7,6 +7,8 @@ import re
 import pandas as pd
 import streamlit as st
 
+from regional_enrichment import show_regional_enrichment
+
 ASSET = Path(__file__).resolve().parent / 'assets/rosmap_global_composition.json'
 ARCHIVED_TISSUES = {'AC': 'AC', 'MFBA9BA46': 'DLPFC', 'PCGBA23': 'PCG',
                     'VH': 'VH', 'SMA': 'SMA', 'QUAD': 'QUAD'}
@@ -40,7 +42,7 @@ def archived_composition(module_ann, node_labels):
     return map_rows
 
 
-def show_composition(records, key, preferred=None):
+def show_composition(records, key, preferred=None, enrichment_partition='rosmap'):
     if not records:
         return
     modules = sorted(records, key=lambda name: int(name[1:]))
@@ -55,3 +57,4 @@ def show_composition(records, key, preferred=None):
         st.dataframe(rows, hide_index=True, use_container_width=True,
                      column_config={'Share (%)': st.column_config.ProgressColumn('Share of module',
                                     min_value=0, max_value=100, format='%.1f%%')})
+        show_regional_enrichment(selected,key,enrichment_partition)
