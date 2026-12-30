@@ -1,0 +1,560 @@
+{
+  "slug": "m1313_protein_region_balanced",
+  "label": "M1313 protein networks \u00b7 balanced RNA origins",
+  "assay": "protein",
+  "selection_note": "Ranking cycles through AC, DLPFC and PCG RNA origins, skipping previously selected proteins and exhausted regions. Each protein has a DLPFC measurement in all 234 donors. The 18 cell signatures come from RNA. Upstream chains passed both mixing checks in 0 of 960 configurations.",
+  "viewer": "viewer.html",
+  "viewer_sha256": "230579a0c6e78aad0e11c91ef14d191ba718ecdd3a38624948e3da04703f6805",
+  "n_models": 960,
+  "donor_n": 234,
+  "common": {
+    "files": [
+      "common.json.gz"
+    ],
+    "sha256": "f787521101c7fd039ae932141eb94bcda333a5ed233b716424601d1c2d8578f8"
+  },
+  "complete": true,
+  "ranked_on_n": 464,
+  "bootstrap_draws": 1000,
+  "chains": 2,
+  "draws_per_chain": 1600,
+  "upstream_diagnostic_pass": 0,
+  "targets": [
+    {
+      "id": "cogn_global",
+      "label": "Global cognitive score",
+      "n_models": 480,
+      "variants": [
+        {
+          "id": "all__raw_protein",
+          "label": "All families included",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_00.00.gzpart",
+              "fit_0_00.01.gzpart",
+              "fit_0_00.02.gzpart",
+              "fit_0_00.03.gzpart",
+              "fit_0_00.04.gzpart",
+              "fit_0_00.05.gzpart",
+              "fit_0_00.06.gzpart",
+              "fit_0_00.07.gzpart"
+            ],
+            "sha256": "acf0d671451bdac78bd9f2c083270cd92309357dbb66d358dc0d443e1ae2223c"
+          }
+        },
+        {
+          "id": "omit-cell_signature__raw_protein",
+          "label": "Omit cell signatures \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_01.00.gzpart",
+              "fit_0_01.01.gzpart",
+              "fit_0_01.02.gzpart",
+              "fit_0_01.03.gzpart",
+              "fit_0_01.04.gzpart",
+              "fit_0_01.05.gzpart"
+            ],
+            "sha256": "bd8fba48b7d407c60f9550f2f9906b0fc308300da2d5116743363dbb45235829"
+          }
+        },
+        {
+          "id": "omit-cell_signature__residual_protein",
+          "label": "Omit cell signatures \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_02.00.gzpart",
+              "fit_0_02.01.gzpart",
+              "fit_0_02.02.gzpart",
+              "fit_0_02.03.gzpart",
+              "fit_0_02.04.gzpart",
+              "fit_0_02.05.gzpart"
+            ],
+            "sha256": "89e18286590fce2137372ca4d41b2c704b4a87769aec27ed1adc18f6246678dc"
+          }
+        },
+        {
+          "id": "omit-pathology__raw_protein",
+          "label": "Omit pathology \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_03.00.gzpart",
+              "fit_0_03.01.gzpart",
+              "fit_0_03.02.gzpart",
+              "fit_0_03.03.gzpart",
+              "fit_0_03.04.gzpart",
+              "fit_0_03.05.gzpart"
+            ],
+            "sha256": "ed59051eebec6c56e0deb3a700c84405742c5de01941ec226caa758bd1e61c93"
+          }
+        },
+        {
+          "id": "omit-pathology__residual_protein",
+          "label": "Omit pathology \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_04.00.gzpart",
+              "fit_0_04.01.gzpart",
+              "fit_0_04.02.gzpart",
+              "fit_0_04.03.gzpart",
+              "fit_0_04.04.gzpart",
+              "fit_0_04.05.gzpart",
+              "fit_0_04.06.gzpart"
+            ],
+            "sha256": "74a47b4e212ecd085209efa34e2058a8fa5a200b7adf9e955b6108ed7872934b"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__raw_protein",
+          "label": "Omit pathology, cell signatures \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_05.00.gzpart",
+              "fit_0_05.01.gzpart",
+              "fit_0_05.02.gzpart",
+              "fit_0_05.03.gzpart",
+              "fit_0_05.04.gzpart"
+            ],
+            "sha256": "190bd33c1875bc7051b9333f03a344698c661d1b22159ce34e7fe4f6ca5d16c4"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__residual_protein",
+          "label": "Omit pathology, cell signatures \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_06.00.gzpart",
+              "fit_0_06.01.gzpart",
+              "fit_0_06.02.gzpart",
+              "fit_0_06.03.gzpart",
+              "fit_0_06.04.gzpart"
+            ],
+            "sha256": "778b6acf5ca2f369718999475eb0d3bc6c4f6f203034c76340b7868c91f477c2"
+          }
+        },
+        {
+          "id": "omit-demography__raw_protein",
+          "label": "Omit demographics \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_07.00.gzpart",
+              "fit_0_07.01.gzpart",
+              "fit_0_07.02.gzpart",
+              "fit_0_07.03.gzpart",
+              "fit_0_07.04.gzpart",
+              "fit_0_07.05.gzpart",
+              "fit_0_07.06.gzpart",
+              "fit_0_07.07.gzpart"
+            ],
+            "sha256": "eb90994b385de516470300e222056bc7c7706c8e524b007a61f705830d4450e4"
+          }
+        },
+        {
+          "id": "omit-demography__residual_protein",
+          "label": "Omit demographics \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_08.00.gzpart",
+              "fit_0_08.01.gzpart",
+              "fit_0_08.02.gzpart",
+              "fit_0_08.03.gzpart",
+              "fit_0_08.04.gzpart",
+              "fit_0_08.05.gzpart",
+              "fit_0_08.06.gzpart",
+              "fit_0_08.07.gzpart"
+            ],
+            "sha256": "17ae703c64b89c4f98c092dd654414242ca1502489cb76bd997deb376e436d1a"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__raw_protein",
+          "label": "Omit demographics, cell signatures \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_09.00.gzpart",
+              "fit_0_09.01.gzpart",
+              "fit_0_09.02.gzpart",
+              "fit_0_09.03.gzpart",
+              "fit_0_09.04.gzpart",
+              "fit_0_09.05.gzpart"
+            ],
+            "sha256": "5555e14178a5cbb396cc08310e5dde830bd5bd3acf6666a90003d74f091ec322"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__residual_protein",
+          "label": "Omit demographics, cell signatures \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_10.00.gzpart",
+              "fit_0_10.01.gzpart",
+              "fit_0_10.02.gzpart",
+              "fit_0_10.03.gzpart",
+              "fit_0_10.04.gzpart",
+              "fit_0_10.05.gzpart"
+            ],
+            "sha256": "76618e70e3f2bff427720bb808a2d16c4c27fbefbf4ec96b5aa395df69a74796"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__raw_protein",
+          "label": "Omit demographics, pathology \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_11.00.gzpart",
+              "fit_0_11.01.gzpart",
+              "fit_0_11.02.gzpart",
+              "fit_0_11.03.gzpart",
+              "fit_0_11.04.gzpart",
+              "fit_0_11.05.gzpart"
+            ],
+            "sha256": "7233dee3407ad2a54c956f89475d8f93be67288a685253e8121a1bc9fba48798"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__residual_protein",
+          "label": "Omit demographics, pathology \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_12.00.gzpart",
+              "fit_0_12.01.gzpart",
+              "fit_0_12.02.gzpart",
+              "fit_0_12.03.gzpart",
+              "fit_0_12.04.gzpart",
+              "fit_0_12.05.gzpart"
+            ],
+            "sha256": "30b6b15e21102787475ddc78397601b4944770791401675c5afafff95b3f7ccc"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__raw_protein",
+          "label": "Omit demographics, pathology, cell signatures \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_13.00.gzpart",
+              "fit_0_13.01.gzpart",
+              "fit_0_13.02.gzpart",
+              "fit_0_13.03.gzpart",
+              "fit_0_13.04.gzpart"
+            ],
+            "sha256": "cb2ab4d5c14e8cceab7effbbf1478b27ca4559ec827c9f8856003cf8901709fc"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__residual_protein",
+          "label": "Omit demographics, pathology, cell signatures \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_14.00.gzpart",
+              "fit_0_14.01.gzpart",
+              "fit_0_14.02.gzpart",
+              "fit_0_14.03.gzpart",
+              "fit_0_14.04.gzpart"
+            ],
+            "sha256": "8154aef1c97bf72ee2f5f1534dbf3c3703161a6c93a0b3ceb763c244b91d9e26"
+          }
+        },
+        {
+          "id": "legacy-amyloid-tau__raw_protein",
+          "label": "Demographics, cells, amyloid and tau",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_15.00.gzpart",
+              "fit_0_15.01.gzpart",
+              "fit_0_15.02.gzpart",
+              "fit_0_15.03.gzpart",
+              "fit_0_15.04.gzpart",
+              "fit_0_15.05.gzpart",
+              "fit_0_15.06.gzpart"
+            ],
+            "sha256": "0b3fb332f1a7c236c4010882fb3bcc88ee8373805b98e1d37d0e8c9bdeb9c04f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slope_ref",
+      "label": "Unadjusted cognitive slope",
+      "n_models": 480,
+      "variants": [
+        {
+          "id": "all__raw_protein",
+          "label": "All families included",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_00.00.gzpart",
+              "fit_1_00.01.gzpart",
+              "fit_1_00.02.gzpart",
+              "fit_1_00.03.gzpart",
+              "fit_1_00.04.gzpart",
+              "fit_1_00.05.gzpart",
+              "fit_1_00.06.gzpart",
+              "fit_1_00.07.gzpart"
+            ],
+            "sha256": "71105b9b44aa7308d86cc632d9204fc5e43e2d9079d6dae2ea464a66f16f6763"
+          }
+        },
+        {
+          "id": "omit-cell_signature__raw_protein",
+          "label": "Omit cell signatures \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_01.00.gzpart",
+              "fit_1_01.01.gzpart",
+              "fit_1_01.02.gzpart",
+              "fit_1_01.03.gzpart",
+              "fit_1_01.04.gzpart",
+              "fit_1_01.05.gzpart"
+            ],
+            "sha256": "58a103a9ba10529bf4b871c6dd0ec454aa06b56c61a55d789a6f3b0aa2a9a682"
+          }
+        },
+        {
+          "id": "omit-cell_signature__residual_protein",
+          "label": "Omit cell signatures \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_02.00.gzpart",
+              "fit_1_02.01.gzpart",
+              "fit_1_02.02.gzpart",
+              "fit_1_02.03.gzpart",
+              "fit_1_02.04.gzpart",
+              "fit_1_02.05.gzpart"
+            ],
+            "sha256": "d1e940d5819bc17c95b3300d6104ab201f778fe909735e853d9aa272c395fc98"
+          }
+        },
+        {
+          "id": "omit-pathology__raw_protein",
+          "label": "Omit pathology \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_03.00.gzpart",
+              "fit_1_03.01.gzpart",
+              "fit_1_03.02.gzpart",
+              "fit_1_03.03.gzpart",
+              "fit_1_03.04.gzpart",
+              "fit_1_03.05.gzpart",
+              "fit_1_03.06.gzpart"
+            ],
+            "sha256": "994d24d8242f53197529f70570ddcb38b25e7ff82c27ad2b82417b7e57932c36"
+          }
+        },
+        {
+          "id": "omit-pathology__residual_protein",
+          "label": "Omit pathology \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_04.00.gzpart",
+              "fit_1_04.01.gzpart",
+              "fit_1_04.02.gzpart",
+              "fit_1_04.03.gzpart",
+              "fit_1_04.04.gzpart",
+              "fit_1_04.05.gzpart",
+              "fit_1_04.06.gzpart"
+            ],
+            "sha256": "8059a4a620ac4f738de6dde5d318e4b7125a873ecfed382f8b41d859ec98bf7c"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__raw_protein",
+          "label": "Omit pathology, cell signatures \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_05.00.gzpart",
+              "fit_1_05.01.gzpart",
+              "fit_1_05.02.gzpart",
+              "fit_1_05.03.gzpart",
+              "fit_1_05.04.gzpart"
+            ],
+            "sha256": "7f7996c0f9b5bdfa6af7de9ddee8408b02a6fd719e8a61ee8a4e8b92d688eb2d"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__residual_protein",
+          "label": "Omit pathology, cell signatures \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_06.00.gzpart",
+              "fit_1_06.01.gzpart",
+              "fit_1_06.02.gzpart",
+              "fit_1_06.03.gzpart",
+              "fit_1_06.04.gzpart"
+            ],
+            "sha256": "12f5c3321e6448a2d0a7374fb0172421d32dd1c7c44c5d28db2b03551e3e9cf4"
+          }
+        },
+        {
+          "id": "omit-demography__raw_protein",
+          "label": "Omit demographics \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_07.00.gzpart",
+              "fit_1_07.01.gzpart",
+              "fit_1_07.02.gzpart",
+              "fit_1_07.03.gzpart",
+              "fit_1_07.04.gzpart",
+              "fit_1_07.05.gzpart",
+              "fit_1_07.06.gzpart",
+              "fit_1_07.07.gzpart"
+            ],
+            "sha256": "aed5295bcc9a55ae9b0abeb84904cd31dfc40c4739c80ae5c146081740637a15"
+          }
+        },
+        {
+          "id": "omit-demography__residual_protein",
+          "label": "Omit demographics \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_08.00.gzpart",
+              "fit_1_08.01.gzpart",
+              "fit_1_08.02.gzpart",
+              "fit_1_08.03.gzpart",
+              "fit_1_08.04.gzpart",
+              "fit_1_08.05.gzpart",
+              "fit_1_08.06.gzpart",
+              "fit_1_08.07.gzpart"
+            ],
+            "sha256": "786af2bd65a8ce6084d99d1790f14ed7b9555f2de207f986b5fcb4e7aeb269b8"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__raw_protein",
+          "label": "Omit demographics, cell signatures \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_09.00.gzpart",
+              "fit_1_09.01.gzpart",
+              "fit_1_09.02.gzpart",
+              "fit_1_09.03.gzpart",
+              "fit_1_09.04.gzpart",
+              "fit_1_09.05.gzpart"
+            ],
+            "sha256": "ee65cab61ce7434121d8e05a7c4aa8b48073e503a1b7085f4ce4b84207be4beb"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__residual_protein",
+          "label": "Omit demographics, cell signatures \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_10.00.gzpart",
+              "fit_1_10.01.gzpart",
+              "fit_1_10.02.gzpart",
+              "fit_1_10.03.gzpart",
+              "fit_1_10.04.gzpart",
+              "fit_1_10.05.gzpart"
+            ],
+            "sha256": "f55939bb38c3fe18239352ff9e74866a3bb7847ce0702d20d5107c51b33b18e3"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__raw_protein",
+          "label": "Omit demographics, pathology \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_11.00.gzpart",
+              "fit_1_11.01.gzpart",
+              "fit_1_11.02.gzpart",
+              "fit_1_11.03.gzpart",
+              "fit_1_11.04.gzpart",
+              "fit_1_11.05.gzpart"
+            ],
+            "sha256": "dc0f91131ac4c6d85aca707d2ab44bf31b54350ecb8b11d874c799ec49cecde3"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__residual_protein",
+          "label": "Omit demographics, pathology \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_12.00.gzpart",
+              "fit_1_12.01.gzpart",
+              "fit_1_12.02.gzpart",
+              "fit_1_12.03.gzpart",
+              "fit_1_12.04.gzpart",
+              "fit_1_12.05.gzpart"
+            ],
+            "sha256": "15d3763211268c3105f16be84c0c1cffd4e6d38f370e805e4636168280c30308"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__raw_protein",
+          "label": "Omit demographics, pathology, cell signatures \u00b7 original protein abundance",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_13.00.gzpart",
+              "fit_1_13.01.gzpart",
+              "fit_1_13.02.gzpart",
+              "fit_1_13.03.gzpart",
+              "fit_1_13.04.gzpart"
+            ],
+            "sha256": "f383de91ad46c68eb494533cfd8c226dae0946a079a4829b0c51a10853536fd7"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__residual_protein",
+          "label": "Omit demographics, pathology, cell signatures \u00b7 adjust protein abundance for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_14.00.gzpart",
+              "fit_1_14.01.gzpart",
+              "fit_1_14.02.gzpart",
+              "fit_1_14.03.gzpart",
+              "fit_1_14.04.gzpart"
+            ],
+            "sha256": "9e8d7bff66e41eb636ab409f2c6f280d819bd8248d544cf36347144aa44d3d10"
+          }
+        },
+        {
+          "id": "legacy-amyloid-tau__raw_protein",
+          "label": "Demographics, cells, amyloid and tau",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_15.00.gzpart",
+              "fit_1_15.01.gzpart",
+              "fit_1_15.02.gzpart",
+              "fit_1_15.03.gzpart",
+              "fit_1_15.04.gzpart",
+              "fit_1_15.05.gzpart",
+              "fit_1_15.06.gzpart"
+            ],
+            "sha256": "75d98cd1752a42cea018def01883943352b73da42e20e20b9f3dd1b180b37cac"
+          }
+        }
+      ]
+    }
+  ],
+  "roster_comparison": "paired_roster_comparison.tsv"
+}

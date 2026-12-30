@@ -1,0 +1,901 @@
+model_id	reference_arm	map_protein_jaccard	gained_protein_nodes	lost_protein_nodes	paired_gain_draws	paired_loss_draws	delta_any_protein_frequency
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k020__p2	all__raw_protein	1.0			16	0	0.016
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k020__p3	all__raw_protein	1.0			58	3	0.055
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k020__p4	all__raw_protein	1.0			38	1	0.037
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k020__p5	all__raw_protein	1.0			14	3	0.011
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k020__p6	all__raw_protein	1.0			10	0	0.01
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k040__p2	all__raw_protein	1.0			18	0	0.018
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k040__p3	all__raw_protein	1.0			49	1	0.048
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k040__p4	all__raw_protein	1.0			24	0	0.024
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k040__p5	all__raw_protein	1.0			4	1	0.003
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k040__p6	all__raw_protein	1.0			6	0	0.006
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k060__p2	all__raw_protein	1.0			16	0	0.016
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k060__p3	all__raw_protein	1.0			21	0	0.021
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k060__p4	all__raw_protein	1.0			3	0	0.003
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k060__p5	all__raw_protein	1.0			1	0	0.001
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k060__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k080__p2	all__raw_protein	1.0			8	1	0.007
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k080__p3	all__raw_protein	1.0			12	0	0.012
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k080__p4	all__raw_protein	1.0			1	0	0.001
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k080__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k080__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k100__p2	all__raw_protein	1.0			8	1	0.007
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k100__p3	all__raw_protein	1.0			12	0	0.012
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k100__p4	all__raw_protein	1.0			1	0	0.001
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k100__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k100__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k120__p2	all__raw_protein	1.0			3	1	0.002
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k120__p3	all__raw_protein	1.0			6	0	0.006
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k120__p4	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k120__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__raw_protein__k120__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k020__p2	omit-cell_signature__raw_protein	0.0		KALRN|O60229:DLPFC	22	229	-0.207
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k020__p3	omit-cell_signature__raw_protein	1.0			26	183	-0.157
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k020__p4	omit-cell_signature__raw_protein	1.0			12	82	-0.07
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k020__p5	omit-cell_signature__raw_protein	1.0			6	37	-0.031
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k020__p6	omit-cell_signature__raw_protein	1.0			1	5	-0.004
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k040__p2	omit-cell_signature__raw_protein	0.0		KALRN|O60229:DLPFC	26	220	-0.194
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k040__p3	omit-cell_signature__raw_protein	1.0			19	130	-0.111
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k040__p4	omit-cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	3	43	-0.04
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k040__p5	omit-cell_signature__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC	MPP2|Q14168:DLPFC	3	19	-0.016
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k040__p6	omit-cell_signature__raw_protein	0.6666666667		MPP2|Q14168:DLPFC	0	2	-0.002
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k060__p2	omit-cell_signature__raw_protein	0.0		NECTIN1|Q15223:DLPFC	23	246	-0.223
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k060__p3	omit-cell_signature__raw_protein	1.0			7	98	-0.091
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k060__p4	omit-cell_signature__raw_protein	0.5		PCDH1|Q08174:DLPFC	2	16	-0.014
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k060__p5	omit-cell_signature__raw_protein	0.25	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	0	4	-0.004
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k060__p6	omit-cell_signature__raw_protein	0.5	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k080__p2	omit-cell_signature__raw_protein	0.0		NECTIN1|Q15223:DLPFC	9	273	-0.264
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k080__p3	omit-cell_signature__raw_protein	1.0			5	91	-0.086
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k080__p4	omit-cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	1	10	-0.009
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k080__p5	omit-cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	2	-0.002
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k080__p6	omit-cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k100__p2	omit-cell_signature__raw_protein	0.0		NECTIN1|Q15223:DLPFC	11	272	-0.261
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k100__p3	omit-cell_signature__raw_protein	1.0			6	85	-0.079
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k100__p4	omit-cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	1	9	-0.008
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k100__p5	omit-cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k100__p6	omit-cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k120__p2	omit-cell_signature__raw_protein	1.0			8	185	-0.177
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k120__p3	omit-cell_signature__raw_protein	1.0			4	27	-0.023
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k120__p4	omit-cell_signature__raw_protein	0.5		MPP2|Q14168:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k120__p5	omit-cell_signature__raw_protein	0.3333333333	AP1M1|Q9BXS5:DLPFC	MPP2|Q14168:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-cell_signature__residual_protein__k120__p6	omit-cell_signature__raw_protein	0.2	MINK1|Q8N4C8:DLPFC;TP53BP1|Q12888:DLPFC	AP1M1|Q9BXS5:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k020__p2	all__raw_protein	1.0			473	5	0.468
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k020__p3	all__raw_protein	0.5	PCDH1|Q08174:DLPFC		239	8	0.231
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k020__p4	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		72	4	0.068
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k020__p5	all__raw_protein	0.25	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	KALRN|O60229:DLPFC	28	1	0.027
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k020__p6	all__raw_protein	0.25	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	KALRN|O60229:DLPFC	17	1	0.016
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k040__p2	all__raw_protein	0.5	MPP2|Q14168:DLPFC		436	1	0.435
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k040__p3	all__raw_protein	0.5	MPP2|Q14168:DLPFC		171	6	0.165
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k040__p4	all__raw_protein	1.0			42	4	0.038
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k040__p5	all__raw_protein	1.0			11	0	0.011
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k040__p6	all__raw_protein	0.6666666667		PCDH1|Q08174:DLPFC	10	0	0.01
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k060__p2	all__raw_protein	1.0			310	0	0.31
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k060__p3	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC		75	0	0.075
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k060__p4	all__raw_protein	0.25	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	PCDH1|Q08174:DLPFC	9	0	0.009
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k060__p5	all__raw_protein	0.2	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	3	0	0.003
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k060__p6	all__raw_protein	0.2	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k080__p2	all__raw_protein	0.5	UBA52|P62987:DLPFC		210	0	0.21
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k080__p3	all__raw_protein	0.5	UBA52|P62987:DLPFC		48	0	0.048
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k080__p4	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		4	0	0.004
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k080__p5	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k080__p6	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k100__p2	all__raw_protein	0.5	UBA52|P62987:DLPFC		200	0	0.2
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k100__p3	all__raw_protein	0.5	UBA52|P62987:DLPFC		47	0	0.047
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k100__p4	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		4	0	0.004
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k100__p5	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k100__p6	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k120__p2	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	110	0	0.11
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k120__p3	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	22	0	0.022
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k120__p4	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k120__p5	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__raw_protein__k120__p6	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k020__p2	omit-pathology__raw_protein	1.0			0	480	-0.48
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k020__p3	omit-pathology__raw_protein	1.0			2	313	-0.311
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k020__p4	omit-pathology__raw_protein	0.0		KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	231	-0.23
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k020__p5	omit-pathology__raw_protein	0.0	KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	102	-0.101
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k020__p6	omit-pathology__raw_protein	0.25	KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	43	-0.043
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k040__p2	omit-pathology__raw_protein	0.5		MPP2|Q14168:DLPFC	2	351	-0.349
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k040__p3	omit-pathology__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	198	-0.198
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k040__p4	omit-pathology__raw_protein	0.0		KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	148	-0.148
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k040__p5	omit-pathology__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	55	-0.055
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k040__p6	omit-pathology__raw_protein	1.0			0	19	-0.019
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k060__p2	omit-pathology__raw_protein	1.0			0	277	-0.277
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k060__p3	omit-pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	127	-0.127
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k060__p4	omit-pathology__raw_protein	0.3333333333		LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	0	86	-0.086
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k060__p5	omit-pathology__raw_protein	0.3333333333		LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	0	23	-0.023
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k060__p6	omit-pathology__raw_protein	0.0	KALRN|O60229:DLPFC;RASGRF2|O14827:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	3	-0.003
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k080__p2	omit-pathology__raw_protein	0.5		NECTIN1|Q15223:DLPFC	0	202	-0.202
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k080__p3	omit-pathology__raw_protein	1.0			0	83	-0.083
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k080__p4	omit-pathology__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	61	-0.061
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k080__p5	omit-pathology__raw_protein	0.3333333333		NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	9	-0.009
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k080__p6	omit-pathology__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k100__p2	omit-pathology__raw_protein	0.5		NECTIN1|Q15223:DLPFC	0	198	-0.198
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k100__p3	omit-pathology__raw_protein	1.0			0	80	-0.08
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k100__p4	omit-pathology__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	55	-0.055
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k100__p5	omit-pathology__raw_protein	0.3333333333		NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	7	-0.007
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k100__p6	omit-pathology__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k120__p2	omit-pathology__raw_protein	0.0	EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	112	-0.112
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k120__p3	omit-pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	35	-0.035
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k120__p4	omit-pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	24	-0.024
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k120__p5	omit-pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-pathology__residual_protein__k120__p6	omit-pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k020__p2	all__raw_protein	1.0			521	2	0.519
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k020__p3	all__raw_protein	0.5	PCDH1|Q08174:DLPFC		247	3	0.244
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k020__p4	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		76	0	0.076
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k020__p5	all__raw_protein	0.25	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	KALRN|O60229:DLPFC	28	0	0.028
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k020__p6	all__raw_protein	0.25	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	KALRN|O60229:DLPFC	17	0	0.017
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k040__p2	all__raw_protein	0.5	MPP2|Q14168:DLPFC		475	0	0.475
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k040__p3	all__raw_protein	0.5	MPP2|Q14168:DLPFC		177	3	0.174
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k040__p4	all__raw_protein	1.0			45	0	0.045
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k040__p5	all__raw_protein	1.0			11	0	0.011
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k040__p6	all__raw_protein	0.75	PLXNA1|Q9UIW2:DLPFC		10	0	0.01
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k060__p2	all__raw_protein	1.0			315	0	0.315
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k060__p3	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC		75	1	0.074
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k060__p4	all__raw_protein	0.25	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	PCDH1|Q08174:DLPFC	9	0	0.009
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k060__p5	all__raw_protein	0.2	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	3	0	0.003
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k060__p6	all__raw_protein	0.2	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k080__p2	all__raw_protein	0.5	UBA52|P62987:DLPFC		214	0	0.214
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k080__p3	all__raw_protein	0.5	UBA52|P62987:DLPFC		48	0	0.048
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k080__p4	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		4	0	0.004
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k080__p5	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k080__p6	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k100__p2	all__raw_protein	0.5	UBA52|P62987:DLPFC		204	0	0.204
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k100__p3	all__raw_protein	0.5	UBA52|P62987:DLPFC		47	0	0.047
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k100__p4	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		4	0	0.004
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k100__p5	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k100__p6	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k120__p2	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	111	0	0.111
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k120__p3	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	22	0	0.022
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k120__p4	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k120__p5	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__raw_protein__k120__p6	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k020__p2	omit-pathology+cell_signature__raw_protein	1.0			1	347	-0.346
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k020__p3	omit-pathology+cell_signature__raw_protein	0.0		KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	0	286	-0.286
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k020__p4	omit-pathology+cell_signature__raw_protein	0.3333333333		PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	84	-0.084
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k020__p5	omit-pathology+cell_signature__raw_protein	0.0	KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	46	-0.046
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k020__p6	omit-pathology+cell_signature__raw_protein	0.0	KALRN|O60229:DLPFC;SH2D5|Q6ZV89:DLPFC;TANGO2|Q6ICL3:DLPFC	MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	43	-0.043
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k040__p2	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	1	226	-0.225
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k040__p3	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	196	-0.196
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k040__p4	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	27	-0.027
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k040__p5	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	10	-0.01
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k040__p6	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	8	-0.008
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k060__p2	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NECTIN1|Q15223:DLPFC	0	158	-0.158
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k060__p3	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	139	-0.139
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k060__p4	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	3	-0.003
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k060__p5	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k060__p6	omit-pathology+cell_signature__raw_protein	0.2	SH2D5|Q6ZV89:DLPFC;TUSC3|Q13454:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k080__p2	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	138	-0.138
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k080__p3	omit-pathology+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	118	-0.118
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k080__p4	omit-pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k080__p5	omit-pathology+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k080__p6	omit-pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k100__p2	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	133	-0.133
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k100__p3	omit-pathology+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	114	-0.114
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k100__p4	omit-pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k100__p5	omit-pathology+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k100__p6	omit-pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k120__p2	omit-pathology+cell_signature__raw_protein	0.0	EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	78	-0.078
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k120__p3	omit-pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	56	-0.056
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k120__p4	omit-pathology+cell_signature__raw_protein	0.0	EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k120__p5	omit-pathology+cell_signature__raw_protein	0.0	EML6|Q6ZMW3:DLPFC;ICAM5|Q9UMF0:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-pathology+cell_signature__residual_protein__k120__p6	omit-pathology+cell_signature__raw_protein	0.0	ABR|Q12979:DLPFC;EML6|Q6ZMW3:DLPFC;ICAM5|Q9UMF0:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k020__p2	all__raw_protein	1.0			21	0	0.021
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k020__p3	all__raw_protein	1.0			66	3	0.063
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k020__p4	all__raw_protein	1.0			36	4	0.032
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k020__p5	all__raw_protein	1.0			20	1	0.019
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k020__p6	all__raw_protein	1.0			14	3	0.011
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k040__p2	all__raw_protein	1.0			22	3	0.019
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k040__p3	all__raw_protein	1.0			56	3	0.053
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k040__p4	all__raw_protein	1.0			23	4	0.019
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k040__p5	all__raw_protein	1.0			8	1	0.007
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k040__p6	all__raw_protein	1.0			9	4	0.005
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k060__p2	all__raw_protein	1.0			14	5	0.009
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k060__p3	all__raw_protein	1.0			30	0	0.03
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k060__p4	all__raw_protein	1.0			4	1	0.003
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k060__p5	all__raw_protein	1.0			3	0	0.003
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k060__p6	all__raw_protein	1.0			0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k080__p2	all__raw_protein	1.0			10	4	0.006
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k080__p3	all__raw_protein	1.0			24	0	0.024
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k080__p4	all__raw_protein	1.0			3	1	0.002
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k080__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k080__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k100__p2	all__raw_protein	1.0			11	4	0.007
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k100__p3	all__raw_protein	1.0			24	0	0.024
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k100__p4	all__raw_protein	1.0			3	1	0.002
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k100__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k100__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k120__p2	all__raw_protein	1.0			9	2	0.007
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k120__p3	all__raw_protein	1.0			11	0	0.011
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k120__p4	all__raw_protein	1.0			1	1	0.0
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k120__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__raw_protein__k120__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k020__p2	omit-demography__raw_protein	0.0		KALRN|O60229:DLPFC	24	83	-0.059
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k020__p3	omit-demography__raw_protein	1.0			26	75	-0.049
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k020__p4	omit-demography__raw_protein	1.0			7	26	-0.019
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k020__p5	omit-demography__raw_protein	1.0			3	13	-0.01
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k020__p6	omit-demography__raw_protein	1.0			0	3	-0.003
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k040__p2	omit-demography__raw_protein	0.0		KALRN|O60229:DLPFC	43	66	-0.023
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k040__p3	omit-demography__raw_protein	1.0			28	42	-0.014
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k040__p4	omit-demography__raw_protein	1.0			11	11	0.0
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k040__p5	omit-demography__raw_protein	1.0			2	4	-0.002
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k040__p6	omit-demography__raw_protein	0.6666666667		PCDH1|Q08174:DLPFC	2	1	0.001
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k060__p2	omit-demography__raw_protein	1.0			26	95	-0.069
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k060__p3	omit-demography__raw_protein	1.0			6	41	-0.035
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k060__p4	omit-demography__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	0	6	-0.006
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k060__p5	omit-demography__raw_protein	0.25	MPP2|Q14168:DLPFC	NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	0	3	-0.003
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k060__p6	omit-demography__raw_protein	0.2	MPP2|Q14168:DLPFC;RASGRF2|O14827:DLPFC	NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k080__p2	omit-demography__raw_protein	0.0	UBA52|P62987:DLPFC	NECTIN1|Q15223:DLPFC	30	73	-0.043
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k080__p3	omit-demography__raw_protein	0.5	UBA52|P62987:DLPFC		7	23	-0.016
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k080__p4	omit-demography__raw_protein	1.0			0	6	-0.006
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k080__p5	omit-demography__raw_protein	1.0			0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k080__p6	omit-demography__raw_protein	0.6666666667	ICAM5|Q9UMF0:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k100__p2	omit-demography__raw_protein	0.0	UBA52|P62987:DLPFC	NECTIN1|Q15223:DLPFC	29	73	-0.044
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k100__p3	omit-demography__raw_protein	0.5	UBA52|P62987:DLPFC		9	23	-0.014
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k100__p4	omit-demography__raw_protein	1.0			0	5	-0.005
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k100__p5	omit-demography__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k100__p6	omit-demography__raw_protein	0.1666666667	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k120__p2	omit-demography__raw_protein	1.0			18	64	-0.046
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k120__p3	omit-demography__raw_protein	1.0			3	10	-0.007
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k120__p4	omit-demography__raw_protein	1.0			0	2	-0.002
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k120__p5	omit-demography__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography__residual_protein__k120__p6	omit-demography__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k020__p2	all__raw_protein	1.0			40	0	0.04
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k020__p3	all__raw_protein	1.0			152	0	0.152
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k020__p4	all__raw_protein	1.0			66	2	0.064
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k020__p5	all__raw_protein	1.0			27	1	0.026
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k020__p6	all__raw_protein	1.0			17	0	0.017
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k040__p2	all__raw_protein	1.0			43	3	0.04
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k040__p3	all__raw_protein	1.0			122	1	0.121
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k040__p4	all__raw_protein	1.0			41	0	0.041
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k040__p5	all__raw_protein	1.0			11	0	0.011
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k040__p6	all__raw_protein	1.0			10	0	0.01
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k060__p2	all__raw_protein	1.0			32	3	0.029
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k060__p3	all__raw_protein	1.0			53	0	0.053
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k060__p4	all__raw_protein	1.0			7	0	0.007
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k060__p5	all__raw_protein	1.0			3	0	0.003
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k060__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k080__p2	all__raw_protein	1.0			19	5	0.014
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k080__p3	all__raw_protein	1.0			38	0	0.038
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k080__p4	all__raw_protein	1.0			4	0	0.004
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k080__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k080__p6	all__raw_protein	0.6666666667	PCDH1|Q08174:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k100__p2	all__raw_protein	1.0			20	5	0.015
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k100__p3	all__raw_protein	1.0			37	0	0.037
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k100__p4	all__raw_protein	1.0			4	0	0.004
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k100__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k100__p6	all__raw_protein	0.6666666667	PCDH1|Q08174:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k120__p2	all__raw_protein	1.0			12	3	0.009
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k120__p3	all__raw_protein	1.0			18	0	0.018
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k120__p4	all__raw_protein	1.0			1	0	0.001
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k120__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__raw_protein__k120__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k020__p2	omit-demography+cell_signature__raw_protein	0.0		KALRN|O60229:DLPFC	10	324	-0.314
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k020__p3	omit-demography+cell_signature__raw_protein	1.0			16	203	-0.187
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k020__p4	omit-demography+cell_signature__raw_protein	1.0			4	46	-0.042
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k020__p5	omit-demography+cell_signature__raw_protein	0.3333333333	GABBR1|Q9UBS5:DLPFC	PCDH1|Q08174:DLPFC	2	8	-0.006
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k020__p6	omit-demography+cell_signature__raw_protein	0.25	SH2D5|Q6ZV89:DLPFC;TANGO2|Q6ICL3:DLPFC	PCDH1|Q08174:DLPFC	0	2	-0.002
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k040__p2	omit-demography+cell_signature__raw_protein	0.0		KALRN|O60229:DLPFC	18	297	-0.279
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k040__p3	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC	12	122	-0.11
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k040__p4	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	17	-0.017
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k040__p5	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	2	-0.002
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k040__p6	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k060__p2	omit-demography+cell_signature__raw_protein	0.0		NECTIN1|Q15223:DLPFC	11	336	-0.325
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k060__p3	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NECTIN1|Q15223:DLPFC	5	86	-0.081
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k060__p4	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	1	8	-0.007
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k060__p5	omit-demography+cell_signature__raw_protein	0.25	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k060__p6	omit-demography+cell_signature__raw_protein	0.2	SH2D5|Q6ZV89:DLPFC;TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k080__p2	omit-demography+cell_signature__raw_protein	0.0		NECTIN1|Q15223:DLPFC	5	364	-0.359
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k080__p3	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NECTIN1|Q15223:DLPFC	2	73	-0.071
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k080__p4	omit-demography+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	5	-0.005
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k080__p5	omit-demography+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k080__p6	omit-demography+cell_signature__raw_protein	0.2	ICAM5|Q9UMF0:DLPFC;MINK1|Q8N4C8:DLPFC	PCDH1|Q08174:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k100__p2	omit-demography+cell_signature__raw_protein	0.0		NECTIN1|Q15223:DLPFC	5	368	-0.363
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k100__p3	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NECTIN1|Q15223:DLPFC	2	67	-0.065
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k100__p4	omit-demography+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	5	-0.005
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k100__p5	omit-demography+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k100__p6	omit-demography+cell_signature__raw_protein	0.2	ICAM5|Q9UMF0:DLPFC;MINK1|Q8N4C8:DLPFC	PCDH1|Q08174:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k120__p2	omit-demography+cell_signature__raw_protein	1.0			4	305	-0.301
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k120__p3	omit-demography+cell_signature__raw_protein	1.0			0	27	-0.027
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k120__p4	omit-demography+cell_signature__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k120__p5	omit-demography+cell_signature__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+cell_signature__residual_protein__k120__p6	omit-demography+cell_signature__raw_protein	0.2	ICAM5|Q9UMF0:DLPFC;MINK1|Q8N4C8:DLPFC	AP1M1|Q9BXS5:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k020__p2	all__raw_protein	0.5	PCDH1|Q08174:DLPFC		522	0	0.522
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k020__p3	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		252	0	0.252
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k020__p4	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		75	0	0.075
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k020__p5	all__raw_protein	0.1666666667	CEP41|Q9BYV8:DLPFC;PLXNA1|Q9UIW2:DLPFC;PLXNC1|O60486:DLPFC;SRM|P19623:DLPFC	PCDH1|Q08174:DLPFC	28	0	0.028
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k020__p6	all__raw_protein	0.1666666667	CEP41|Q9BYV8:DLPFC;PLXNA1|Q9UIW2:DLPFC;PLXNC1|O60486:DLPFC;SRM|P19623:DLPFC	PCDH1|Q08174:DLPFC	17	0	0.017
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k040__p2	all__raw_protein	0.5	MPP2|Q14168:DLPFC		473	0	0.473
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k040__p3	all__raw_protein	0.3333333333	MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC		180	0	0.18
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k040__p4	all__raw_protein	0.5	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		45	0	0.045
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k040__p5	all__raw_protein	0.5	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		11	0	0.011
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k040__p6	all__raw_protein	0.75	PLXNA1|Q9UIW2:DLPFC		10	0	0.01
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k060__p2	all__raw_protein	0.5	LMBRD2|Q68DH5:DLPFC		314	0	0.314
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k060__p3	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;VAC14|Q08AM6:DLPFC		75	0	0.075
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k060__p4	all__raw_protein	0.5	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC		9	0	0.009
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k060__p5	all__raw_protein	0.6	MPP2|Q14168:DLPFC;VAC14|Q08AM6:DLPFC		3	0	0.003
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k060__p6	all__raw_protein	0.1428571429	CEP41|Q9BYV8:DLPFC;MINK1|Q8N4C8:DLPFC;NBAS|A2RRP1:DLPFC;SH2D5|Q6ZV89:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k080__p2	all__raw_protein	0.5	UBA52|P62987:DLPFC		213	0	0.213
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k080__p3	all__raw_protein	0.3333333333	SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC		48	0	0.048
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k080__p4	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		4	0	0.004
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k080__p5	all__raw_protein	0.5	FNDC3A|Q9Y2H6:DLPFC;SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k080__p6	all__raw_protein	0.5	FNDC3A|Q9Y2H6:DLPFC;SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k100__p2	all__raw_protein	0.5	UBA52|P62987:DLPFC		203	0	0.203
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k100__p3	all__raw_protein	0.3333333333	SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC		47	0	0.047
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k100__p4	all__raw_protein	0.5	DENR|O43583:DLPFC;PCDH1|Q08174:DLPFC		4	0	0.004
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k100__p5	all__raw_protein	0.4	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k100__p6	all__raw_protein	0.3333333333	CEP41|Q9BYV8:DLPFC;CRELD2|Q6UXH1:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k120__p2	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	110	0	0.11
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k120__p3	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	22	0	0.022
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k120__p4	all__raw_protein	0.0	DENR|O43583:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k120__p5	all__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__raw_protein__k120__p6	all__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC;MINK1|Q8N4C8:DLPFC;NECTIN1|Q15223:DLPFC;TP53BP1|Q12888:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k020__p2	omit-demography+pathology__raw_protein	0.5		PCDH1|Q08174:DLPFC	1	330	-0.329
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k020__p3	omit-demography+pathology__raw_protein	0.0	MINK1|Q8N4C8:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	134	-0.133
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k020__p4	omit-demography+pathology__raw_protein	0.0	MINK1|Q8N4C8:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	71	-0.071
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k020__p5	omit-demography+pathology__raw_protein	0.0	MINK1|Q8N4C8:DLPFC	CEP41|Q9BYV8:DLPFC;KALRN|O60229:DLPFC;PLXNA1|Q9UIW2:DLPFC;PLXNC1|O60486:DLPFC;SRM|P19623:DLPFC	0	45	-0.045
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k020__p6	omit-demography+pathology__raw_protein	0.0	MINK1|Q8N4C8:DLPFC	CEP41|Q9BYV8:DLPFC;KALRN|O60229:DLPFC;PLXNA1|Q9UIW2:DLPFC;PLXNC1|O60486:DLPFC;SRM|P19623:DLPFC	0	39	-0.039
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k040__p2	omit-demography+pathology__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	205	-0.205
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k040__p3	omit-demography+pathology__raw_protein	0.6666666667		PCDH1|Q08174:DLPFC	0	62	-0.062
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k040__p4	omit-demography+pathology__raw_protein	0.5		PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	21	-0.021
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k040__p5	omit-demography+pathology__raw_protein	0.5		PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	10	-0.01
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k040__p6	omit-demography+pathology__raw_protein	0.5		PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	10	-0.01
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k060__p2	omit-demography+pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC	0	134	-0.134
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k060__p3	omit-demography+pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;VAC14|Q08AM6:DLPFC	0	23	-0.023
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k060__p4	omit-demography+pathology__raw_protein	0.1666666667	MINK1|Q8N4C8:DLPFC;SH2D5|Q6ZV89:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC	0	4	-0.004
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k060__p5	omit-demography+pathology__raw_protein	0.1428571429	MINK1|Q8N4C8:DLPFC;SH2D5|Q6ZV89:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC;VAC14|Q08AM6:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k060__p6	omit-demography+pathology__raw_protein	0.6		CEP41|Q9BYV8:DLPFC;NBAS|A2RRP1:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k080__p2	omit-demography+pathology__raw_protein	0.5		NECTIN1|Q15223:DLPFC	0	80	-0.08
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k080__p3	omit-demography+pathology__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	10	-0.01
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k080__p4	omit-demography+pathology__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k080__p5	omit-demography+pathology__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k080__p6	omit-demography+pathology__raw_protein	0.3333333333	ICAM5|Q9UMF0:DLPFC;MINK1|Q8N4C8:DLPFC	FNDC3A|Q9Y2H6:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k100__p2	omit-demography+pathology__raw_protein	0.5		NECTIN1|Q15223:DLPFC	0	75	-0.075
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k100__p3	omit-demography+pathology__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	9	-0.009
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k100__p4	omit-demography+pathology__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	DENR|O43583:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k100__p5	omit-demography+pathology__raw_protein	0.1666666667	CRELD2|Q6UXH1:DLPFC	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k100__p6	omit-demography+pathology__raw_protein	0.4285714286	MINK1|Q8N4C8:DLPFC	CEP41|Q9BYV8:DLPFC;CRELD2|Q6UXH1:DLPFC;DENR|O43583:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k120__p2	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	38	-0.038
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k120__p3	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	3	-0.003
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k120__p4	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	DENR|O43583:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k120__p5	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology__residual_protein__k120__p6	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	CRELD2|Q6UXH1:DLPFC;MINK1|Q8N4C8:DLPFC;NECTIN1|Q15223:DLPFC;TP53BP1|Q12888:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k020__p2	all__raw_protein	0.5	PCDH1|Q08174:DLPFC		537	0	0.537
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k020__p3	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		254	0	0.254
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k020__p4	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		76	0	0.076
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k020__p5	all__raw_protein	0.1666666667	CEP41|Q9BYV8:DLPFC;PLXNA1|Q9UIW2:DLPFC;PLXNC1|O60486:DLPFC;SRM|P19623:DLPFC	PCDH1|Q08174:DLPFC	28	0	0.028
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k020__p6	all__raw_protein	0.1666666667	CEP41|Q9BYV8:DLPFC;PLXNA1|Q9UIW2:DLPFC;PLXNC1|O60486:DLPFC;SRM|P19623:DLPFC	PCDH1|Q08174:DLPFC	17	0	0.017
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k040__p2	all__raw_protein	0.5	MPP2|Q14168:DLPFC		484	0	0.484
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k040__p3	all__raw_protein	0.3333333333	MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC		181	0	0.181
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k040__p4	all__raw_protein	0.5	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		45	0	0.045
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k040__p5	all__raw_protein	0.5	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		11	0	0.011
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k040__p6	all__raw_protein	0.75	PLXNA1|Q9UIW2:DLPFC		10	0	0.01
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k060__p2	all__raw_protein	0.5	LMBRD2|Q68DH5:DLPFC		315	0	0.315
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k060__p3	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;VAC14|Q08AM6:DLPFC		75	0	0.075
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k060__p4	all__raw_protein	0.5	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC		9	0	0.009
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k060__p5	all__raw_protein	0.6	MPP2|Q14168:DLPFC;VAC14|Q08AM6:DLPFC		3	0	0.003
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k060__p6	all__raw_protein	0.6	MPP2|Q14168:DLPFC;VAC14|Q08AM6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k080__p2	all__raw_protein	0.5	UBA52|P62987:DLPFC		214	0	0.214
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k080__p3	all__raw_protein	0.3333333333	SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC		48	0	0.048
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k080__p4	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC		4	0	0.004
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k080__p5	all__raw_protein	0.4	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC;SMYD5|Q6GMV2:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k080__p6	all__raw_protein	0.4	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC;SMYD5|Q6GMV2:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k100__p2	all__raw_protein	0.5	UBA52|P62987:DLPFC		204	0	0.204
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k100__p3	all__raw_protein	0.3333333333	SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC		47	0	0.047
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k100__p4	all__raw_protein	0.5	DENR|O43583:DLPFC;PCDH1|Q08174:DLPFC		4	0	0.004
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k100__p5	all__raw_protein	0.4	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k100__p6	all__raw_protein	0.3333333333	CEP41|Q9BYV8:DLPFC;CRELD2|Q6UXH1:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k120__p2	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	111	0	0.111
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k120__p3	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	22	0	0.022
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k120__p4	all__raw_protein	0.0	DENR|O43583:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k120__p5	all__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__raw_protein__k120__p6	all__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;CRELD2|Q6UXH1:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k020__p2	omit-demography+pathology+cell_signature__raw_protein	0.5		PCDH1|Q08174:DLPFC	0	108	-0.108
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k020__p3	omit-demography+pathology+cell_signature__raw_protein	0.3333333333		PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	99	-0.099
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k020__p4	omit-demography+pathology+cell_signature__raw_protein	0.3333333333		PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	99	-0.099
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k020__p5	omit-demography+pathology+cell_signature__raw_protein	0.2		CEP41|Q9BYV8:DLPFC;PLXNA1|Q9UIW2:DLPFC;PLXNC1|O60486:DLPFC;SRM|P19623:DLPFC	0	99	-0.099
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k020__p6	omit-demography+pathology+cell_signature__raw_protein	0.2		CEP41|Q9BYV8:DLPFC;PLXNA1|Q9UIW2:DLPFC;PLXNC1|O60486:DLPFC;SRM|P19623:DLPFC	0	99	-0.099
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k040__p2	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	42	-0.042
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k040__p3	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC	0	37	-0.037
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k040__p4	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	37	-0.037
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k040__p5	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	37	-0.037
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k040__p6	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	37	-0.037
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k060__p2	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC	0	8	-0.008
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k060__p3	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;VAC14|Q08AM6:DLPFC	0	8	-0.008
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k060__p4	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	0	8	-0.008
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k060__p5	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;VAC14|Q08AM6:DLPFC	0	8	-0.008
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k060__p6	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;VAC14|Q08AM6:DLPFC	0	8	-0.008
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k080__p2	omit-demography+pathology+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k080__p3	omit-demography+pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k080__p4	omit-demography+pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k080__p5	omit-demography+pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;SMYD5|Q6GMV2:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k080__p6	omit-demography+pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;SMYD5|Q6GMV2:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k100__p2	omit-demography+pathology+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k100__p3	omit-demography+pathology+cell_signature__raw_protein	0.0	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k100__p4	omit-demography+pathology+cell_signature__raw_protein	0.0	ABR|Q12979:DLPFC;CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	DENR|O43583:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k100__p5	omit-demography+pathology+cell_signature__raw_protein	0.2857142857	ABR|Q12979:DLPFC;KALRN|O60229:DLPFC	DENR|O43583:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k100__p6	omit-demography+pathology+cell_signature__raw_protein	0.25	ABR|Q12979:DLPFC;KALRN|O60229:DLPFC	CRELD2|Q6UXH1:DLPFC;DENR|O43583:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k120__p2	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k120__p3	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k120__p4	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	DENR|O43583:DLPFC;NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k120__p5	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__omit-demography+pathology+cell_signature__residual_protein__k120__p6	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	CEP41|Q9BYV8:DLPFC;CRELD2|Q6UXH1:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k020__p2	all__raw_protein	1.0			287	3	0.284
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k020__p3	all__raw_protein	0.5	PCDH1|Q08174:DLPFC		189	7	0.182
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k020__p4	all__raw_protein	0.5	PCDH1|Q08174:DLPFC		53	11	0.042
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k020__p5	all__raw_protein	1.0			20	5	0.015
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k020__p6	all__raw_protein	1.0			11	4	0.007
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k040__p2	all__raw_protein	1.0			291	2	0.289
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k040__p3	all__raw_protein	0.5	MPP2|Q14168:DLPFC		142	5	0.137
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k040__p4	all__raw_protein	0.6666666667	PCDH1|Q08174:DLPFC		30	9	0.021
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k040__p5	all__raw_protein	0.6666666667	PCDH1|Q08174:DLPFC		9	4	0.005
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k040__p6	all__raw_protein	0.6666666667		PCDH1|Q08174:DLPFC	8	2	0.006
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k060__p2	all__raw_protein	1.0			219	4	0.215
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k060__p3	all__raw_protein	0.5	PCDH1|Q08174:DLPFC		61	3	0.058
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k060__p4	all__raw_protein	0.6666666667	KALRN|O60229:DLPFC		6	2	0.004
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k060__p5	all__raw_protein	0.75	MPP2|Q14168:DLPFC		3	1	0.002
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k060__p6	all__raw_protein	0.25	MPP2|Q14168:DLPFC	NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	0	1	-0.001
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k080__p2	all__raw_protein	1.0			160	3	0.157
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k080__p3	all__raw_protein	0.5	UBA52|P62987:DLPFC		41	0	0.041
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k080__p4	all__raw_protein	1.0			3	1	0.002
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k080__p5	all__raw_protein	0.6666666667	SLC41A3|Q96GZ6:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k080__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k100__p2	all__raw_protein	1.0			154	3	0.151
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k100__p3	all__raw_protein	0.0	DENR|O43583:DLPFC;UBA52|P62987:DLPFC	NECTIN1|Q15223:DLPFC	40	0	0.04
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k100__p4	all__raw_protein	1.0			3	0	0.003
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k100__p5	all__raw_protein	0.5	DENR|O43583:DLPFC;PCDH1|Q08174:DLPFC		0	0	0.0
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k100__p6	all__raw_protein	0.1666666667	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;KALRN|O60229:DLPFC	NECTIN1|Q15223:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k120__p2	all__raw_protein	1.0			84	0	0.084
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k120__p3	all__raw_protein	0.5	MPP2|Q14168:DLPFC		21	0	0.021
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k120__p4	all__raw_protein	0.25	AP1M1|Q9BXS5:DLPFC;DENR|O43583:DLPFC	MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k120__p5	all__raw_protein	0.2	AP1M1|Q9BXS5:DLPFC;DENR|O43583:DLPFC;TP53BP1|Q12888:DLPFC	MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__cogn_global__legacy-amyloid-tau__raw_protein__k120__p6	all__raw_protein	0.1428571429	CEP41|Q9BYV8:DLPFC;DENR|O43583:DLPFC;ICAM5|Q9UMF0:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k020__p2	all__raw_protein	1.0			11	0	0.011
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k020__p3	all__raw_protein	1.0			54	1	0.053
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k020__p4	all__raw_protein	1.0			77	4	0.073
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k020__p5	all__raw_protein	1.0			59	2	0.057
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k020__p6	all__raw_protein	1.0			32	2	0.03
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k040__p2	all__raw_protein	1.0			11	0	0.011
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k040__p3	all__raw_protein	1.0			36	3	0.033
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k040__p4	all__raw_protein	1.0			47	0	0.047
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k040__p5	all__raw_protein	1.0			31	0	0.031
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k040__p6	all__raw_protein	1.0			15	1	0.014
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k060__p2	all__raw_protein	1.0			6	0	0.006
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k060__p3	all__raw_protein	1.0			19	1	0.018
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k060__p4	all__raw_protein	1.0			14	0	0.014
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k060__p5	all__raw_protein	1.0			8	0	0.008
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k060__p6	all__raw_protein	1.0			2	0	0.002
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k080__p2	all__raw_protein	1.0			4	0	0.004
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k080__p3	all__raw_protein	1.0			10	0	0.01
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k080__p4	all__raw_protein	1.0			4	0	0.004
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k080__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k080__p6	all__raw_protein	1.0			1	0	0.001
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k100__p2	all__raw_protein	1.0			4	0	0.004
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k100__p3	all__raw_protein	1.0			9	0	0.009
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k100__p4	all__raw_protein	1.0			4	0	0.004
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k100__p5	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k100__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k120__p2	all__raw_protein	1.0			1	0	0.001
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k120__p3	all__raw_protein	1.0			6	0	0.006
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k120__p4	all__raw_protein	1.0			4	0	0.004
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k120__p5	all__raw_protein	1.0			1	0	0.001
+protein_region_balanced__slope_ref__omit-cell_signature__raw_protein__k120__p6	all__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k020__p2	omit-cell_signature__raw_protein	1.0			33	173	-0.14
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k020__p3	omit-cell_signature__raw_protein	1.0			59	149	-0.09
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k020__p4	omit-cell_signature__raw_protein	1.0			44	68	-0.024
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k020__p5	omit-cell_signature__raw_protein	0.0	GABBR1|Q9UBS5:DLPFC;KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC	22	28	-0.006
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k020__p6	omit-cell_signature__raw_protein	0.0	GABBR1|Q9UBS5:DLPFC;KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	11	12	-0.001
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k040__p2	omit-cell_signature__raw_protein	1.0			43	157	-0.114
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k040__p3	omit-cell_signature__raw_protein	1.0			44	129	-0.085
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k040__p4	omit-cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	MTMR9|Q96QG7:DLPFC	25	56	-0.031
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k040__p5	omit-cell_signature__raw_protein	0.3333333333	GABBR1|Q9UBS5:DLPFC	MPP2|Q14168:DLPFC	11	15	-0.004
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k040__p6	omit-cell_signature__raw_protein	0.0	GABBR1|Q9UBS5:DLPFC;KALRN|O60229:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	3	3	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k060__p2	omit-cell_signature__raw_protein	0.0		NECTIN1|Q15223:DLPFC	39	197	-0.158
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k060__p3	omit-cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	24	108	-0.084
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k060__p4	omit-cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	4	12	-0.008
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k060__p5	omit-cell_signature__raw_protein	0.3333333333	LMBRD2|Q68DH5:DLPFC	NBAS|A2RRP1:DLPFC	1	1	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k060__p6	omit-cell_signature__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k080__p2	omit-cell_signature__raw_protein	0.0		UBA52|P62987:DLPFC	24	220	-0.196
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k080__p3	omit-cell_signature__raw_protein	1.0			13	98	-0.085
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k080__p4	omit-cell_signature__raw_protein	1.0			1	11	-0.01
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k080__p5	omit-cell_signature__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	1	1	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k080__p6	omit-cell_signature__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k100__p2	omit-cell_signature__raw_protein	0.0		UBA52|P62987:DLPFC	24	219	-0.195
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k100__p3	omit-cell_signature__raw_protein	1.0			14	94	-0.08
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k100__p4	omit-cell_signature__raw_protein	1.0			1	12	-0.011
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k100__p5	omit-cell_signature__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	1	1	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k100__p6	omit-cell_signature__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k120__p2	omit-cell_signature__raw_protein	1.0			14	187	-0.173
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k120__p3	omit-cell_signature__raw_protein	1.0			8	67	-0.059
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k120__p4	omit-cell_signature__raw_protein	0.5		MPP2|Q14168:DLPFC	1	8	-0.007
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k120__p5	omit-cell_signature__raw_protein	0.3333333333	ICAM5|Q9UMF0:DLPFC	MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-cell_signature__residual_protein__k120__p6	omit-cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k020__p2	all__raw_protein	0.0	PLXNA1|Q9UIW2:DLPFC		552	9	0.543
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k020__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC		402	2	0.4
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k020__p4	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		203	2	0.201
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k020__p5	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		92	2	0.09
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k020__p6	all__raw_protein	1.0			42	1	0.041
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k040__p2	all__raw_protein	0.0	PLXNA1|Q9UIW2:DLPFC		534	7	0.527
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k040__p3	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC		304	2	0.302
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k040__p4	all__raw_protein	0.0	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	MTMR9|Q96QG7:DLPFC	113	1	0.112
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k040__p5	all__raw_protein	0.25	PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	KALRN|O60229:DLPFC	46	0	0.046
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k040__p6	all__raw_protein	1.0			17	0	0.017
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k060__p2	all__raw_protein	1.0			364	0	0.364
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k060__p3	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC		127	0	0.127
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k060__p4	all__raw_protein	0.3333333333	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC		28	0	0.028
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k060__p5	all__raw_protein	0.5	LMBRD2|Q68DH5:DLPFC;VAC14|Q08AM6:DLPFC		10	0	0.01
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k060__p6	all__raw_protein	0.6	GFM2|Q969S9:DLPFC;RPP30|P78346:DLPFC		2	0	0.002
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k080__p2	all__raw_protein	1.0			225	0	0.225
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k080__p3	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		65	0	0.065
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k080__p4	all__raw_protein	0.3333333333	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		8	0	0.008
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k080__p5	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k080__p6	all__raw_protein	0.4	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	ICAM5|Q9UMF0:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k100__p2	all__raw_protein	1.0			221	0	0.221
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k100__p3	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		63	0	0.063
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k100__p4	all__raw_protein	0.3333333333	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		7	0	0.007
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k100__p5	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k100__p6	all__raw_protein	0.4	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	ICAM5|Q9UMF0:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k120__p2	all__raw_protein	0.0	UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	156	0	0.156
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k120__p3	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	34	0	0.034
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k120__p4	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	7	0	0.007
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k120__p5	all__raw_protein	0.0	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-pathology__raw_protein__k120__p6	all__raw_protein	0.0	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k020__p2	omit-pathology__raw_protein	0.0		PLXNA1|Q9UIW2:DLPFC	3	454	-0.451
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k020__p3	omit-pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	258	-0.258
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k020__p4	omit-pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	165	-0.164
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k020__p5	omit-pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	106	-0.106
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k020__p6	omit-pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	82	-0.082
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k040__p2	omit-pathology__raw_protein	0.0	PPP1R37|O75864:DLPFC	PLXNA1|Q9UIW2:DLPFC	2	326	-0.324
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k040__p3	omit-pathology__raw_protein	0.0	PPP1R37|O75864:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	1	141	-0.14
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k040__p4	omit-pathology__raw_protein	0.0	PPP1R37|O75864:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	1	85	-0.084
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k040__p5	omit-pathology__raw_protein	0.0	PPP1R37|O75864:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	0	43	-0.043
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k040__p6	omit-pathology__raw_protein	0.0	PPP1R37|O75864:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	0	27	-0.027
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k060__p2	omit-pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	0	229	-0.229
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k060__p3	omit-pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	53	-0.053
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k060__p4	omit-pathology__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC	0	25	-0.025
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k060__p5	omit-pathology__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC;VAC14|Q08AM6:DLPFC	0	9	-0.009
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k060__p6	omit-pathology__raw_protein	0.1666666667	CRELD2|Q6UXH1:DLPFC	GFM2|Q969S9:DLPFC;LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC;RPP30|P78346:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k080__p2	omit-pathology__raw_protein	1.0			0	162	-0.162
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k080__p3	omit-pathology__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	0	28	-0.028
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k080__p4	omit-pathology__raw_protein	0.5	ICAM5|Q9UMF0:DLPFC	SLC41A3|Q96GZ6:DLPFC	0	11	-0.011
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k080__p5	omit-pathology__raw_protein	0.3333333333	ICAM5|Q9UMF0:DLPFC;SRM|P19623:DLPFC	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k080__p6	omit-pathology__raw_protein	0.3333333333	ICAM5|Q9UMF0:DLPFC;SRM|P19623:DLPFC	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k100__p2	omit-pathology__raw_protein	1.0			0	158	-0.158
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k100__p3	omit-pathology__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	0	28	-0.028
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k100__p4	omit-pathology__raw_protein	0.5	ICAM5|Q9UMF0:DLPFC	SLC41A3|Q96GZ6:DLPFC	0	8	-0.008
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k100__p5	omit-pathology__raw_protein	0.3333333333	ICAM5|Q9UMF0:DLPFC;SRM|P19623:DLPFC	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k100__p6	omit-pathology__raw_protein	0.2857142857	ICAM5|Q9UMF0:DLPFC;PAK6|Q9NQU5:DLPFC;SHROOM2|Q13796:DLPFC	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k120__p2	omit-pathology__raw_protein	0.0	EML6|Q6ZMW3:DLPFC	UBA52|P62987:DLPFC	0	93	-0.093
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k120__p3	omit-pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	13	-0.013
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k120__p4	omit-pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	3	-0.003
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k120__p5	omit-pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology__residual_protein__k120__p6	omit-pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k020__p2	all__raw_protein	0.0	PLXNA1|Q9UIW2:DLPFC		621	0	0.621
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k020__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC		415	0	0.415
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k020__p4	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		205	1	0.204
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k020__p5	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		92	1	0.091
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k020__p6	all__raw_protein	1.0			43	1	0.042
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k040__p2	all__raw_protein	0.0	PLXNA1|Q9UIW2:DLPFC		571	0	0.571
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k040__p3	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC		308	0	0.308
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k040__p4	all__raw_protein	0.0	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	MTMR9|Q96QG7:DLPFC	114	0	0.114
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k040__p5	all__raw_protein	0.25	PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	KALRN|O60229:DLPFC	46	0	0.046
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k040__p6	all__raw_protein	1.0			17	0	0.017
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k060__p2	all__raw_protein	1.0			367	0	0.367
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k060__p3	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC		127	0	0.127
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k060__p4	all__raw_protein	0.3333333333	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC		28	0	0.028
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k060__p5	all__raw_protein	0.5	LMBRD2|Q68DH5:DLPFC;VAC14|Q08AM6:DLPFC		10	0	0.01
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k060__p6	all__raw_protein	0.6	GFM2|Q969S9:DLPFC;RPP30|P78346:DLPFC		2	0	0.002
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k080__p2	all__raw_protein	1.0			226	0	0.226
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k080__p3	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		65	0	0.065
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k080__p4	all__raw_protein	0.3333333333	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		8	0	0.008
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k080__p5	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k080__p6	all__raw_protein	0.4	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	ICAM5|Q9UMF0:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k100__p2	all__raw_protein	1.0			222	0	0.222
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k100__p3	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		63	0	0.063
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k100__p4	all__raw_protein	0.3333333333	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		7	0	0.007
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k100__p5	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k100__p6	all__raw_protein	0.4	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	ICAM5|Q9UMF0:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k120__p2	all__raw_protein	0.0	UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	157	0	0.157
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k120__p3	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	34	0	0.034
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k120__p4	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	7	0	0.007
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k120__p5	all__raw_protein	0.0	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__raw_protein__k120__p6	all__raw_protein	0.0	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k020__p2	omit-pathology+cell_signature__raw_protein	0.0		PLXNA1|Q9UIW2:DLPFC	1	270	-0.269
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k020__p3	omit-pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	132	-0.131
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k020__p4	omit-pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	105	-0.104
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k020__p5	omit-pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	103	-0.102
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k020__p6	omit-pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	102	-0.101
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k040__p2	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	PLXNA1|Q9UIW2:DLPFC	1	149	-0.148
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k040__p3	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	48	-0.048
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k040__p4	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	0	38	-0.038
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k040__p5	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	0	38	-0.038
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k040__p6	omit-pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	0	38	-0.038
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k060__p2	omit-pathology+cell_signature__raw_protein	0.0	NBAS|A2RRP1:DLPFC	NECTIN1|Q15223:DLPFC	0	56	-0.056
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k060__p3	omit-pathology+cell_signature__raw_protein	0.5		NECTIN1|Q15223:DLPFC	0	8	-0.008
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k060__p4	omit-pathology+cell_signature__raw_protein	0.3333333333		LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC	0	4	-0.004
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k060__p5	omit-pathology+cell_signature__raw_protein	0.25		LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC;VAC14|Q08AM6:DLPFC	0	4	-0.004
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k060__p6	omit-pathology+cell_signature__raw_protein	0.2		GFM2|Q969S9:DLPFC;LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC;RPP30|P78346:DLPFC	0	4	-0.004
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k080__p2	omit-pathology+cell_signature__raw_protein	1.0			0	42	-0.042
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k080__p3	omit-pathology+cell_signature__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k080__p4	omit-pathology+cell_signature__raw_protein	0.2	ICAM5|Q9UMF0:DLPFC;SRM|P19623:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k080__p5	omit-pathology+cell_signature__raw_protein	0.3333333333	ICAM5|Q9UMF0:DLPFC;SRM|P19623:DLPFC	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k080__p6	omit-pathology+cell_signature__raw_protein	0.3333333333	ICAM5|Q9UMF0:DLPFC;SRM|P19623:DLPFC	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k100__p2	omit-pathology+cell_signature__raw_protein	1.0			0	40	-0.04
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k100__p3	omit-pathology+cell_signature__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;PAK6|Q9NQU5:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k100__p4	omit-pathology+cell_signature__raw_protein	0.2	ICAM5|Q9UMF0:DLPFC;PAK6|Q9NQU5:DLPFC	SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k100__p5	omit-pathology+cell_signature__raw_protein	0.1428571429	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;PAK6|Q9NQU5:DLPFC	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k100__p6	omit-pathology+cell_signature__raw_protein	0.1428571429	CEP41|Q9BYV8:DLPFC;ICAM5|Q9UMF0:DLPFC;PAK6|Q9NQU5:DLPFC	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k120__p2	omit-pathology+cell_signature__raw_protein	0.0	EML6|Q6ZMW3:DLPFC	UBA52|P62987:DLPFC	0	22	-0.022
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k120__p3	omit-pathology+cell_signature__raw_protein	0.0	EML6|Q6ZMW3:DLPFC;ICAM5|Q9UMF0:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k120__p4	omit-pathology+cell_signature__raw_protein	0.0	EML6|Q6ZMW3:DLPFC;ICAM5|Q9UMF0:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k120__p5	omit-pathology+cell_signature__raw_protein	0.0	EML6|Q6ZMW3:DLPFC;ICAM5|Q9UMF0:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-pathology+cell_signature__residual_protein__k120__p6	omit-pathology+cell_signature__raw_protein	0.0	EML6|Q6ZMW3:DLPFC;ICAM5|Q9UMF0:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k020__p2	all__raw_protein	1.0			42	5	0.037
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k020__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC		111	6	0.105
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k020__p4	all__raw_protein	0.0	KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC	82	22	0.06
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k020__p5	all__raw_protein	0.0	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	MTMR9|Q96QG7:DLPFC	45	7	0.038
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k020__p6	all__raw_protein	0.0	GABBR1|Q9UBS5:DLPFC;KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	19	7	0.012
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k040__p2	all__raw_protein	1.0			52	6	0.046
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k040__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC		102	11	0.091
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k040__p4	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	MTMR9|Q96QG7:DLPFC	59	18	0.041
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k040__p5	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC	MPP2|Q14168:DLPFC	26	4	0.022
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k040__p6	all__raw_protein	0.0	GABBR1|Q9UBS5:DLPFC;KALRN|O60229:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	9	3	0.006
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k060__p2	all__raw_protein	1.0			43	13	0.03
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k060__p3	all__raw_protein	1.0			60	8	0.052
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k060__p4	all__raw_protein	0.5	CRELD2|Q6UXH1:DLPFC		15	10	0.005
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k060__p5	all__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC;PCDH1|Q08174:DLPFC	NBAS|A2RRP1:DLPFC	7	1	0.006
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k060__p6	all__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC;RPP30|P78346:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	1	2	-0.001
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k080__p2	all__raw_protein	1.0			32	24	0.008
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k080__p3	all__raw_protein	1.0			39	7	0.032
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k080__p4	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		6	3	0.003
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k080__p5	all__raw_protein	0.6666666667	ICAM5|Q9UMF0:DLPFC		0	1	-0.001
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k080__p6	all__raw_protein	0.75	SRM|P19623:DLPFC		0	1	-0.001
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k100__p2	all__raw_protein	1.0			33	24	0.009
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k100__p3	all__raw_protein	1.0			38	6	0.032
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k100__p4	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		6	3	0.003
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k100__p5	all__raw_protein	0.6666666667	ICAM5|Q9UMF0:DLPFC		0	1	-0.001
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k100__p6	all__raw_protein	0.75	SRM|P19623:DLPFC		0	1	-0.001
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k120__p2	all__raw_protein	1.0			26	13	0.013
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k120__p3	all__raw_protein	1.0			23	1	0.022
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k120__p4	all__raw_protein	1.0			6	0	0.006
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k120__p5	all__raw_protein	0.6666666667	AP1M1|Q9BXS5:DLPFC		0	1	-0.001
+protein_region_balanced__slope_ref__omit-demography__raw_protein__k120__p6	all__raw_protein	0.6666666667		MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k020__p2	omit-demography__raw_protein	1.0			28	70	-0.042
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k020__p3	omit-demography__raw_protein	1.0			36	75	-0.039
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k020__p4	omit-demography__raw_protein	0.0	MTMR9|Q96QG7:DLPFC	KALRN|O60229:DLPFC	29	31	-0.002
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k020__p5	omit-demography__raw_protein	0.3333333333	GABBR1|Q9UBS5:DLPFC	PCDH1|Q08174:DLPFC	7	28	-0.021
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k020__p6	omit-demography__raw_protein	1.0			4	15	-0.011
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k040__p2	omit-demography__raw_protein	1.0			45	64	-0.019
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k040__p3	omit-demography__raw_protein	0.0	TUSC3|Q13454:DLPFC	MTMR9|Q96QG7:DLPFC	38	43	-0.005
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k040__p4	omit-demography__raw_protein	0.0	PPP1R37|O75864:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	15	17	-0.002
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k040__p5	omit-demography__raw_protein	0.0	PPP1R37|O75864:DLPFC	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	8	14	-0.006
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k040__p6	omit-demography__raw_protein	1.0			4	5	-0.001
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k060__p2	omit-demography__raw_protein	0.0		NECTIN1|Q15223:DLPFC	35	67	-0.032
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k060__p3	omit-demography__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	14	33	-0.019
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k060__p4	omit-demography__raw_protein	0.5		NECTIN1|Q15223:DLPFC	6	10	-0.004
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k060__p5	omit-demography__raw_protein	0.3333333333		NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	1	2	-0.001
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k060__p6	omit-demography__raw_protein	0.3333333333		NECTIN1|Q15223:DLPFC;RPP30|P78346:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k080__p2	omit-demography__raw_protein	1.0			30	80	-0.05
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k080__p3	omit-demography__raw_protein	1.0			9	30	-0.021
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k080__p4	omit-demography__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	1	9	-0.008
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k080__p5	omit-demography__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k080__p6	omit-demography__raw_protein	1.0			2	0	0.002
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k100__p2	omit-demography__raw_protein	1.0			31	79	-0.048
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k100__p3	omit-demography__raw_protein	1.0			7	28	-0.021
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k100__p4	omit-demography__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	2	8	-0.006
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k100__p5	omit-demography__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC	1	2	-0.001
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k100__p6	omit-demography__raw_protein	1.0			1	0	0.001
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k120__p2	omit-demography__raw_protein	1.0			13	62	-0.049
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k120__p3	omit-demography__raw_protein	1.0			2	19	-0.017
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k120__p4	omit-demography__raw_protein	1.0			0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k120__p5	omit-demography__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC;MAGI3|Q5TCQ9:DLPFC	AP1M1|Q9BXS5:DLPFC;MPP2|Q14168:DLPFC	2	0	0.002
+protein_region_balanced__slope_ref__omit-demography__residual_protein__k120__p6	omit-demography__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC;ICAM5|Q9UMF0:DLPFC;MAGI3|Q5TCQ9:DLPFC	AP1M1|Q9BXS5:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k020__p2	all__raw_protein	1.0			57	4	0.053
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k020__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC		209	5	0.204
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k020__p4	all__raw_protein	0.0	KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC	154	5	0.149
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k020__p5	all__raw_protein	0.0	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC	MTMR9|Q96QG7:DLPFC	76	5	0.071
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k020__p6	all__raw_protein	0.2	KALRN|O60229:DLPFC;SRM|P19623:DLPFC	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	35	4	0.031
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k040__p2	all__raw_protein	1.0			70	5	0.065
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k040__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC		172	5	0.167
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k040__p4	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	MTMR9|Q96QG7:DLPFC	96	4	0.092
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k040__p5	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC	MPP2|Q14168:DLPFC	44	1	0.043
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k040__p6	all__raw_protein	0.0	KALRN|O60229:DLPFC;PCDH1|Q08174:DLPFC;SRM|P19623:DLPFC	MPP2|Q14168:DLPFC;PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	16	0	0.016
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k060__p2	all__raw_protein	1.0			54	12	0.042
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k060__p3	all__raw_protein	1.0			94	3	0.091
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k060__p4	all__raw_protein	0.5	CRELD2|Q6UXH1:DLPFC		25	1	0.024
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k060__p5	all__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC;PCDH1|Q08174:DLPFC	NBAS|A2RRP1:DLPFC	10	0	0.01
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k060__p6	all__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC;PCDH1|Q08174:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC	2	0	0.002
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k080__p2	all__raw_protein	1.0			38	23	0.015
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k080__p3	all__raw_protein	1.0			54	3	0.051
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k080__p4	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		7	0	0.007
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k080__p5	all__raw_protein	0.6666666667	ICAM5|Q9UMF0:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k080__p6	all__raw_protein	0.75	SRM|P19623:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k100__p2	all__raw_protein	1.0			39	23	0.016
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k100__p3	all__raw_protein	1.0			52	3	0.049
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k100__p4	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		6	0	0.006
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k100__p5	all__raw_protein	0.6666666667	ICAM5|Q9UMF0:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k100__p6	all__raw_protein	0.75	SRM|P19623:DLPFC		0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k120__p2	all__raw_protein	1.0			29	13	0.016
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k120__p3	all__raw_protein	1.0			31	0	0.031
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k120__p4	all__raw_protein	1.0			7	0	0.007
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k120__p5	all__raw_protein	0.6666666667	AP1M1|Q9BXS5:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+cell_signature__raw_protein__k120__p6	all__raw_protein	0.6666666667		MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k020__p2	omit-demography+cell_signature__raw_protein	1.0			28	210	-0.182
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k020__p3	omit-demography+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC	43	148	-0.105
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k020__p4	omit-demography+cell_signature__raw_protein	0.5	GABBR1|Q9UBS5:DLPFC		29	52	-0.023
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k020__p5	omit-demography+cell_signature__raw_protein	0.3333333333	GABBR1|Q9UBS5:DLPFC	PCDH1|Q08174:DLPFC	15	21	-0.006
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k020__p6	omit-demography+cell_signature__raw_protein	0.25	GABBR1|Q9UBS5:DLPFC	PCDH1|Q08174:DLPFC;SRM|P19623:DLPFC	9	9	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k040__p2	omit-demography+cell_signature__raw_protein	1.0			27	189	-0.162
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k040__p3	omit-demography+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	MTMR9|Q96QG7:DLPFC	36	117	-0.081
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k040__p4	omit-demography+cell_signature__raw_protein	0.3333333333	GABBR1|Q9UBS5:DLPFC	MPP2|Q14168:DLPFC	11	31	-0.02
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k040__p5	omit-demography+cell_signature__raw_protein	0.3333333333	GABBR1|Q9UBS5:DLPFC	PCDH1|Q08174:DLPFC	2	7	-0.005
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k040__p6	omit-demography+cell_signature__raw_protein	0.25	GABBR1|Q9UBS5:DLPFC	PCDH1|Q08174:DLPFC;SRM|P19623:DLPFC	1	3	-0.002
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k060__p2	omit-demography+cell_signature__raw_protein	0.0		NECTIN1|Q15223:DLPFC	32	210	-0.178
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k060__p3	omit-demography+cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	8	61	-0.053
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k060__p4	omit-demography+cell_signature__raw_protein	0.5		NECTIN1|Q15223:DLPFC	3	4	-0.001
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k060__p5	omit-demography+cell_signature__raw_protein	0.3333333333		NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k060__p6	omit-demography+cell_signature__raw_protein	0.1666666667	GABBR1|Q9UBS5:DLPFC;KALRN|O60229:DLPFC;RPP30|P78346:DLPFC	NECTIN1|Q15223:DLPFC;PCDH1|Q08174:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k080__p2	omit-demography+cell_signature__raw_protein	0.0		UBA52|P62987:DLPFC	22	229	-0.207
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k080__p3	omit-demography+cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	UBA52|P62987:DLPFC	2	48	-0.046
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k080__p4	omit-demography+cell_signature__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	1	4	-0.003
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k080__p5	omit-demography+cell_signature__raw_protein	0.5	MINK1|Q8N4C8:DLPFC	UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k080__p6	omit-demography+cell_signature__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k100__p2	omit-demography+cell_signature__raw_protein	0.0		UBA52|P62987:DLPFC	22	228	-0.206
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k100__p3	omit-demography+cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	UBA52|P62987:DLPFC	2	45	-0.043
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k100__p4	omit-demography+cell_signature__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	1	4	-0.003
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k100__p5	omit-demography+cell_signature__raw_protein	0.5	MINK1|Q8N4C8:DLPFC	UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k100__p6	omit-demography+cell_signature__raw_protein	1.0			0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k120__p2	omit-demography+cell_signature__raw_protein	1.0			12	225	-0.213
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k120__p3	omit-demography+cell_signature__raw_protein	1.0			0	34	-0.034
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k120__p4	omit-demography+cell_signature__raw_protein	0.3333333333	ICAM5|Q9UMF0:DLPFC	MPP2|Q14168:DLPFC	0	3	-0.003
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k120__p5	omit-demography+cell_signature__raw_protein	0.2	ICAM5|Q9UMF0:DLPFC;MINK1|Q8N4C8:DLPFC	AP1M1|Q9BXS5:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+cell_signature__residual_protein__k120__p6	omit-demography+cell_signature__raw_protein	0.2	ICAM5|Q9UMF0:DLPFC;MAGI3|Q5TCQ9:DLPFC;MINK1|Q8N4C8:DLPFC	AP1M1|Q9BXS5:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k020__p2	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC		604	1	0.603
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k020__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		406	0	0.406
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k020__p4	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		202	1	0.201
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k020__p5	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		89	1	0.088
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k020__p6	all__raw_protein	1.0			42	1	0.041
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k040__p2	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC		565	1	0.564
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k040__p3	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC		306	0	0.306
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k040__p4	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	MTMR9|Q96QG7:DLPFC	114	1	0.113
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k040__p5	all__raw_protein	1.0			46	0	0.046
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k040__p6	all__raw_protein	0.25	KALRN|O60229:DLPFC	PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	17	0	0.017
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k060__p2	all__raw_protein	0.5	LMBRD2|Q68DH5:DLPFC		367	0	0.367
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k060__p3	all__raw_protein	0.3333333333	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC		127	0	0.127
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k060__p4	all__raw_protein	0.3333333333	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC		28	0	0.028
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k060__p5	all__raw_protein	0.6666666667	LMBRD2|Q68DH5:DLPFC		10	0	0.01
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k060__p6	all__raw_protein	0.6	CRELD2|Q6UXH1:DLPFC;RPP30|P78346:DLPFC		2	0	0.002
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k080__p2	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		226	0	0.226
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k080__p3	all__raw_protein	0.3333333333	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		65	0	0.065
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k080__p4	all__raw_protein	0.25	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		8	0	0.008
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k080__p5	all__raw_protein	0.5	FNDC3A|Q9Y2H6:DLPFC;SLC41A3|Q96GZ6:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k080__p6	all__raw_protein	0.4	FNDC3A|Q9Y2H6:DLPFC;SLC41A3|Q96GZ6:DLPFC	ICAM5|Q9UMF0:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k100__p2	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		222	0	0.222
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k100__p3	all__raw_protein	0.3333333333	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		63	0	0.063
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k100__p4	all__raw_protein	0.25	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		7	0	0.007
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k100__p5	all__raw_protein	0.5	FNDC3A|Q9Y2H6:DLPFC;SLC41A3|Q96GZ6:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k100__p6	all__raw_protein	0.3333333333	DENR|O43583:DLPFC;FNDC3A|Q9Y2H6:DLPFC;SLC41A3|Q96GZ6:DLPFC	ICAM5|Q9UMF0:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k120__p2	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	157	0	0.157
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k120__p3	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	34	0	0.034
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k120__p4	all__raw_protein	0.0	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	7	0	0.007
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k120__p5	all__raw_protein	0.0	FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+pathology__raw_protein__k120__p6	all__raw_protein	0.0	DENR|O43583:DLPFC;FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k020__p2	omit-demography+pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	5	369	-0.364
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k020__p3	omit-demography+pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	3	206	-0.203
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k020__p4	omit-demography+pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	1	163	-0.162
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k020__p5	omit-demography+pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	139	-0.139
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k020__p6	omit-demography+pathology__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	128	-0.128
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k040__p2	omit-demography+pathology__raw_protein	0.0		KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	2	231	-0.229
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k040__p3	omit-demography+pathology__raw_protein	0.0		KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	108	-0.108
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k040__p4	omit-demography+pathology__raw_protein	0.0		KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	72	-0.072
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k040__p5	omit-demography+pathology__raw_protein	0.0		KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	65	-0.065
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k040__p6	omit-demography+pathology__raw_protein	0.0		KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	54	-0.054
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k060__p2	omit-demography+pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC	0	94	-0.094
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k060__p3	omit-demography+pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	22	-0.022
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k060__p4	omit-demography+pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	9	-0.009
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k060__p5	omit-demography+pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k060__p6	omit-demography+pathology__raw_protein	0.2		LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;RPP30|P78346:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k080__p2	omit-demography+pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	55	-0.055
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k080__p3	omit-demography+pathology__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	9	-0.009
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k080__p4	omit-demography+pathology__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	3	-0.003
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k080__p5	omit-demography+pathology__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k080__p6	omit-demography+pathology__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k100__p2	omit-demography+pathology__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	54	-0.054
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k100__p3	omit-demography+pathology__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	7	-0.007
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k100__p4	omit-demography+pathology__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k100__p5	omit-demography+pathology__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k100__p6	omit-demography+pathology__raw_protein	0.1666666667	CRELD2|Q6UXH1:DLPFC	DENR|O43583:DLPFC;FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k120__p2	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	18	-0.018
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k120__p3	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k120__p4	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	1	-0.001
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k120__p5	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology__residual_protein__k120__p6	omit-demography+pathology__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	DENR|O43583:DLPFC;FNDC3A|Q9Y2H6:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k020__p2	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC		636	0	0.636
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k020__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		415	0	0.415
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k020__p4	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		204	0	0.204
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k020__p5	all__raw_protein	0.3333333333	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC		91	0	0.091
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k020__p6	all__raw_protein	1.0			42	0	0.042
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k040__p2	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC		580	0	0.58
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k040__p3	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC		308	0	0.308
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k040__p4	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	MTMR9|Q96QG7:DLPFC	114	0	0.114
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k040__p5	all__raw_protein	1.0			46	0	0.046
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k040__p6	all__raw_protein	0.25	KALRN|O60229:DLPFC	PLXNA1|Q9UIW2:DLPFC;RBFOX2|O43251:DLPFC	17	0	0.017
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k060__p2	all__raw_protein	0.5	LMBRD2|Q68DH5:DLPFC		367	0	0.367
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k060__p3	all__raw_protein	0.3333333333	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC		127	0	0.127
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k060__p4	all__raw_protein	0.3333333333	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC		28	0	0.028
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k060__p5	all__raw_protein	0.6666666667	LMBRD2|Q68DH5:DLPFC		10	0	0.01
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k060__p6	all__raw_protein	1.0			2	0	0.002
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k080__p2	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		226	0	0.226
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k080__p3	all__raw_protein	0.3333333333	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		65	0	0.065
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k080__p4	all__raw_protein	0.25	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		8	0	0.008
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k080__p5	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k080__p6	all__raw_protein	0.4	NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	ICAM5|Q9UMF0:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k100__p2	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		222	0	0.222
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k100__p3	all__raw_protein	0.3333333333	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		63	0	0.063
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k100__p4	all__raw_protein	0.25	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC		7	0	0.007
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k100__p5	all__raw_protein	0.4	DENR|O43583:DLPFC;NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k100__p6	all__raw_protein	0.3333333333	DENR|O43583:DLPFC;NBAS|A2RRP1:DLPFC;SLC41A3|Q96GZ6:DLPFC	ICAM5|Q9UMF0:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k120__p2	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	157	0	0.157
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k120__p3	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC	34	0	0.034
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k120__p4	all__raw_protein	0.0	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	7	0	0.007
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k120__p5	all__raw_protein	0.0	DENR|O43583:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__raw_protein__k120__p6	all__raw_protein	0.125	CDH4|P55283:DLPFC;MAGI3|Q5TCQ9:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k020__p2	omit-demography+pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	145	-0.145
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k020__p3	omit-demography+pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	139	-0.139
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k020__p4	omit-demography+pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	138	-0.138
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k020__p5	omit-demography+pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	138	-0.138
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k020__p6	omit-demography+pathology+cell_signature__raw_protein	0.0		MTMR9|Q96QG7:DLPFC;PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC	0	138	-0.138
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k040__p2	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	77	-0.077
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k040__p3	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	74	-0.074
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k040__p4	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	73	-0.073
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k040__p5	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	73	-0.073
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k040__p6	omit-demography+pathology+cell_signature__raw_protein	0.0	TUSC3|Q13454:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	0	73	-0.073
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k060__p2	omit-demography+pathology+cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NECTIN1|Q15223:DLPFC	0	11	-0.011
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k060__p3	omit-demography+pathology+cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	10	-0.01
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k060__p4	omit-demography+pathology+cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	9	-0.009
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k060__p5	omit-demography+pathology+cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	9	-0.009
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k060__p6	omit-demography+pathology+cell_signature__raw_protein	0.0	CRELD2|Q6UXH1:DLPFC	LMBRD2|Q68DH5:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC	0	9	-0.009
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k080__p2	omit-demography+pathology+cell_signature__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	0	4	-0.004
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k080__p3	omit-demography+pathology+cell_signature__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k080__p4	omit-demography+pathology+cell_signature__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k080__p5	omit-demography+pathology+cell_signature__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k080__p6	omit-demography+pathology+cell_signature__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	2	-0.002
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k100__p2	omit-demography+pathology+cell_signature__raw_protein	0.3333333333	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k100__p3	omit-demography+pathology+cell_signature__raw_protein	0.25	CRELD2|Q6UXH1:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k100__p4	omit-demography+pathology+cell_signature__raw_protein	0.2	CRELD2|Q6UXH1:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k100__p5	omit-demography+pathology+cell_signature__raw_protein	0.1666666667	CRELD2|Q6UXH1:DLPFC	DENR|O43583:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k100__p6	omit-demography+pathology+cell_signature__raw_protein	0.1666666667	CRELD2|Q6UXH1:DLPFC	DENR|O43583:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k120__p2	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k120__p3	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k120__p4	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k120__p5	omit-demography+pathology+cell_signature__raw_protein	0.0	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC	DENR|O43583:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;SLC41A3|Q96GZ6:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__omit-demography+pathology+cell_signature__residual_protein__k120__p6	omit-demography+pathology+cell_signature__raw_protein	0.1428571429	AP1M1|Q9BXS5:DLPFC	CDH4|P55283:DLPFC;MAGI3|Q5TCQ9:DLPFC;NBAS|A2RRP1:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	0	0	0.0
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k020__p2	all__raw_protein	0.0	KALRN|O60229:DLPFC		192	0	0.192
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k020__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC		263	3	0.26
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k020__p4	all__raw_protein	0.0	KALRN|O60229:DLPFC	MTMR9|Q96QG7:DLPFC	162	6	0.156
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k020__p5	all__raw_protein	0.0	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC;SRM|P19623:DLPFC	MTMR9|Q96QG7:DLPFC	71	2	0.069
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k020__p6	all__raw_protein	0.5	SRM|P19623:DLPFC	MTMR9|Q96QG7:DLPFC	32	2	0.03
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k040__p2	all__raw_protein	0.0	KALRN|O60229:DLPFC		206	1	0.205
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k040__p3	all__raw_protein	0.0	MTMR9|Q96QG7:DLPFC		219	4	0.215
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k040__p4	all__raw_protein	0.0	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	MTMR9|Q96QG7:DLPFC	96	5	0.091
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k040__p5	all__raw_protein	0.0	PCDH1|Q08174:DLPFC;PLXNA1|Q9UIW2:DLPFC;SRM|P19623:DLPFC	KALRN|O60229:DLPFC;MPP2|Q14168:DLPFC	39	3	0.036
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k040__p6	all__raw_protein	0.2	PCDH1|Q08174:DLPFC;SRM|P19623:DLPFC	MPP2|Q14168:DLPFC;RBFOX2|O43251:DLPFC	15	4	0.011
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k060__p2	all__raw_protein	1.0			181	2	0.179
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k060__p3	all__raw_protein	1.0			109	4	0.105
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k060__p4	all__raw_protein	0.5	NBAS|A2RRP1:DLPFC		25	0	0.025
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k060__p5	all__raw_protein	0.6666666667	LMBRD2|Q68DH5:DLPFC		10	0	0.01
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k060__p6	all__raw_protein	0.4	CRELD2|Q6UXH1:DLPFC;RPP30|P78346:DLPFC	LMBRD2|Q68DH5:DLPFC	2	0	0.002
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k080__p2	all__raw_protein	1.0			132	2	0.13
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k080__p3	all__raw_protein	1.0			61	0	0.061
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k080__p4	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		7	0	0.007
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k080__p5	all__raw_protein	0.6666666667	ICAM5|Q9UMF0:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k080__p6	all__raw_protein	0.75	SRM|P19623:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k100__p2	all__raw_protein	1.0			132	2	0.13
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k100__p3	all__raw_protein	1.0			59	0	0.059
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k100__p4	all__raw_protein	0.5	NECTIN1|Q15223:DLPFC		6	0	0.006
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k100__p5	all__raw_protein	0.6666666667	ICAM5|Q9UMF0:DLPFC		1	0	0.001
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k100__p6	all__raw_protein	0.75	SRM|P19623:DLPFC		0	0	0.0
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k120__p2	all__raw_protein	1.0			101	1	0.1
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k120__p3	all__raw_protein	1.0			32	0	0.032
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k120__p4	all__raw_protein	0.0	NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	7	0	0.007
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k120__p5	all__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;UBA52|P62987:DLPFC	EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	1	0	0.001
+protein_region_balanced__slope_ref__legacy-amyloid-tau__raw_protein__k120__p6	all__raw_protein	0.0	ICAM5|Q9UMF0:DLPFC;NECTIN1|Q15223:DLPFC;SRM|P19623:DLPFC;UBA52|P62987:DLPFC	AP1M1|Q9BXS5:DLPFC;EML6|Q6ZMW3:DLPFC;MPP2|Q14168:DLPFC	0	0	0.0
