@@ -84,6 +84,12 @@
       "label": "M1313 gene networks · overall kME ranking",
       "manifest": "datasets/m1313_global_kme/manifest.json",
       "kind": "m1313_gene_bn"
+    },
+    {
+      "slug": "m1313_region_balanced",
+      "label": "M1313 gene networks · balanced regional kME ranking",
+      "manifest": "datasets/m1313_region_balanced/manifest.json",
+      "kind": "m1313_gene_bn"
     }
   ],
   "target_annotations": {
