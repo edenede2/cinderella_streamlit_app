@@ -60,19 +60,35 @@ details summary{cursor:pointer;font-weight:650}
 <label>Maximum parents per node<select id="cap"></select></label>
     </div>
     <p id="model-info" class="secondary" aria-live="polite">Loading aggregate networks…</p>
+    <section class="controls" aria-labelledby="edge-filter-heading">
+      <h2 id="edge-filter-heading">Edge filters</h2>
+      <div class="fields">
+        <label>Outcome edge evidence<select id="basis">
+          <option value="inclusion" selected>Exact BIC inclusion weight</option>
+          <option value="bootstrap">Donor bootstrap frequency</option>
+          <option value="both">BIC weight and bootstrap frequency</option>
+          <option value="map">Highest-scoring DAG only</option>
+        </select></label>
+        <label id="direct-label" for="direct"><span id="direct-title">Outcome BIC weight ≥ (%)</span>
+          <input id="direct" type="number" min="0" max="100" step="0.1" value="25" placeholder="Same threshold as upstream"></label>
+        <label id="bootstrap-label" for="bootstrap-min" hidden><span id="bootstrap-title">Outcome bootstrap frequency ≥ (%)</span>
+          <input id="bootstrap-min" type="number" min="0" max="100" step="0.1" value="25"></label>
+        <label id="chain-label">Upstream chain support<select id="chain-rule">
+          <option value="pooled">Pooled frequency</option>
+          <option value="each">Threshold in each chain</option>
+        </select></label>
+        <label id="min-label" for="min"><span id="min-title">Upstream chain frequency ≥ (%)</span>
+          <input id="min" type="number" min="0" max="100" step="0.1" value="20"></label>
+        <label for="abs-r"><span id="abs-r-title">Minimum |r| for any edge</span>
+          <input id="abs-r" type="number" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+      <p class="secondary" style="margin-top:10px">Outcome bootstrap frequency uses donor resamples. Upstream frequency uses sampled graphs from two chains. |r| is the absolute Pearson correlation of the fitted rank-normal scores.</p>
+    </section>
     <div class="fields controls">
-      <label>Edges<select id="basis">
-        <option value="map">Highest-scoring DAG found</option>
-        <option value="bootstrap">Bootstrap frequency for outcome edges</option>
-        <option value="inclusion" selected>Outcome BIC weight and upstream chain frequency</option>
-      </select></label>
-      <label id="min-label" hidden>Upstream chain frequency ≥ (%)<input id="min" type="number" min="0" max="100" step="0.1" value="20"></label>
-      <label id="direct-label" hidden><span id="direct-title">Outcome bootstrap frequency ≥ (%)</span><input id="direct" value="25" type="number" min="0" max="100" step="0.1" placeholder="Same threshold as upstream"></label>
       <label>Highlight protein family<select id="gene-family"></select></label><label>Traversal<select id="direction"><option value="undirected">Full undirected component</option><option value="ancestors" selected>Directed ancestors only</option></select></label>
       <label>Display<select id="extra"><option value="yes">Tree and additional links</option><option value="no">Tree only</option></select></label>
       <label>Edge correlation labels<select id="edge-correlation-labels"><option value="path">Selected route</option><option value="all">All displayed links</option><option value="off">Off</option></select></label><label>Depth<select id="depth"><option value="all">All depths</option></select></label>
     </div>
-    <p id="edge-filter-note" class="secondary" hidden>Direct outcome links use selection frequency across donor bootstrap draws. Upstream links use descriptive graph-chain frequencies.</p>
   </section>
   <div class="workspace">
     <section class="panel canvas-panel" aria-label="Network graph">
@@ -86,6 +102,7 @@ details summary{cursor:pointer;font-weight:650}
       <div id="route" aria-live="polite"></div>
       <details style="margin-top:14px">
         <summary>Direct outcome links</summary>
+        <label style="display:block"><input id="all-parents" type="checkbox" style="width:auto"> Include all tested candidates</label>
         <div class="table-wrap" id="parents"></div>
       </details>
       <details style="margin-top:10px">
@@ -531,11 +548,11 @@ function bindOutcomeVisuals(data) {
   $('heatmap-sort').addEventListener('change',render);
   $('graph-png').addEventListener('click',graphPng);
   $('heatmap-png').addEventListener('click',heatmapsPng);
-  return {setModel,routeText,edgeLabel,paintLabels};
+  return {setModel,correlation,routeText,edgeLabel,paintLabels};
 }
 
+const drawsPerChain = 1600;
 function decodeExpanded(data) {
-  const drawCount = 1600;
   const decode = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
   const columns = data.compactCorrelation.nodes;
   const triangle = new DataView(decode(data.compactCorrelation.pairs).buffer);
@@ -557,7 +574,7 @@ function decodeExpanded(data) {
       const packed = bytes[i+2] | (bytes[i+3] << 8) | (bytes[i+4] << 16);
       const c1 = packed & 2047, c2 = (packed >> 11) & 2047;
       rows.push([nodes[bytes[i]], nodes[bytes[i+1]], (packed >> 22) & 1, null, null,
-                 (c1 + c2) / (2 * drawCount), '0', c1, c2]);
+                 (c1 + c2) / (2 * drawsPerChain), '0', c1, c2]);
     }
     return rows;
   };
@@ -684,38 +701,68 @@ async function launchExplorer() {
       ' · max chain difference '+sampling.maxGap+'%'+
       (sampling.passed ? '' : ' · upstream directions are exploratory: mixing criteria failed');
     $('model-info').textContent += ' · exact parent set '+current.exact_parent_set_n+'/'+current.N_boot+' donor draws';
-    renderParents();
     update();
     centerOn(pos.has(selected)?selected:current.target);
   }
 
-  function strength(edge) {
-    if ($('basis').value==='bootstrap' && edge[1]===current.target && edge[3]!==null && edge[4]>0) {
-      return edge[3]/edge[4];
-    }
-    return edge[5]??0;
+  function threshold(id, fallback) {
+    const input = $(id);
+    return Number.isFinite(input.valueAsNumber)
+      ? Math.max(0, Math.min(Number(input.max), input.valueAsNumber)) : fallback;
   }
 
-  function threshold(id, fallback) {
-    const value = $(id).valueAsNumber;
-    return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
+  function attachSlider(id, title, fallback) {
+    const number = $(id);
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.id = id + '-range';
+    slider.setAttribute('aria-labelledby', title);
+    slider.min = number.min;
+    slider.max = number.max;
+    slider.step = number.step;
+    slider.value = number.value;
+    number.after(slider);
+    slider.addEventListener('input', () => { number.value = slider.value; });
+    slider.addEventListener('change', update);
+    number.addEventListener('change', () => {
+      number.value = threshold(id, fallback());
+      slider.value = number.value;
+      update();
+    });
+  }
+
+  function chainSupport(edge) {
+    return $('basis').value !== 'map' && $('chain-rule').value === 'each'
+      ? Math.min(edge[7], edge[8]) / drawsPerChain : edge[5];
+  }
+
+  function strength(edge) {
+    if (edge[1] !== current.target) return chainSupport(edge);
+    return $('basis').value === 'bootstrap' ? edge[3] / current.N_boot : edge[5];
   }
 
   function activeEdges() {
     const mode = $('basis').value;
-    const upstream = threshold('min', 20);
-    const direct = threshold('direct', upstream);
-    $('min-label').hidden = $('direct-label').hidden = mode==='map';
-    $('edge-filter-note').hidden = mode!=='bootstrap';
-    $('direct-title').textContent = mode==='bootstrap'
+    const bestOnly = mode === 'map';
+    $('direct-label').hidden = $('min-label').hidden = $('chain-label').hidden = bestOnly;
+    $('bootstrap-label').hidden = mode !== 'both';
+    $('direct-title').textContent = mode === 'bootstrap'
       ? 'Outcome bootstrap frequency ≥ (%)' : 'Outcome BIC weight ≥ (%)';
-    return allEdges.filter(([, target, map, selected, draws, bic])=>{
-      if (mode==='map') return map===1;
-      const outcome = target===current.target;
-      if (outcome && mode==='bootstrap') {
-        return selected!==null && draws>0 && 100*selected>=draws*direct;
+    const upstream = threshold('min', 20) / 100;
+    const direct = threshold('direct', upstream * 100) / 100;
+    const bootstrap = mode === 'both' ? threshold('bootstrap-min', 25) / 100 : direct;
+    const minR = threshold('abs-r', 0);
+    return allEdges.filter(edge => {
+      if (minR > 0) {
+        const r = visuals.correlation(edge);
+        if (!Number.isFinite(r) || Math.abs(r) < minR) return false;
       }
-      return bic!==null && 100*bic>=(outcome ? direct : upstream);
+      if (bestOnly) return edge[2] === 1;
+      if (edge[1] !== current.target) return chainSupport(edge) >= upstream - Number.EPSILON;
+      const passesBoot = edge[3] / current.N_boot >= bootstrap - Number.EPSILON;
+      const passesBic = edge[5] !== null && edge[5] >= direct;
+      if (mode === 'bootstrap') return passesBoot;
+      return passesBic && (mode !== 'both' || passesBoot);
     });
   }
 
@@ -730,9 +777,10 @@ async function launchExplorer() {
             value=>value==='all'?'All depths':`Through ${value} hop${value===1?'':'s'}`);
     component = $('depth').value==='all'?full:networkComponent(current.target,active,directed,
                                                                   Number($('depth').value),strength);
-    const extra = component.visible.length-component.parent.size;
     const displayed = $('extra').value==='yes'?component.visible.length:component.parent.size;
-    $('graph-info').textContent = `${component.depth.size} connected nodes · ${displayed} displayed links · ${extra} additional links in the component`;
+    const directCount = displayedEdges().filter(edge => edge[1] === current.target).length;
+    $('graph-info').textContent = `${component.depth.size} connected nodes · ${displayed} displayed links (${directCount} direct, ${displayed - directCount} upstream)`;
+    renderParents();
     selected = Number($('node').value);
     draw();
     showRoute();
@@ -839,19 +887,26 @@ async function launchExplorer() {
     pane.append(steps);
   }
 
+  function displayedEdges() {
+    if ($('extra').value === 'yes') return component.visible;
+    return [...component.parent.values()].map(([, edge]) => edge);
+  }
+
   function renderParents() {
     const table = document.createElement('table');
     const head = table.createTHead().insertRow();
     for (const h of ['Parent candidate','Best BIC graph','Exact BIC weight','Donor bootstrap']) head.append(textElement('th',h));
     const body = table.createTBody();
-    const entries = (data.outcomeEdges[current.model]||[]).slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]||(b[5]??0)-(a[5]??0));
+    const entries = ($('all-parents').checked ? (data.outcomeEdges[current.model] || []).slice()
+      : displayedEdges().filter(edge => edge[1] === current.target)).sort((a,b)=>b[2]-a[2]||b[3]-a[3]||(b[5]??0)-(a[5]??0));
     for (const [source,,map,n,eligible,inc] of entries) {
       const r = body.insertRow();
       [label(source), map?'Yes':'',inc===null?'Outside screen':`${(100*inc).toFixed(1)}%`,
         `${n}/${current.N_boot} selected · ${eligible}/${current.N_boot} eligible`]
         .forEach(value=>r.append(textElement('td',value)));
     }
-    $('parents').replaceChildren(table);
+    $('parents').replaceChildren(entries.length ? table :
+      textElement('p', 'No direct outcome links meet the current filters.', 'secondary'));
   }
 
   function locateNode() {
@@ -882,10 +937,13 @@ async function launchExplorer() {
   });
   $('download').addEventListener('click',()=>{
     const tree = new Set([...component.parent.values()].map(([,edge])=>edge));
-    const tsv = ['source\ttarget\ttree_link\tselected_in_best_fit\tbootstrap_selected_n\tbootstrap_eligible_n\texact_outcome_bic_edge_weight\tupstream_graph_chain_frequency\tupstream_chain_1_n\tupstream_chain_2_n'];
-    for (const edge of component.visible) {
+    const tsv = ['source\ttarget\ttree_link\tselected_in_best_fit\tbootstrap_selected_n\tbootstrap_eligible_n\texact_outcome_bic_edge_weight\tupstream_graph_chain_frequency\tupstream_chain_1_n\tupstream_chain_2_n\tbootstrap_frequency\tupstream_chain_1_frequency\tupstream_chain_2_frequency\trank_normal_r'];
+    for (const edge of displayedEdges()) {
       const [a,b,m,f,e,inc,,c1,c2] = edge;
-      if (tree.has(edge)||$('extra').value==='yes') tsv.push([data.nodes[a].id,data.nodes[b].id,+tree.has(edge),m,f??'NA',e??'NA',b===current.target ? inc??'NA' : 'NA',b!==current.target ? inc??'NA' : 'NA',c1??'NA',c2??'NA'].join('\t'));
+      tsv.push([data.nodes[a].id,data.nodes[b].id,+tree.has(edge),m,f??'NA',e??'NA',b===current.target ? inc??'NA' : 'NA',b!==current.target ? inc??'NA' : 'NA',c1??'NA',c2??'NA',
+        b===current.target ? f/current.N_boot : 'NA',
+        c1==null ? 'NA' : c1/drawsPerChain, c2==null ? 'NA' : c2/drawsPerChain,
+        visuals.correlation(edge)??'NA'].join('\t'));
     }
     const url=URL.createObjectURL(new Blob([tsv.join('\n')+'\n'],{type:'text/tab-separated-values'}));
     const download=document.createElement('a');
@@ -900,7 +958,12 @@ async function launchExplorer() {
     }
     choose();
   }));
-  ['basis','min','direct','direction','extra','depth'].forEach(id=>$(id).addEventListener('change',update));
+  attachSlider('min', 'min-title', () => 20);
+  attachSlider('direct', 'direct-title', () => threshold('min', 20));
+  attachSlider('bootstrap-min', 'bootstrap-title', () => 25);
+  attachSlider('abs-r', 'abs-r-title', () => 0);
+  $('all-parents').addEventListener('change', renderParents);
+  ['basis','chain-rule','direction','extra','depth'].forEach(id=>$(id).addEventListener('change',update));
   $('node').addEventListener('change',locateNode);
   $('edge-correlation-labels').addEventListener('change',draw);
   $('gene-family').addEventListener('change',draw);
