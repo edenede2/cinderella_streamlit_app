@@ -78,6 +78,12 @@
       "label": "ROSMAP cognitive networks · expanded pathology · regional PC1",
       "manifest": "datasets/paper1_rosmap_expanded_pathology_regional/manifest.json",
       "kind": "paper1_additional_bn"
+    },
+    {
+      "slug": "m1313_global_kme",
+      "label": "M1313 gene networks · overall kME ranking",
+      "manifest": "datasets/m1313_global_kme/manifest.json",
+      "kind": "m1313_gene_bn"
     }
   ],
   "target_annotations": {

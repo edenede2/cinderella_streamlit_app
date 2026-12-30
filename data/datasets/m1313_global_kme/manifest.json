@@ -1,0 +1,510 @@
+{
+  "slug": "m1313_global_kme",
+  "label": "M1313 gene networks · overall kME ranking",
+  "selection_note": "K counts gene–region nodes ranked by absolute kME across the module. The Top 40 are all from DLPFC; the Top 120 contain 106 DLPFC and 14 PCG nodes.",
+  "viewer": "viewer.html",
+  "viewer_sha256": "d9d59639f27bd71e87b43cb6fce1400b7a498660d91edbf2211d7a4053fa03fe",
+  "n_models": 960,
+  "donor_n": 272,
+  "common": {
+    "files": [
+      "common.json.gz"
+    ],
+    "sha256": "98f6ae44a234563516c02df1b9f163fbea5bbbddd43bdd69496ddc8dfc368793"
+  },
+  "targets": [
+    {
+      "id": "cogn_global",
+      "label": "Global cognitive score",
+      "n_models": 480,
+      "variants": [
+        {
+          "id": "all__raw_expression",
+          "label": "All families included",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_00.00.gzpart",
+              "fit_0_00.01.gzpart",
+              "fit_0_00.02.gzpart",
+              "fit_0_00.03.gzpart",
+              "fit_0_00.04.gzpart",
+              "fit_0_00.05.gzpart"
+            ],
+            "sha256": "6d1def5dfa78887be06ffaec70773593e0a882a85c9ac685734b144e47c21c43"
+          }
+        },
+        {
+          "id": "omit-cell_signature__raw_expression",
+          "label": "Omit cell signatures · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_01.00.gzpart",
+              "fit_0_01.01.gzpart",
+              "fit_0_01.02.gzpart",
+              "fit_0_01.03.gzpart",
+              "fit_0_01.04.gzpart"
+            ],
+            "sha256": "4a73e555c263b7f545669a453d34b90b4ed4d64bbb3ea27efaf5b087459b8707"
+          }
+        },
+        {
+          "id": "omit-cell_signature__residual_expression",
+          "label": "Omit cell signatures · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_02.00.gzpart",
+              "fit_0_02.01.gzpart",
+              "fit_0_02.02.gzpart",
+              "fit_0_02.03.gzpart",
+              "fit_0_02.04.gzpart"
+            ],
+            "sha256": "47a4f7ae4ed4164bc9bec3b5a34142af26b899896a1f3d6cb4da3f1ce441e0c1"
+          }
+        },
+        {
+          "id": "omit-pathology__raw_expression",
+          "label": "Omit pathology · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_03.00.gzpart",
+              "fit_0_03.01.gzpart",
+              "fit_0_03.02.gzpart",
+              "fit_0_03.03.gzpart",
+              "fit_0_03.04.gzpart"
+            ],
+            "sha256": "7d7e08f5ba744a8f4de28b7f1712ba31ac5378fe7803bd53ca1bdc1e9829f79e"
+          }
+        },
+        {
+          "id": "omit-pathology__residual_expression",
+          "label": "Omit pathology · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_04.00.gzpart",
+              "fit_0_04.01.gzpart",
+              "fit_0_04.02.gzpart",
+              "fit_0_04.03.gzpart",
+              "fit_0_04.04.gzpart"
+            ],
+            "sha256": "110129b7b38f9622b4e54eb4f47497fddf421ef7fcd48f4b0116ce90e7d49c5a"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__raw_expression",
+          "label": "Omit pathology, cell signatures · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_05.00.gzpart",
+              "fit_0_05.01.gzpart",
+              "fit_0_05.02.gzpart",
+              "fit_0_05.03.gzpart"
+            ],
+            "sha256": "6ea88a7f0dda8bf73acbde05ca98f9a3cd00481e3b40f0ee044b276e8e41238c"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__residual_expression",
+          "label": "Omit pathology, cell signatures · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_06.00.gzpart",
+              "fit_0_06.01.gzpart",
+              "fit_0_06.02.gzpart",
+              "fit_0_06.03.gzpart"
+            ],
+            "sha256": "d1882c594981e7745e57860d9b53318539f513341deeff6cc25097005fbfb5b0"
+          }
+        },
+        {
+          "id": "omit-demography__raw_expression",
+          "label": "Omit demographics · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_07.00.gzpart",
+              "fit_0_07.01.gzpart",
+              "fit_0_07.02.gzpart",
+              "fit_0_07.03.gzpart",
+              "fit_0_07.04.gzpart",
+              "fit_0_07.05.gzpart"
+            ],
+            "sha256": "0831c2273723a83a84db2d61fb3fc0e1c2440bd7710e34cf2b8fa8fa8fa7e8c1"
+          }
+        },
+        {
+          "id": "omit-demography__residual_expression",
+          "label": "Omit demographics · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_08.00.gzpart",
+              "fit_0_08.01.gzpart",
+              "fit_0_08.02.gzpart",
+              "fit_0_08.03.gzpart",
+              "fit_0_08.04.gzpart",
+              "fit_0_08.05.gzpart"
+            ],
+            "sha256": "e10c1cee87d614ad695659a4346e71d8df42aae902add4106878d31cc017dfa0"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__raw_expression",
+          "label": "Omit demographics, cell signatures · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_09.00.gzpart",
+              "fit_0_09.01.gzpart",
+              "fit_0_09.02.gzpart",
+              "fit_0_09.03.gzpart",
+              "fit_0_09.04.gzpart"
+            ],
+            "sha256": "95213c5187ff1e53aee3d0628d548e1eb92520d4bfd0ccfe5b19ae28a38b6e87"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__residual_expression",
+          "label": "Omit demographics, cell signatures · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_10.00.gzpart",
+              "fit_0_10.01.gzpart",
+              "fit_0_10.02.gzpart",
+              "fit_0_10.03.gzpart",
+              "fit_0_10.04.gzpart"
+            ],
+            "sha256": "3b4a20904ccbc4a970f61c6c766a5008158b56be64f24ea17f9138f70bc4ed15"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__raw_expression",
+          "label": "Omit demographics, pathology · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_11.00.gzpart",
+              "fit_0_11.01.gzpart",
+              "fit_0_11.02.gzpart",
+              "fit_0_11.03.gzpart"
+            ],
+            "sha256": "6a01b6cd0da788620a5281434885706a12ab3f2cb9f05bdd9e787a53a6ea5c99"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__residual_expression",
+          "label": "Omit demographics, pathology · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_12.00.gzpart",
+              "fit_0_12.01.gzpart",
+              "fit_0_12.02.gzpart",
+              "fit_0_12.03.gzpart"
+            ],
+            "sha256": "6b3b689730812e6c06ef0820c83106c35d4745ef5db3af7f046a0173db00683e"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__raw_expression",
+          "label": "Omit demographics, pathology, cell signatures · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_13.00.gzpart",
+              "fit_0_13.01.gzpart",
+              "fit_0_13.02.gzpart",
+              "fit_0_13.03.gzpart"
+            ],
+            "sha256": "73ec82204c3d876967e2c05d175c5c5047ecd83c34fc813d82bd41e2ca6e8424"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__residual_expression",
+          "label": "Omit demographics, pathology, cell signatures · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_14.00.gzpart",
+              "fit_0_14.01.gzpart",
+              "fit_0_14.02.gzpart",
+              "fit_0_14.03.gzpart"
+            ],
+            "sha256": "014c5bc1348b3cd6449d04d5d8968bae4caa7f0448e05ffe729a2ddb86b06a12"
+          }
+        },
+        {
+          "id": "legacy-amyloid-tau__raw_expression",
+          "label": "Demographics, cells, amyloid and tau",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_15.00.gzpart",
+              "fit_0_15.01.gzpart",
+              "fit_0_15.02.gzpart",
+              "fit_0_15.03.gzpart",
+              "fit_0_15.04.gzpart"
+            ],
+            "sha256": "fe0f61afc0ac891df7599543e72807d79dfcb79c0134e672cbdf94c85b84c4cb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slope_ref",
+      "label": "Unadjusted cognitive slope",
+      "n_models": 480,
+      "variants": [
+        {
+          "id": "all__raw_expression",
+          "label": "All families included",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_00.00.gzpart",
+              "fit_1_00.01.gzpart",
+              "fit_1_00.02.gzpart",
+              "fit_1_00.03.gzpart",
+              "fit_1_00.04.gzpart",
+              "fit_1_00.05.gzpart"
+            ],
+            "sha256": "2a1b45954ec48eb38eae0ddfabc02074ce96fe4849dc5f3954ba3cd43d11168d"
+          }
+        },
+        {
+          "id": "omit-cell_signature__raw_expression",
+          "label": "Omit cell signatures · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_01.00.gzpart",
+              "fit_1_01.01.gzpart",
+              "fit_1_01.02.gzpart",
+              "fit_1_01.03.gzpart",
+              "fit_1_01.04.gzpart"
+            ],
+            "sha256": "79ea40e2654bafdcbc396c59926b36a98cf0ef7eaf24f3e416b82d66ab29fc3b"
+          }
+        },
+        {
+          "id": "omit-cell_signature__residual_expression",
+          "label": "Omit cell signatures · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_02.00.gzpart",
+              "fit_1_02.01.gzpart",
+              "fit_1_02.02.gzpart",
+              "fit_1_02.03.gzpart",
+              "fit_1_02.04.gzpart"
+            ],
+            "sha256": "112325dbf0b68b87a9e87dbb69dd9b8019f6b69ee0ee2628ef44c2d18a2ed0c5"
+          }
+        },
+        {
+          "id": "omit-pathology__raw_expression",
+          "label": "Omit pathology · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_03.00.gzpart",
+              "fit_1_03.01.gzpart",
+              "fit_1_03.02.gzpart",
+              "fit_1_03.03.gzpart",
+              "fit_1_03.04.gzpart"
+            ],
+            "sha256": "c1ea64702773890ee5e005954de9252b15b4d9c2e82d7dc096e919eff03f0ea4"
+          }
+        },
+        {
+          "id": "omit-pathology__residual_expression",
+          "label": "Omit pathology · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_04.00.gzpart",
+              "fit_1_04.01.gzpart",
+              "fit_1_04.02.gzpart",
+              "fit_1_04.03.gzpart",
+              "fit_1_04.04.gzpart"
+            ],
+            "sha256": "e0add0aa11c28532c463da0094c1cfba1cd61b14c250f87bb883c0ed9bdf01ee"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__raw_expression",
+          "label": "Omit pathology, cell signatures · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_05.00.gzpart",
+              "fit_1_05.01.gzpart",
+              "fit_1_05.02.gzpart",
+              "fit_1_05.03.gzpart"
+            ],
+            "sha256": "a18a996f5acd089afc080882f111394ea98e102db015766a4a60cb33a4b62d59"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__residual_expression",
+          "label": "Omit pathology, cell signatures · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_06.00.gzpart",
+              "fit_1_06.01.gzpart",
+              "fit_1_06.02.gzpart",
+              "fit_1_06.03.gzpart"
+            ],
+            "sha256": "99acdef7a49837e043243657174695f9b26683a2cddfd2bf486c3d3bc3260023"
+          }
+        },
+        {
+          "id": "omit-demography__raw_expression",
+          "label": "Omit demographics · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_07.00.gzpart",
+              "fit_1_07.01.gzpart",
+              "fit_1_07.02.gzpart",
+              "fit_1_07.03.gzpart",
+              "fit_1_07.04.gzpart",
+              "fit_1_07.05.gzpart"
+            ],
+            "sha256": "68214b54589765e6ee1f7581be75489369fcb4b1c3323d553c667b7fa253b65e"
+          }
+        },
+        {
+          "id": "omit-demography__residual_expression",
+          "label": "Omit demographics · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_08.00.gzpart",
+              "fit_1_08.01.gzpart",
+              "fit_1_08.02.gzpart",
+              "fit_1_08.03.gzpart",
+              "fit_1_08.04.gzpart",
+              "fit_1_08.05.gzpart"
+            ],
+            "sha256": "a5bfd4dd27cbcda6b2dd3072774f3ebdbfdd77e8339cb2885df130013e25fc01"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__raw_expression",
+          "label": "Omit demographics, cell signatures · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_09.00.gzpart",
+              "fit_1_09.01.gzpart",
+              "fit_1_09.02.gzpart",
+              "fit_1_09.03.gzpart",
+              "fit_1_09.04.gzpart"
+            ],
+            "sha256": "6f58264c1de0da420b1cff523986aeba4c64c4f340266a0c6bc1665b7be9bc2d"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__residual_expression",
+          "label": "Omit demographics, cell signatures · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_10.00.gzpart",
+              "fit_1_10.01.gzpart",
+              "fit_1_10.02.gzpart",
+              "fit_1_10.03.gzpart",
+              "fit_1_10.04.gzpart"
+            ],
+            "sha256": "d9256036486550002bf7124a41ca9c3b6ef054045a495acf8242f216334493cb"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__raw_expression",
+          "label": "Omit demographics, pathology · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_11.00.gzpart",
+              "fit_1_11.01.gzpart",
+              "fit_1_11.02.gzpart",
+              "fit_1_11.03.gzpart"
+            ],
+            "sha256": "1992cef5e149fbe91d38838cd301cb3b5d1ebfbd25606391c0b63c512a24e78f"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__residual_expression",
+          "label": "Omit demographics, pathology · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_12.00.gzpart",
+              "fit_1_12.01.gzpart",
+              "fit_1_12.02.gzpart",
+              "fit_1_12.03.gzpart"
+            ],
+            "sha256": "ff404604e0e2207d480a79b486f9de01710cda4b9526e3ede259d32b8e9771a8"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__raw_expression",
+          "label": "Omit demographics, pathology, cell signatures · original expression",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_13.00.gzpart",
+              "fit_1_13.01.gzpart",
+              "fit_1_13.02.gzpart"
+            ],
+            "sha256": "58293a8214fd2990262fe9b47b78c4a1e6f71e6d4aea6b607a9662979009f470"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__residual_expression",
+          "label": "Omit demographics, pathology, cell signatures · adjust gene expression for omitted families",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_14.00.gzpart",
+              "fit_1_14.01.gzpart",
+              "fit_1_14.02.gzpart",
+              "fit_1_14.03.gzpart"
+            ],
+            "sha256": "bd14d3a08d0548413b1c1dcf1bf124a62ce691fc388bbec44d7465e790a5fd46"
+          }
+        },
+        {
+          "id": "legacy-amyloid-tau__raw_expression",
+          "label": "Demographics, cells, amyloid and tau",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_15.00.gzpart",
+              "fit_1_15.01.gzpart",
+              "fit_1_15.02.gzpart",
+              "fit_1_15.03.gzpart",
+              "fit_1_15.04.gzpart"
+            ],
+            "sha256": "528ce2539ff444c1a4d4fded3e68515565ab5b0332505243081c6a8f6f7a99d9"
+          }
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "ranked_on_n": 464,
+  "bootstrap_draws": 1000,
+  "chains": 2,
+  "draws_per_chain": 1600,
+  "upstream_diagnostic_pass": 2
+}

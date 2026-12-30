@@ -1609,6 +1609,11 @@ def main() -> None:
         dataset_label = st.selectbox("Results folder", list(dataset_options), index=default)
     entry = dataset_options[dataset_label]
     manifest = load_manifest(entry["manifest"])
+    if entry.get("kind") == "m1313_gene_bn":
+        from gene_network_view import run_gene_view
+
+        run_gene_view((DATA_ROOT / entry["manifest"]).parent, manifest)
+        return
     if entry.get("kind") == "paper1_additional_bn":
         import additional_network_view
 
