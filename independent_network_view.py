@@ -1,4 +1,5 @@
 """Explorer results for independently discovered regional eigengenes."""
+import gzip
 import json
 from pathlib import Path
 import pandas as pd
@@ -11,9 +12,30 @@ def run_view(directory: Path, manifest: dict):
     slug = manifest['slug']
     n_models = manifest['n_models']
     default_view = 'Networks' if n_models else 'Phenotype associations'
-    view = st.sidebar.radio('Analysis', ['Phenotype associations', 'Networks'],
-                            index=int(st.query_params.get('view', default_view) == 'Networks'),
-                            key=slug+'_analysis')
+    views = ['Phenotype associations', 'Networks']
+    if manifest.get('unscreened'):
+        views.append('All modules')
+    requested = st.query_params.get('view', default_view)
+    view = st.sidebar.radio('Analysis', views, index=views.index(requested) if requested in views else views.index(default_view),key=slug+'_analysis')
+    if view == 'All modules':
+        records = json.loads(gzip.decompress((directory/manifest['unscreened']).read_bytes()))
+        selected = st.selectbox('Network outcome', list(OUTCOMES),index=int(st.query_params.get('outcome')=='cogn_global'),key=slug+'_unscreened_target')
+        fit = next(r for r in records if r['outcome']==OUTCOMES[selected])
+        st.title(manifest['label'])
+        st.caption(f"All {fit['k']} regional eigengenes and 32 clinical or cell-signature predictors entered simultaneously. Parent cap 4, all node families, {fit['n']} donors. Direct BIC weights cover {fit['eligible_sets']:,} parent sets.")
+        st.subheader('Matched module positions')
+        st.dataframe(pd.DataFrame(fit['matched']),hide_index=True)
+        node = st.selectbox('Inspect a node', [fit['outcome']]+[r['node'] for r in fit['direct']],key=slug+'_all_node')
+        best_edges = [(s,t) for s,t,used,_,_ in fit['upstream'] if used]
+        best_edges += [(s,fit['outcome']) for s in fit['parents']]
+        connected=[(s,t) for s,t in best_edges if node in (s,t)]
+        dot='digraph { rankdir=LR; '+json.dumps(node)+'; '+' '.join(json.dumps(s)+' -> '+json.dumps(t)+';' for s,t in connected)+' }'
+        st.graphviz_chart(dot)
+        st.caption(f"Upstream mixing check {'passed' if fit['diagnostic_pass'] else 'failed'}. Split R-hat {fit['score_split_rhat']:.3f}. Maximum between-chain edge-frequency difference {fit['max_edge_frequency_gap']:.1%}. This all-module fit reports exact direct-edge weights and two upstream chains. Donor-bootstrap frequencies are available for the Top-K grid.")
+        with st.expander('All direct cognitive edges'):
+            st.dataframe(pd.DataFrame(fit['direct']).sort_values('bic_weight',ascending=False),hide_index=True)
+        st.download_button('Download both unscreened networks (compressed JSON)',(directory/manifest['unscreened']).read_bytes(),file_name='unscreened.json.gz')
+        return
     if view == 'Networks' and n_models and not manifest['complete']:
         records = json.loads((directory/manifest['opening_models']).read_text())
         selected = st.selectbox('Network outcome', list(OUTCOMES),index=int(st.query_params.get('outcome')=='cogn_global'),key=slug+'_opening_outcome')
