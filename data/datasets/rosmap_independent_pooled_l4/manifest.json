@@ -452,7 +452,33 @@
       ]
     }
   ],
-  "viewer_sha256": "2dd4733bde2ccf8e6479b531c132855a95ef89067a5e8a6bf0f0e7052d3fa12e",
+  "all_view": {
+    "common": {
+      "files": [
+        "all_common.00.gzpart",
+        "all_common.01.gzpart"
+      ],
+      "sha256": "d1f6df79db1e81a0ea676aad8b484516fb4b41557e4dcf2db443d62991c8b9b0"
+    },
+    "viewer": "viewer_all.html",
+    "outcomes": {
+      "cogn_global": {
+        "files": [
+          "all_cogn_global.00.gzpart",
+          "all_cogn_global.01.gzpart"
+        ],
+        "sha256": "269efedec69806cd679d0d12c167c82f2c6a7b0f10ef98887c8812084c377161"
+      },
+      "slope_ref": {
+        "files": [
+          "all_slope_ref.00.gzpart",
+          "all_slope_ref.01.gzpart"
+        ],
+        "sha256": "8f23f50690715c1486306401b10c539ffa88c149019f28e461d9499d23070700"
+      }
+    }
+  },
+  "viewer_sha256": "df1010dfae4902942469d1679abbc51ee632b4a1d23b371f6a7c164143615b6a",
   "upstream_pass": 0,
   "shared_donor_associations": "shared_donor_associations.tsv",
   "shared_outcome_donors": 378

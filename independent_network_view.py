@@ -8,6 +8,47 @@ import streamlit as st
 OUTCOMES = {'Unadjusted cognitive slope': 'slope_ref', 'Global cognitive score': 'cogn_global'}
 
 
+def fitted_networks(directory, manifest, sidebar_controls, *, all_modules):
+    import streamlit.components.v1 as components
+    from gene_network_view import gene_document
+
+    slug=manifest['slug']
+    st.title(manifest['label'])
+    total=manifest['unscreened_models'] if all_modules else manifest['n_models']
+    st.caption(f"{total} fitted networks in {manifest['donor_n']} matched ROSMAP donors. "
+               +('All regional eigengenes enter simultaneously, with up to four parents per node.' if all_modules else
+                 'Modules are ranked separately for each outcome. Redundant eigengenes enter after the initial screen.'))
+    targets={t['label']:t for t in manifest['targets']}
+    wanted=st.query_params.get('outcome','slope_ref')
+    default=next((i for i,t in enumerate(targets.values()) if t['id']==wanted),0)
+    with sidebar_controls:
+        selected=st.selectbox('Outcome',list(targets),index=default,key=slug+'_target_'+str(all_modules))
+        target=targets[selected]
+        variants={v['label']:v for v in target['variants'] if not all_modules or v['id']=='all__raw_pc1'}
+        requested=st.query_params.get('inputs','all__raw_pc1')
+        index=next((i for i,v in enumerate(variants.values()) if v['id']==requested),0)
+        treatment=st.selectbox('Network inputs',list(variants),index=index,key=slug+'_inputs_'+str(all_modules))
+    with st.expander('Module rankings and inter-tissue matches'):
+        ranked=pd.read_table(directory/'matched_module_associations.tsv')
+        ranked=ranked[ranked.outcome==target['id']]
+        st.dataframe(ranked[['CT_node','node','Jaccard','shared_genes','contains_KALRN','contains_EML6','spearman_rho','spearman_rho_rank','BN_screen_rank']],hide_index=True)
+        st.download_button('All phenotype associations',(directory/'associations.tsv').read_bytes(),file_name='associations.tsv')
+        st.download_button('All matched module associations',(directory/'matched_module_associations.tsv').read_bytes(),file_name='matched_module_associations.tsv')
+    with st.expander('Network tables and fit diagnostics'):
+        downloads=[('unscreened.json.gz','Both all-module networks and chain diagnostics')] if all_modules else [
+            ('configurations.tsv','Model configurations'),('direct_cognitive_parents.tsv.gz','Direct cognitive edges (compressed TSV)'),
+            ('upstream_diagnostics.tsv','Upstream diagnostics by configuration'),('paired_ablations.tsv','Paired comparisons of input variants'),
+            ('matched_network_summary.tsv','Matched modules across configurations'),('matched_network_positions.tsv.gz','All matched positions and paths')]
+        for name,label in downloads:
+            st.download_button(label,(directory/name).read_bytes(),file_name=name,key=slug+name)
+    if all_modules:
+        spec=manifest['all_view']
+        doc=gene_document(directory,{**manifest,'common':spec['common'],'viewer':spec['viewer']},{'data':spec['outcomes'][target['id']]})
+    else:
+        doc=gene_document(directory,manifest,variants[treatment])
+    components.html(doc,height=2650,scrolling=True)
+
+
 def run_view(directory: Path, manifest: dict):
     slug = manifest['slug']
     n_models = manifest['n_models']
@@ -16,25 +57,10 @@ def run_view(directory: Path, manifest: dict):
     if manifest.get('unscreened'):
         views.append('All modules')
     requested = st.query_params.get('view', default_view)
+    sidebar_controls=st.sidebar.container()
     view = st.sidebar.radio('Analysis', views, index=views.index(requested) if requested in views else views.index(default_view),key=slug+'_analysis')
-    if view == 'All modules':
-        records = json.loads(gzip.decompress((directory/manifest['unscreened']).read_bytes()))
-        selected = st.selectbox('Network outcome', list(OUTCOMES),index=int(st.query_params.get('outcome')=='cogn_global'),key=slug+'_unscreened_target')
-        fit = next(r for r in records if r['outcome']==OUTCOMES[selected])
-        st.title(manifest['label'])
-        st.caption(f"All {fit['k']} regional eigengenes and 32 clinical or cell-signature predictors entered simultaneously. Parent cap 4, all node families, {fit['n']} donors. Direct BIC weights cover {fit['eligible_sets']:,} parent sets.")
-        st.subheader('Matched module positions')
-        st.dataframe(pd.DataFrame(fit['matched']),hide_index=True)
-        node = st.selectbox('Inspect a node', [fit['outcome']]+[r['node'] for r in fit['direct']],key=slug+'_all_node')
-        best_edges = [(s,t) for s,t,used,_,_ in fit['upstream'] if used]
-        best_edges += [(s,fit['outcome']) for s in fit['parents']]
-        connected=[(s,t) for s,t in best_edges if node in (s,t)]
-        dot='digraph { rankdir=LR; '+json.dumps(node)+'; '+' '.join(json.dumps(s)+' -> '+json.dumps(t)+';' for s,t in connected)+' }'
-        st.graphviz_chart(dot)
-        st.caption(f"Upstream mixing check {'passed' if fit['diagnostic_pass'] else 'failed'}. Split R-hat {fit['score_split_rhat']:.3f}. Maximum between-chain edge-frequency difference {fit['max_edge_frequency_gap']:.1%}. This all-module fit reports exact direct-edge weights and two upstream chains. Donor-bootstrap frequencies are available for the Top-K grid.")
-        with st.expander('All direct cognitive edges'):
-            st.dataframe(pd.DataFrame(fit['direct']).sort_values('bic_weight',ascending=False),hide_index=True)
-        st.download_button('Download both unscreened networks (compressed JSON)',(directory/manifest['unscreened']).read_bytes(),file_name='unscreened.json.gz')
+    if manifest.get('all_view') and view in ('Networks','All modules'):
+        fitted_networks(directory,manifest,sidebar_controls,all_modules=view=='All modules')
         return
     if view == 'Networks' and n_models and not manifest['complete']:
         records = json.loads((directory/manifest['opening_models']).read_text())

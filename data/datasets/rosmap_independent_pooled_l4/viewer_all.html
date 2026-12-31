@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROSMAP independent L4 modules · AC + DLPFC + PCG</title>
+<style>
+:root{color-scheme:light;--ink:#202f3e;--muted:#4d6173;--line:#d0dbe5;--panel:#fff;--background:#f3f6f8;--focus:#146486}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);font:15px/1.5 system-ui,sans-serif;color:var(--ink)}
+header{background:#112d3d;color:#fff;padding:28px clamp(18px,4vw,60px);border-bottom:5px solid #28a296}
+header h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.4rem)}
+header p{max-width:76ch;color:#dce8ed;margin:0}
+main{max-width:1780px;margin:auto;padding:22px clamp(12px,3vw,44px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;padding:17px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px 16px}
+label{display:grid;gap:4px;font-weight:650}
+select,input,button{width:100%;border:1px solid #a9bbc8;border-radius:5px;font:inherit;color:var(--ink);background:#fff;padding:7px 8px}
+select:focus,input:focus,button:focus{outline:2px solid var(--focus);outline-offset:2px}
+button{width:auto;cursor:pointer}button:hover{background:#ecf4f7}
+small,.secondary{font-size:.86rem;color:var(--muted)}
+.controls{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.workspace{display:grid;grid-template-columns:minmax(0,3fr) minmax(285px,1fr);gap:14px}
+.canvas-panel{padding:0;overflow:hidden}
+.graph-scroll{overflow:auto;max-height:72vh;background:#fcfdfe;border-bottom:1px solid var(--line)}
+canvas{display:block;cursor:crosshair}
+h2{font-size:1.12rem;margin:0 0 7px}
+h3{font-size:1rem;margin:13px 0 5px}
+p{margin:3px 0 9px}
+.toolbar,.legend{display:flex;gap:9px 16px;flex-wrap:wrap;align-items:center;padding:11px 15px}
+.toolbar{border-bottom:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:.75rem;height:.75rem;border-radius:50%;display:inline-block}
+.table-wrap{overflow:auto;max-height:55vh}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.86rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 7px;vertical-align:top}
+th{position:sticky;top:0;background:#f3f6f8}
+ol,ul{padding-left:20px}.route-step{padding:2px 0}.quiet{color:var(--muted)}
+details summary{cursor:pointer;font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.graph-scroll{max-height:58vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ROSMAP independent L4 modules · AC + DLPFC + PCG</h1>
+  <p>Node colors show the discovery region. Outlines mark matches to the inter-tissue modules M1313, M661 and M660.</p>
+</header>
+<main>
+  <section class="panel" aria-label="Choose a network">
+    <div class="fields">
+      <label>Outcome<select id="outcome"></select></label>
+      <label>Donor set<select id="sample"></select></label>
+      <label>Module selection<select id="view"></select></label>
+      <label>Pathology nodes<select id="pathology"></select></label>
+      <label>Demographic roots<select id="demographics"></select></label>
+      <label>Cell signatures<select id="cells"></select></label>
+      <label>Regional modules (K)<select id="screen"></select></label>
+<label>Eigengene adjustment<select id="arm"></select></label>
+<label>Maximum parents per node<select id="cap"></select></label>
+    </div>
+    <p id="model-info" class="secondary" aria-live="polite">Loading aggregate networks…</p>
+    <section class="controls" aria-labelledby="edge-filter-heading">
+      <h2 id="edge-filter-heading">Edge filters</h2>
+      <div class="fields">
+        <label>Outcome edge evidence<select id="basis">
+          <option value="inclusion" selected>Exact BIC inclusion weight</option>
+          <option value="bootstrap" disabled>Donor bootstrap frequency</option>
+          <option value="both" disabled>BIC weight and bootstrap frequency</option>
+          <option value="map">Highest-scoring DAG only</option>
+        </select></label>
+        <label id="direct-label" for="direct"><span id="direct-title">Outcome BIC weight ≥ (%)</span>
+          <input id="direct" type="number" min="0" max="100" step="0.1" value="25" placeholder="Same threshold as upstream"></label>
+        <label id="bootstrap-label" for="bootstrap-min" hidden><span id="bootstrap-title">Outcome bootstrap frequency ≥ (%)</span>
+          <input id="bootstrap-min" type="number" min="0" max="100" step="0.1" value="25"></label>
+        <label id="chain-label">Upstream chain support<select id="chain-rule">
+          <option value="pooled">Pooled frequency</option>
+          <option value="each">Threshold in each chain</option>
+        </select></label>
+        <label id="min-label" for="min"><span id="min-title">Upstream chain frequency ≥ (%)</span>
+          <input id="min" type="number" min="0" max="100" step="0.1" value="20"></label>
+        <label for="abs-r"><span id="abs-r-title">Minimum |r| for any edge</span>
+          <input id="abs-r" type="number" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+      <p class="secondary" style="margin-top:10px">This all-module fit has no donor bootstrap. Exact BIC weights are available for every candidate. Upstream frequency uses sampled graphs from two chains. |r| is the absolute Pearson correlation of the fitted rank-normal scores.</p>
+    </section>
+    <div class="fields controls">
+      <label>Highlight matches to<select id="gene-family"></select></label><label>Traversal<select id="direction"><option value="undirected">Full undirected component</option><option value="ancestors" selected>Directed ancestors only</option></select></label>
+      <label>Display<select id="extra"><option value="yes">Tree and additional links</option><option value="no">Tree only</option></select></label>
+      <label>Edge correlation labels<select id="edge-correlation-labels"><option value="path">Selected route</option><option value="all">All displayed links</option><option value="off">Off</option></select></label><label>Depth<select id="depth"><option value="all">All depths</option></select></label>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="panel canvas-panel" aria-label="Network graph">
+      <div class="toolbar"><button id="less" aria-label="Smaller graph labels">−</button><button id="more" aria-label="Larger graph labels">+</button><button id="graph-png" type="button">Download graph PNG</button><button id="download">Download displayed edges</button><span class="secondary" id="graph-info"></span></div>
+      <div class="graph-scroll" id="scroll"><canvas id="graph" aria-label="Network tree. Use the node selector for a text view."></canvas></div>
+      <div class="legend secondary" id="legend"></div>
+    </section>
+    <section class="panel" aria-label="Find nodes and inspect paths">
+      <h2>Path to a node</h2>
+      <label>Find a node<select id="node"></select></label>
+      <div id="route" aria-live="polite"></div>
+      <details id="matched-detail" style="margin-top:14px">
+        <summary>Matches to M1313, M661 and M660</summary>
+        <div class="table-wrap"><table><thead><tr><th>Inter-tissue</th><th>Regional module</th><th>Screen rank</th><th>Best graph position</th><th>Directed path</th><th>BIC weight</th><th>Bootstrap</th></tr></thead><tbody id="matched-positions"></tbody></table></div>
+      </details>
+      <details style="margin-top:14px">
+        <summary>Direct outcome links</summary>
+        <label style="display:block"><input id="all-parents" type="checkbox" style="width:auto"> Include all tested candidates</label>
+        <div class="table-wrap" id="parents"></div>
+      </details>
+      <details style="margin-top:10px">
+        <summary>How to read the tree</summary>
+        <p class="secondary">The outcome is on the left. Each column adds one hop. You can label each displayed link with the rank-normal correlation r. Solid lines show one shortest route per node. Dashed lines retain other links in the displayed graph, including alternate routes. The route details retain the direction used when fitting the network.</p>
+        <p class="secondary">The undirected view can cross edges against their fitted direction. The graph search couples upstream links. Route-level support requires the links to occur in the same graph draw. The outcome heatmap reports exact BIC weights. Read the routes as model connections.</p>
+        <p class="secondary">A node can have no route at the current settings. The undirected graph only traverses fitted eligible relationships. The candidate heatmap includes every direct candidate.</p>
+      </details>
+    </section>
+  </div>
+<section class="panel" id="outcome-heatmaps" aria-label="Outcome heatmaps">
+  <h2>Correlations and BIC weights for the outcome</h2>
+  <p class="secondary">Correlation is Pearson r on rank-normal scores before adjustment. BIC weight sums the normalized weights of direct parent sets containing the candidate. Both heatmaps use the candidates for the current model.</p>
+  <div class="heatmap-controls">
+    <label>Find a candidate<input id="heatmap-query" type="search" placeholder="Module or node name"></label>
+    <label>Order rows<select id="heatmap-sort">
+      <option value="frequency">Direct BIC weight</option>
+      <option value="correlation">Absolute correlation</option>
+      <option value="node">Node name</option>
+    </select></label>
+    <button id="heatmap-png" type="button">Download heatmaps PNG</button>
+  </div>
+  <div class="heatmap-legends">
+    <div><span>Correlation (r)</span><div class="heatmap-scale correlation-scale"></div><div class="heatmap-ticks"><span>−1</span><span>0</span><span>+1</span></div></div>
+    <div><span>Direct BIC weight</span><div class="heatmap-scale frequency-scale"></div><div class="heatmap-ticks"><span>0%</span><span>50%</span><span>100%</span></div></div>
+  </div>
+  <p class="secondary" id="heatmap-status" aria-live="polite"></p>
+  <div class="heatmap-results">
+    <table aria-label="Correlations and exact BIC weights for direct outcome candidates">
+      <thead><tr><th scope="col">Candidate node</th><th scope="col">Correlation (r)</th><th scope="col">Direct BIC weight</th></tr></thead>
+      <tbody id="heatmap-values"></tbody>
+    </table>
+  </div>
+</section>
+<style>
+.heatmap-controls{display:grid;grid-template-columns:minmax(160px,260px) minmax(160px,225px) auto;gap:12px;align-items:end;justify-content:start;margin:12px 0}
+.heatmap-legends{display:grid;grid-template-columns:repeat(2,minmax(115px,205px));gap:14px;font-size:.83rem;color:#4d6173;margin:8px 0}
+.heatmap-scale{height:.55rem;margin:.18rem 0;border:1px solid #ccd8e0;border-radius:3px}
+.correlation-scale{background:linear-gradient(90deg,#b65521,#f8fafc,#225d9b)}
+.frequency-scale{background:linear-gradient(90deg,#f8fafc,#245387)}
+.heatmap-ticks{display:flex;justify-content:space-between}
+.heatmap-results{max-height:485px;overflow:auto}
+.heatmap-results th{z-index:1;top:0;background:#eef3f7}
+.heatmap-results th[scope="row"]{position:static;text-align:left;color:#223747;background:#fff;font-weight:500}
+.heatmap-results td{font-variant-numeric:tabular-nums;text-align:center;font-weight:650;min-width:7ch}
+.heatmap-results td:last-child{min-width:9ch}
+.heatmap-results tr:hover th[scope="row"]{background:#ecf5fc}
+.heatmap-results th[scope="col"]:not(:first-child){text-align:center}
+@media(max-width:600px){.heatmap-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.heatmap-controls button{justify-self:start}}
+</style>
+<style>
+  #module-correlations{margin:28px 0 12px;padding:20px;border:1px solid #ccd9e3;border-radius:12px;background:#fff;color:#173047;font:15px/1.45 system-ui,sans-serif}
+  #module-correlations h2{font-size:22px;margin:0 0 8px}
+  #module-correlations h3{font-size:16px;margin:0}
+  #module-correlations p{margin:4px 0 10px}
+  #module-correlations [hidden]{display:none !important}
+  .module-corr-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 6px}
+  .module-corr-toolbar button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #aabdc9;border-radius:6px;background:#f8fbff;color:#173047;cursor:pointer}
+  .module-corr-scroll{max-height:510px;overflow:auto;border:1px solid #dce5ec;border-radius:5px;background:#f9fbfd}
+  .module-corr-scroll[data-matrix="phenotype"]{max-height:355px}
+  .module-corr-scroll canvas{display:block;touch-action:manipulation}
+  .module-corr-scroll canvas:focus-visible{outline:2px solid #215b9b;outline-offset:-2px}
+  .module-corr-readout{min-height:25px;color:#314b63;font-size:14px}
+  .module-corr-legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:#314b63}
+  .module-corr-ramp{width:118px;height:10px;border-radius:8px;background:linear-gradient(to right,#ad461e,#fafbfc,#225d9b);border:1px solid #ccd9e3}
+  .module-corr-na{width:12px;height:10px;background:#dce4ea;display:inline-block;margin-left:8px}
+  @media(max-width:540px){#module-correlations{padding:12px}}
+</style>
+<section id="module-correlations" aria-labelledby="module-corr-title">
+  <h2 id="module-corr-title">Module correlations</h2>
+  <p id="module-corr-summary"></p>
+  <div class="module-corr-legend" aria-label="Correlation color scale"><span>−1</span><span class="module-corr-ramp"></span><span>+1</span><span class="module-corr-na"></span><span>Unavailable</span></div>
+  <p id="module-corr-unavailable" hidden>Correlation data are unavailable for this configuration.</p>
+  <div id="module-corr-charts"></div>
+</section>
+</main>
+<script id="aggregate" type="application/octet-stream">%%AGGREGATE_DATA%%</script>
+<script>'use strict';
+function bindModuleCorrelations(data) {
+  const root=document.getElementById('module-correlations');
+  const charts=document.getElementById('module-corr-charts');
+  const summary=document.getElementById('module-corr-summary');
+  const unavailable=document.getElementById('module-corr-unavailable');
+  const decoded=new WeakMap();
+  let active='';
+
+  function signed(value) {
+    return (value>0?'+':'')+value.toFixed(3);
+  }
+
+  function color(value) {
+    if(value===null) return '#dce4ea';
+    const edge=value<0?[173,70,30]:[34,93,155];
+    return 'rgb('+[250,251,252].map((base,i)=>Math.round(base+Math.abs(value)*(edge[i]-base))).join(',')+')';
+  }
+
+  function decode(block) {
+    if(decoded.has(block)) return decoded.get(block);
+    function vector(text) {
+      const bytes=Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+      return new DataView(bytes.buffer);
+    }
+    function value(view,index) {
+      const number=view.getInt16(index*2,true);
+      return number===-32768 ? null : number/10000;
+    }
+    const index=new Map(block.nodes.map((n,i)=>[n,i]));
+    const triangle=vector(block.pairs);
+    const phenotypes=new Map(Object.entries(block.phenotypes).map(([id,[n,values]])=>[id,[n,vector(values)]]));
+    const result={
+      pair(a,b) {
+        const i=Math.max(index.get(a),index.get(b)), j=Math.min(index.get(a),index.get(b));
+        return value(triangle,i*(i+1)/2+j);
+      },
+      phenotype(module,outcome) {
+        return value(phenotypes.get(outcome)[1],index.get(module));
+      },
+      phenotypeN(outcome) { return phenotypes.get(outcome)[0]; }
+    };
+    decoded.set(block,result);
+    return result;
+  }
+
+  const name=id=>data.names[id] || id;
+  function el(tag, text, className) {
+    const item=document.createElement(tag);
+    if(text) item.textContent=text;
+    if(className) item.className=className;
+    return item;
+  }
+
+  function download(title, rows, cols, cell, size) {
+    function quote(value) {
+      const word=String(value??'');
+      return '"'+word.replace(/"/g,'""')+'"';
+    }
+    const lines=[['row','column','pearson_r','paired_donors']];
+    for(let y=0;y<rows.length;y++) for(let x=0;x<cols.length;x++) {
+      lines.push([name(rows[y]),name(cols[x]),cell(y,x),size(x)]);
+    }
+    const url=URL.createObjectURL(new Blob([lines.map(row=>row.map(quote).join(',')).join('\n')],
+                                          {type:'text/csv;charset=utf-8'}));
+    const link=el('a');
+    link.href=url;
+    link.download=title.toLowerCase().replace(/[^a-z]+/g,'-')+'.csv';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+
+  function heatmap(title, mode, rows, cols, cell, size, target) {
+    const toolbar=el('div',null,'module-corr-toolbar');
+    const heading=el('h3',title);
+    const button=el('button','Download CSV');
+    button.type='button';
+    button.setAttribute('aria-label','Download '+title+' CSV');
+    button.addEventListener('click',()=>download(title,rows,cols,cell,size));
+    toolbar.append(heading,button);
+    const message=el('div','Point to a cell, or use arrow keys on the matrix, to read the correlation and donor count.',
+                     'module-corr-readout');
+    message.id='module-corr-'+mode+'-readout';
+    message.setAttribute('aria-live','polite');
+    const scroll=el('div',null,'module-corr-scroll');
+    scroll.dataset.matrix=mode;
+    const canvas=el('canvas');
+    canvas.tabIndex=0;
+    canvas.setAttribute('aria-label',title+' heatmap');
+    canvas.setAttribute('aria-describedby',message.id);
+    scroll.append(canvas);
+    charts.append(toolbar,message,scroll);
+
+    const grid=mode==='phenotype'? Math.max(26,Math.min(86,Math.floor(560/cols.length))) : Math.max(12,Math.min(22,Math.floor(650/cols.length)));
+    const side=mode==='phenotype'?15:grid;
+    const left=148, top= mode==='phenotype'?146:109;
+    const w=left+grid*cols.length+30, h=top+side*rows.length+12;
+    const scale=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.ceil(w*scale); canvas.height=Math.ceil(h*scale);
+    canvas.style.width=w+'px'; canvas.style.height=h+'px';
+    const context=canvas.getContext('2d');
+    context.scale(scale,scale);
+    let row=0,column=0,highlight=false;
+
+    function draw() {
+      context.fillStyle='#fff';
+      context.fillRect(0,0,w,h);
+      for(let y=0;y<rows.length;y++) for(let x=0;x<cols.length;x++) {
+        context.fillStyle=color(cell(y,x));
+        context.fillRect(left+x*grid,top+y*side,grid,side);
+      }
+      context.fillStyle='#314b63';
+      context.font='11px system-ui';
+      context.textBaseline='middle';
+      context.textAlign='right';
+      for(let y=0;y<rows.length;y++) context.fillText(name(rows[y]),left-7,top+(y+.5)*side,left-15);
+      context.textAlign='left';
+      for(let x=0;x<cols.length;x++) {
+        context.save();
+        context.translate(left+(x+.5)*grid, top-6);
+        context.rotate(-Math.PI*.43);
+        context.fillStyle=cols[x]===target?'#172e49':'#314b63';
+        context.font=(cols[x]===target?'bold ':'')+'11px system-ui';
+        context.fillText(name(cols[x]),0,0,top-14);
+        context.restore();
+      }
+      if(highlight) {
+        context.strokeStyle='#0b243a';
+        context.lineWidth=2;
+        context.strokeRect(left+column*grid+1,top+row*side+1,grid-2,side-2);
+      }
+    }
+
+    function show(y,x,scrollToCell=false) {
+      row=y; column=x; highlight=true;
+      const r=cell(row,column);
+      message.textContent=name(rows[row])+' × '+name(cols[column])+' · '+
+          (r===null?'Unavailable':'r = '+signed(r))+' · '+size(column)+' paired donors';
+      draw();
+      if(scrollToCell) {
+        const x=left+column*grid, y=top+row*side;
+        if(x<scroll.scrollLeft||x+grid>scroll.scrollLeft+scroll.clientWidth) scroll.scrollLeft=x-grid;
+        if(y<scroll.scrollTop||y+side>scroll.scrollTop+scroll.clientHeight) scroll.scrollTop=y-side;
+      }
+    }
+
+    function point(event) {
+      const box=canvas.getBoundingClientRect();
+      const x=Math.floor((event.clientX-box.left-left)/grid);
+      const y=Math.floor((event.clientY-box.top-top)/side);
+      if(y>=0&&y<rows.length&&x>=0&&x<cols.length&&(y!==row||x!==column||!highlight)) show(y,x);
+    }
+    canvas.addEventListener('pointermove',point);
+    canvas.addEventListener('click',point);
+    canvas.addEventListener('focus',()=>show(row,column));
+    canvas.addEventListener('keydown',event=>{
+      const moves={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+      const change=moves[event.key];
+      if(!change) return;
+      event.preventDefault();
+      const y=Math.max(0,Math.min(rows.length-1,row+change[0]));
+      const x=Math.max(0,Math.min(cols.length-1,column+change[1]));
+      show(y,x,true);
+    });
+    draw();
+  }
+
+  function setModels(ids) {
+    if(!data) {root.hidden=true;return;}
+    const valid=ids.map(id=>data.models[id]).filter(Boolean);
+    const signature=valid.map(v=>v.join('|')).join(';');
+    if(signature===active && charts.childElementCount) return;
+    active=signature;
+    charts.replaceChildren();
+    const [context,,target]=valid[0] || [];
+    const block=data.contexts[context];
+    if(!block || valid.some(x=>x[0]!==context)) {
+      summary.textContent='';
+      unavailable.hidden=false;
+      return;
+    }
+    unavailable.hidden=true;
+    const rows=[...new Set(valid.flatMap(x=>data.rosters[x[1]]))].sort((a,b)=>name(a).localeCompare(name(b),undefined,{numeric:true}));
+    const outs=Object.keys(block.phenotypes).sort((a,b)=>Number(b===target)-Number(a===target));
+    const assay=decode(block);
+    summary.textContent=rows.length+' modules · '+block.n+' network donors · '+block.method+
+        '. Phenotype cells use available paired donors within that cohort.';
+    heatmap('Module eigengenes × outcomes','phenotype',rows,outs,(y,x)=>assay.phenotype(rows[y],outs[x]),
+            x=>assay.phenotypeN(outs[x]),target);
+    heatmap('Module eigengene correlations','module',rows,rows,(y,x)=>assay.pair(rows[y],rows[x]),()=>block.n);
+  }
+
+  return {setModels, setModel(model){setModels([model]);}};
+}
+
+function bindOutcomeVisuals(data) {
+  const $ = id=>document.getElementById(id);
+  const nodeLabel = id=>data.nodes[id].label;
+  const light = [248,250,252];
+  const negative = [182,85,33];
+  const positive = [34,93,155];
+  const frequency = [36,83,135];
+  let model, rows, currentRows, direct, upstream;
+
+  function mix(t, end) {
+    return 'rgb('+light.map((start,i)=>Math.round(start+t*(end[i]-start))).join(',')+')';
+  }
+  function signed(r) {
+    return (r>0?'+':'')+r.toFixed(2);
+  }
+  function percent(selected, total) {
+    return (100*selected/total).toFixed(0)+'%';
+  }
+  function context() {
+    return [nodeLabel(model.target),model.panel,model.sample,model.view,model.n+' donors',
+            model.pathology,'Demographics '+(model.demographics?'on':'off'),
+            'Cell signatures '+(model.cells?'on':'off')].filter(Boolean).join(' · ');
+  }
+  function fileName(kind) {
+    return data.nodes[model.target].id+'_'+model.model+'_'+kind+'.png';
+  }
+  function download(canvas, file) {
+    canvas.toBlob(blob=>{
+      if (!blob) return;
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+      link.href=url;
+      link.download=file;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    },'image/png');
+  }
+  function render() {
+    const query = $('heatmap-query').value.trim().toLowerCase();
+    const sort = $('heatmap-sort').value;
+    currentRows = rows.filter(row=>nodeLabel(row[0]).toLowerCase().includes(query)||
+                                data.nodes[row[0]].id.toLowerCase().includes(query));
+    const alphabet = (a,b)=>nodeLabel(a[0]).localeCompare(nodeLabel(b[0]),undefined,{numeric:true});
+    const comparators = {
+      frequency:(a,b)=>b[2]-a[2]||Math.abs(b[1])-Math.abs(a[1])||alphabet(a,b),
+      correlation:(a,b)=>Math.abs(b[1])-Math.abs(a[1])||b[2]-a[2]||alphabet(a,b),
+      node:alphabet,
+    };
+    currentRows.sort(comparators[sort]);
+    const table = $('heatmap-values');
+    table.replaceChildren();
+    const fragment=document.createDocumentFragment();
+    for (const [source,r,selected,eligible] of currentRows) {
+      const row=document.createElement('tr');
+      const name=document.createElement('th');
+      name.scope='row';
+      name.textContent=nodeLabel(source);
+      row.append(name);
+      const corr=document.createElement('td');
+      corr.textContent=signed(r);
+      corr.title='Rank-normal correlation r = '+r.toFixed(4);
+      corr.style.backgroundColor=mix(Math.abs(r),r<0?negative:positive);
+      if(Math.abs(r)>.70) corr.style.color='#fff';
+      const count=document.createElement('td');
+      count.textContent=percent(selected,1);
+      count.title='Exact BIC inclusion weight '+selected.toFixed(5);
+      count.style.backgroundColor=mix(selected,frequency);
+      if(selected>.70) count.style.color='#fff';
+      row.append(corr,count);
+      fragment.append(row);
+    }
+    table.append(fragment);
+    $('heatmap-status').textContent = currentRows.length+' of '+rows.length+' candidates · '+model.n+' donors';
+    $('heatmap-png').disabled = currentRows.length===0;
+  }
+  function setModel(current) {
+    model=current;
+    rows=data.outcomeHeatmaps[current.model]||[];
+    direct=new Map(rows.map(row=>[row[0],row[1]]));
+    upstream=new Map(data.edgeCorrelations[current.upstream.split('u',1)[0]]||[]);
+    render();
+  }
+  function correlation(edge) {
+    const [a,b]=edge;
+    return b===model.target?direct.get(a):upstream.get(a*data.nodes.length+b);
+  }
+  function routeText(edge) {
+    const r=correlation(edge);
+    return Number.isFinite(r)?' · r = '+signed(r):'';
+  }
+  function edgeLabel(edge,a,b,isFocus) {
+    const mode=$('edge-correlation-labels').value;
+    if(mode==='off'||(mode==='path'&&!isFocus)) return null;
+    const r=correlation(edge);
+    if(!Number.isFinite(r)) return null;
+    return {text:signed(r),x:(a[0]+b[0])/2-(a[0]===b[0]?12.75:0),y:(a[1]+b[1])/2-8,focused:isFocus};
+  }
+  function paintLabels(ctx, marks, font) {
+    ctx.setLineDash([]);
+    ctx.font='600 '+Math.max(10,font-1)+'px system-ui';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    for (const mark of marks.filter(m=>!m.focused).concat(marks.filter(m=>m.focused))) {
+      const width=ctx.measureText(mark.text).width;
+      ctx.fillStyle='rgba(255,255,255,.92)';
+      ctx.fillRect(mark.x-width/2-3,mark.y-7,width+6,14);
+      ctx.fillStyle=mark.focused?'#92243f':'#304a60';
+      ctx.fillText(mark.text,mark.x,mark.y);
+    }
+    ctx.textAlign='start';
+  }
+  function graphPng() {
+    const source=$('graph'), picture=document.createElement('canvas');
+    picture.width=Math.max(source.width,920);
+    picture.height=source.height+88;
+    const ctx=picture.getContext('2d');
+    ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,picture.width,picture.height);
+    ctx.fillStyle='#202f3e';
+    ctx.font='600 19px system-ui';
+    ctx.fillText('Network for '+nodeLabel(model.target),18,27,picture.width-36);
+    ctx.font='13px system-ui';
+    ctx.fillText(context(),18,49,picture.width-36);
+    ctx.fillText('Edge labels show rank-normal correlation (r) at the current display setting.',18,69,picture.width-36);
+    ctx.drawImage(source,0,88);
+    download(picture,fileName('network'));
+  }
+  function heatmapsPng() {
+    if(!currentRows.length) return;
+    const image=document.createElement('canvas');
+    const header=125,rowHeight=24;
+    image.width=1100;
+    image.height=header+currentRows.length*rowHeight+22;
+    const ctx=image.getContext('2d');
+    ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,image.width,image.height);
+    ctx.fillStyle='#202f3e';
+    ctx.font='600 22px system-ui';
+    ctx.fillText('Correlations and BIC weights for the outcome',22,30);
+    ctx.font='13px system-ui';
+    ctx.fillText(context(),22,53,image.width-44);
+    ctx.fillText('Correlation range −1 to +1 · Exact direct BIC weight 0% to 100%',22,75);
+    const widths=[510,246,276];
+    const columns=[22,544,802];
+    ctx.font='600 14px system-ui';
+    ['Candidate node','Correlation (r)','Direct BIC weight'].forEach((name,i)=>ctx.fillText(name,columns[i],105));
+    ctx.textBaseline='middle';
+    currentRows.forEach(([source,r,selected],i)=>{
+      const y=header+i*rowHeight;
+      ctx.fillStyle=i%2?'#f4f6f9':'#fff';
+      ctx.fillRect(columns[0],y,widths[0],rowHeight-1);
+      ctx.fillStyle='#223747';
+      ctx.font='14px system-ui';
+      ctx.fillText(nodeLabel(source),columns[0]+6,y+rowHeight/2,widths[0]-12);
+      ctx.fillStyle=mix(Math.abs(r),r<0?negative:positive);
+      ctx.fillRect(columns[1],y,widths[1],rowHeight-1);
+      ctx.fillStyle=Math.abs(r)>.70?'#fff':'#223747';
+      ctx.fillText(signed(r),columns[1]+10,y+rowHeight/2);
+      ctx.fillStyle=mix(selected,frequency);
+      ctx.fillRect(columns[2],y,widths[2],rowHeight-1);
+      ctx.fillStyle=selected>.70?'#fff':'#223747';
+      ctx.fillText(percent(selected,1),columns[2]+10,y+rowHeight/2);
+    });
+    download(image,fileName('outcome_heatmaps'));
+  }
+  $('heatmap-query').addEventListener('input',render);
+  $('heatmap-sort').addEventListener('change',render);
+  $('graph-png').addEventListener('click',graphPng);
+  $('heatmap-png').addEventListener('click',heatmapsPng);
+  return {setModel,correlation,routeText,edgeLabel,paintLabels};
+}
+
+const drawsPerChain = 1600;
+function decodeExpanded(data) {
+  const decode = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+  const columns = data.compactCorrelation.nodes;
+  const triangle = new DataView(decode(data.compactCorrelation.pairs).buffer);
+  const correlations = new Map();
+  for (let a = 0; a < columns.length; ++a) {
+    for (let b = 0; b <= a; ++b) {
+      const value = triangle.getInt16(2 * (a * (a + 1) / 2 + b), true) / 10000;
+      correlations.set(columns[a] * data.nodes.length + columns[b], value);
+      correlations.set(columns[b] * data.nodes.length + columns[a], value);
+    }
+  }
+  data.edgeCorrelations = {g: [...correlations]};
+  if (data.allUpstreamRows) return () => data.allUpstreamRows;
+  return key => {
+    const [nodes, encoded] = data.compactEdges[key];
+    const bytes = decode(encoded);
+    if (bytes.length % 5) throw new Error('Invalid upstream edge block');
+    const rows = [];
+    for (let i = 0; i < bytes.length; i += 5) {
+      const packed = bytes[i+2] | (bytes[i+3] << 8) | (bytes[i+4] << 16);
+      const c1 = packed & 2047, c2 = (packed >> 11) & 2047;
+      rows.push([nodes[bytes[i]], nodes[bytes[i+1]], (packed >> 22) & 1, null, null,
+                 (c1 + c2) / (2 * drawsPerChain), '0', c1, c2]);
+    }
+    return rows;
+  };
+}
+
+function networkComponent(root, edges, ancestors, depthLimit, strength) {
+  const adjacent = new Map();
+  for (const edge of edges) {
+    const [from,to] = edge;
+    if (!adjacent.has(to)) adjacent.set(to,[]);
+    adjacent.get(to).push([from,edge]);
+    if (!ancestors) {
+      if (!adjacent.has(from)) adjacent.set(from,[]);
+      adjacent.get(from).push([to,edge]);
+    }
+  }
+  const depth = new Map([[root,0]]);
+  const parent = new Map();
+  const queue = [root];
+  for (const node of queue) {
+    if (depth.get(node)>=depthLimit) continue;
+    const neighbors = (adjacent.get(node)||[]).slice().sort((a,b)=>strength(b[1])-strength(a[1])||a[0]-b[0]);
+    for (const [other,edge] of neighbors) {
+      if (depth.has(other)) continue;
+      depth.set(other,depth.get(node)+1);
+      parent.set(other,[node,edge]);
+      queue.push(other);
+    }
+  }
+  const visible = edges.filter(([from,to])=>depth.has(from)&&depth.has(to));
+  return {depth,parent,visible};
+}
+
+function routeFor(root, node, parents) {
+  if (node===root) return [];
+  if (!parents.has(node)) return null;
+  const route = [];
+  let current = node;
+  while (current!==root) {
+    const [next,edge] = parents.get(current);
+    route.push([current,next,edge]);
+    current = next;
+  }
+  return route.reverse();
+}
+
+function jointCount(route) {
+  if (!route.length) return null;
+  let mask = route.map(([, , edge])=>BigInt('0x'+edge[6])).reduce((a,b)=>a&b);
+  let count = 0;
+  while (mask) {
+    mask &= mask-1n;
+    count++;
+  }
+  return count;
+}
+
+if (typeof module !== 'undefined') module.exports = {networkComponent,routeFor,jointCount};
+
+async function launchExplorer() {
+  const bytes = Uint8Array.from(atob(document.getElementById('aggregate').textContent),c=>c.charCodeAt(0));
+  const unpacked = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const data = await new Response(unpacked).json();
+  const moduleCorrelations = bindModuleCorrelations(data.moduleCorrelations);
+  const visuals = bindOutcomeVisuals(data);
+  const readUpstream = decodeExpanded(data);
+  const $ = id=>document.getElementById(id);
+  const label = id=>data.nodes[id].label;
+  const colors = {outcome:'#b43149',AC:'#b47920',DLPFC:'#167365',PCG:'#4076a7',cell:'#8d518b',pathology:'#985618',demographics:'#556879'};
+  const names = {outcome:'Outcome',AC:'AC module',DLPFC:'DLPFC module',PCG:'PCG module',cell:'Cell signature',pathology:'Pathology',demographics:'Demographics and study'};
+  const controls = ['outcome','arm','screen','cap','sample','view','pathology','demographics','cells'];
+  const requestedOutcome = new URLSearchParams(location.search).get('outcome');
+  const preferredOutcome = data.models.find(m=>data.nodes[m.target].id===requestedOutcome)?.target ?? data.models[0].target;
+  let current, component, allEdges, pos, selected, font = 12;
+  function options(field, values, previous, text) {
+    const dropdown = $(field);
+    const opening = {screen:'40',cap:'3'}[field];
+    if (!dropdown.value && values.some(value=>String(value)===opening)) previous = opening;
+    dropdown.replaceChildren(...values.map(value=>new Option(text(value),String(value))));
+    dropdown.value = values.map(String).includes(String(previous)) ? String(previous) : String(values[0]);
+    dropdown.disabled = values.length<=1;
+  }
+  function choose() {
+    let candidates = data.models;
+    controls.forEach(field=>{
+      const key = field==='outcome'?'target':field;
+      const vals = [...new Set(candidates.map(row=>row[key]))];
+      if (field==='screen'||field==='cap') vals.sort((a,b)=>a-b);
+      const fallback = field==='outcome' ? preferredOutcome
+        : field==='screen' ? candidates.find(m=>m.recommended)?.screen
+        : field==='cap' ? (candidates.find(m=>m.recommended)?.cap ?? candidates[0].default_cap)
+        : undefined;
+      const before = $(field).value || fallback;
+      const format = field==='outcome'?label:value=>{
+        if (key==='screen') return `All ${value} modules`;
+        return value===true?'Included':value===false?'Excluded':value;
+      };
+      options(field,vals,before,format);
+      candidates = candidates.filter(row=>String(row[key])===$(field).value);
+    });
+    current = candidates[0];
+    moduleCorrelations.setModel(current.model);
+    visuals.setModel(current);
+    const eligible = new Set(data.views[current.roster]);
+    allEdges = [...(data.outcomeEdges[current.model]||[]),
+      ...readUpstream(current.upstream).filter(([,to])=>
+        !data.nodes[to].region||eligible.has(to))];
+    const nodes = new Set([current.target,...eligible]);
+    for (const [from,to] of allEdges) {
+      nodes.add(from);
+      nodes.add(to);
+    }
+    const matches = data.matchedPositions[current.model];
+    const regionalN = region=>[...eligible].filter(i=>data.nodes[i].region===region).length;
+    const byModule = new Map(matches.map(r=>[r[1],r[0]]));
+    for (const n of data.nodes) n.families = byModule.has(n.id) ? [byModule.get(n.id)] : [];
+    const families = [...new Set([...eligible].flatMap(i=>data.nodes[i].families||[]))].sort();
+    options('gene-family',['',...families],$('gene-family').value,v=>v||'All matched groups');
+    const previousNode = $('node').value;
+    options('node',[current.target,...[...nodes].filter(node=>node!==current.target)
+      .sort((a,b)=>label(a).localeCompare(label(b),undefined,{numeric:true}))],
+      nodes.has(Number(previousNode))?previousNode:current.target,label);
+    if (previousNode==='') $('node').value = String(current.target);
+    const body = $('matched-positions');
+    body.replaceChildren();
+    for (const [ct,node,rank,status,path,bic,bootstrap] of matches) {
+      const row=body.insertRow(); row.insertCell().textContent=ct;
+      const cell=row.insertCell();
+      const ix=data.nodes.findIndex(n=>n.id===node);
+      if (bic!==null && ix>=0) {
+        const button=document.createElement('button');
+        button.type='button';button.textContent=node.replace('SR:','');
+        button.addEventListener('click',()=>{ $('node').value=String(ix);locateNode(); });
+        cell.append(button);
+      } else cell.textContent=node.replace('SR:','');
+      const pct=v=>v===null?'—':(100*v).toFixed(1)+'%';
+      for(const v of [rank??'—',status,path||'—',pct(bic),pct(bootstrap)])row.insertCell().textContent=v;
+    }
+    document.querySelector('#outcome-heatmaps > p').textContent = 'Pearson r describes the rank-normal scores used in the selected fit. Residualized arms adjust module eigengenes before rank normalization. The second heatmap reports exact direct-edge BIC weights.';
+    $('model-info').textContent = `${current.n} donors · ${current.screen} modules · AC ${regionalN("AC")}, DLPFC ${regionalN("DLPFC")}, PCG ${regionalN("PCG")} · cap ${current.cap}${current.recommended?' · Stability recommendation for this score treatment':''}`;
+    const sampling = current.upstreamSearch;
+    $('model-info').textContent += ' · upstream split R̂ '+sampling.scoreRhat+
+      ' · max chain difference '+sampling.maxGap+'%'+
+      (sampling.passed ? '' : ' · upstream directions are exploratory: mixing criteria failed');
+    $('model-info').textContent += ' · no donor bootstrap';
+    update();
+    centerOn(pos.has(selected)?selected:current.target);
+  }
+
+  function threshold(id, fallback) {
+    const input = $(id);
+    return Number.isFinite(input.valueAsNumber)
+      ? Math.max(0, Math.min(Number(input.max), input.valueAsNumber)) : fallback;
+  }
+
+  function attachSlider(id, title, fallback) {
+    const number = $(id);
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.id = id + '-range';
+    slider.setAttribute('aria-labelledby', title);
+    slider.min = number.min;
+    slider.max = number.max;
+    slider.step = number.step;
+    slider.value = number.value;
+    number.after(slider);
+    slider.addEventListener('input', () => { number.value = slider.value; });
+    slider.addEventListener('change', update);
+    number.addEventListener('change', () => {
+      number.value = threshold(id, fallback());
+      slider.value = number.value;
+      update();
+    });
+  }
+
+  function chainSupport(edge) {
+    return $('basis').value !== 'map' && $('chain-rule').value === 'each'
+      ? Math.min(edge[7], edge[8]) / drawsPerChain : edge[5];
+  }
+
+  function strength(edge) {
+    if (edge[1] !== current.target) return chainSupport(edge);
+    return $('basis').value === 'bootstrap' ? edge[3] / current.N_boot : edge[5];
+  }
+
+  function activeEdges() {
+    const mode = $('basis').value;
+    const bestOnly = mode === 'map';
+    $('direct-label').hidden = $('min-label').hidden = $('chain-label').hidden = bestOnly;
+    $('bootstrap-label').hidden = mode !== 'both';
+    $('direct-title').textContent = mode === 'bootstrap'
+      ? 'Outcome bootstrap frequency ≥ (%)' : 'Outcome BIC weight ≥ (%)';
+    const upstream = threshold('min', 20) / 100;
+    const direct = threshold('direct', upstream * 100) / 100;
+    const bootstrap = mode === 'both' ? threshold('bootstrap-min', 25) / 100 : direct;
+    const minR = threshold('abs-r', 0);
+    return allEdges.filter(edge => {
+      if (minR > 0) {
+        const r = visuals.correlation(edge);
+        if (!Number.isFinite(r) || Math.abs(r) < minR) return false;
+      }
+      if (bestOnly) return edge[2] === 1;
+      if (edge[1] !== current.target) return chainSupport(edge) >= upstream - Number.EPSILON;
+      const passesBoot = current.N_boot>0 && edge[3] / current.N_boot >= bootstrap - Number.EPSILON;
+      const passesBic = edge[5] !== null && edge[5] >= direct;
+      if (mode === 'bootstrap') return passesBoot;
+      return passesBic && (mode !== 'both' || passesBoot);
+    });
+  }
+
+  function update() {
+    const active = activeEdges();
+    const directed = $('direction').value==='ancestors';
+    // Compute the full depth before applying any depth filter to the display.
+    const full = networkComponent(current.target,active,directed,Infinity,strength);
+    const deepest = Math.max(...full.depth.values());
+    const before = $('depth').value;
+    options('depth',['all',...Array.from({length:deepest},(_,i)=>i+1)],before,
+            value=>value==='all'?'All depths':`Through ${value} hop${value===1?'':'s'}`);
+    component = $('depth').value==='all'?full:networkComponent(current.target,active,directed,
+                                                                  Number($('depth').value),strength);
+    const displayed = $('extra').value==='yes'?component.visible.length:component.parent.size;
+    const directCount = displayedEdges().filter(edge => edge[1] === current.target).length;
+    $('graph-info').textContent = `${component.depth.size} connected nodes · ${displayed} displayed links (${directCount} direct, ${displayed - directCount} upstream)`;
+    renderParents();
+    selected = Number($('node').value);
+    draw();
+    showRoute();
+  }
+
+  function draw() {
+    const graph = $('graph');
+    const groups = [];
+    for (const [node,depth] of component.depth) {
+      if (!groups[depth]) groups[depth] = [];
+      groups[depth].push(node);
+    }
+    const row = font*2.05;
+    const col = Math.max(215,font*18);
+    const width = Math.max($('scroll').clientWidth,col*groups.length+28);
+    const height = Math.max(360,28+Math.max(...groups.map(g=>g.length))*row);
+    graph.width = width;
+    graph.height = height;
+    const ctx = graph.getContext('2d');
+    pos = new Map();
+    groups.forEach((group,depth)=>group.forEach((node,i)=>
+      pos.set(node,[23+depth*col,(height-group.length*row)/2+row*(i+.5)])));
+    ctx.textBaseline = 'middle';
+    const selectedPath = new Set((routeFor(current.target,selected,component.parent)||[]).map(step=>step[2]));
+    const tree = new Set([...component.parent.values()].map(([,edge])=>edge));
+    const edgeLabels = [];
+    const drawEdge = edge=>{
+      const isTree=tree.has(edge), isFocus=selectedPath.has(edge);
+      if (!isTree&&$('extra').value==='no') return;
+      const [a,b] = edge.slice(0,2).map(k=>pos.get(k));
+      const mid = (a[0]+b[0])/2;
+      ctx.beginPath();
+      ctx.setLineDash(isTree?[ ]:[4,5]);
+      ctx.lineWidth = isFocus?2.7:isTree?1.4:1;
+      ctx.strokeStyle = isFocus?'#ac3350':isTree?'#8197a8':'#c2ccd4';
+      ctx.moveTo(a[0],a[1]);
+      if (a[0]===b[0]) ctx.bezierCurveTo(a[0]-17,a[1],a[0]-17,b[1],b[0],b[1]);
+      else ctx.bezierCurveTo(mid,a[1],mid,b[1],b[0],b[1]);
+      ctx.stroke();
+      const mark = visuals.edgeLabel(edge,a,b,isFocus);
+      if (mark) edgeLabels.push(mark);
+    };
+    ctx.font = `600 ${font}px system-ui`;
+    ctx.fillStyle = '#4d6173';
+    groups.forEach((_,depth)=>ctx.fillText(depth?`${depth} hop${depth===1?'':'s'}`:'Outcome',23+depth*col,14));
+    component.visible.filter(edge=>!tree.has(edge)).forEach(drawEdge);
+    component.visible.filter(edge=>tree.has(edge)).forEach(drawEdge);
+    visuals.paintLabels(ctx,edgeLabels,font);
+    for (const [node,[x,y]] of pos) {
+      const t = label(node), root = node===current.target, focused = node===selected;
+      ctx.font = `${root||focused?700:500} ${font}px system-ui`;
+      const textWidth = ctx.measureText(t).width;
+      ctx.fillStyle = root||focused?'#fce9ee':'#fcfdfe';
+      ctx.fillRect(x+6,y-font*.76,Math.min(textWidth+10,col-21),font*1.5);
+      ctx.beginPath();
+      ctx.arc(x,y,root?6:5,0,Math.PI*2);
+      const item = data.nodes[node];
+      const highlight = $('gene-family').value && (item.families||[]).includes($('gene-family').value);
+      ctx.fillStyle = highlight ? '#b7298f' : (root ? colors.outcome : colors[item.region||item.kind]);
+      ctx.fill();
+      if (item.families?.length) { ctx.save(); ctx.setLineDash([]); ctx.strokeStyle='#41256a'; ctx.lineWidth=2; ctx.stroke(); ctx.restore(); }
+      ctx.fillStyle = '#213543';
+      ctx.fillText(t,x+10,y,col-26);
+    }
+  }
+
+  function textElement(tag,value,className='') {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    el.className = className;
+    return el;
+  }
+
+  function showRoute() {
+    const pane = $('route');
+    pane.replaceChildren();
+    pane.append(textElement('h3',label(selected)));
+    const find = data.nodes[selected];
+    if (find.region) {
+      pane.append(textElement('p',find.region+' · '+find.genes+' genes · '+find.family));
+      const hit=data.matchedPositions[current.model].find(row=>row[1]===find.id);
+      if(hit) pane.append(textElement('p',hit[0]+' match · '+hit[3]+(hit[4]?' · '+hit[4]:'')+' · direct BIC '+(100*hit[5]).toFixed(1)+'%'));
+    }
+    const route = routeFor(current.target,selected,component.parent);
+    if (route===null) {
+      pane.append(textElement('p','This node has no route in the graph at the current settings.','secondary'));
+      return;
+    }
+    if (!route.length) {
+      pane.append(textElement('p','Select a node to read its route, outcome BIC weight and upstream graph-chain frequencies.','secondary'));
+      return;
+    }
+    pane.append(textElement('p',`${route.length} hop${route.length===1?'':'s'}`));
+    const steps = document.createElement('ol');
+    for (const [, , edge] of route) {
+      const metric = edge[1]===current.target ? 'BIC weight' : 'graph-chain frequency (chain counts '+edge[7]+' and '+edge[8]+')';
+      const p = edge[5]===null?'outside the observed screen':`${(100*edge[5]).toFixed(1)}% ${metric}`;
+      const weight = edge[1]===current.target ? `${p}${visuals.routeText(edge)}` : p+visuals.routeText(edge);
+      steps.append(textElement('li',`${label(edge[0])} → ${label(edge[1])} · ${weight}`,'route-step'));
+    }
+    pane.append(steps);
+  }
+
+  function displayedEdges() {
+    if ($('extra').value === 'yes') return component.visible;
+    return [...component.parent.values()].map(([, edge]) => edge);
+  }
+
+  function renderParents() {
+    const table = document.createElement('table');
+    const head = table.createTHead().insertRow();
+    for (const h of ['Parent candidate','Best BIC graph','Exact BIC weight','Donor bootstrap']) head.append(textElement('th',h));
+    const body = table.createTBody();
+    const entries = ($('all-parents').checked ? (data.outcomeEdges[current.model] || []).slice()
+      : displayedEdges().filter(edge => edge[1] === current.target)).sort((a,b)=>b[2]-a[2]||b[3]-a[3]||(b[5]??0)-(a[5]??0));
+    for (const [source,,map,n,eligible,inc] of entries) {
+      const r = body.insertRow();
+      [label(source), map?'Yes':'',inc===null?'Outside screen':`${(100*inc).toFixed(1)}%`,
+        'Not estimated']
+        .forEach(value=>r.append(textElement('td',value)));
+    }
+    $('parents').replaceChildren(entries.length ? table :
+      textElement('p', 'No direct outcome links meet the current filters.', 'secondary'));
+  }
+
+  function locateNode() {
+    selected = Number($('node').value);
+    draw();
+    showRoute();
+    centerOn(selected);
+  }
+
+  function centerOn(node) {
+    if (!pos.has(node)) return;
+    const [x,y] = pos.get(node), scroll = $('scroll');
+    scroll.scrollTo({left:Math.max(0,x-scroll.clientWidth*.35),top:Math.max(0,y-scroll.clientHeight*.5)});
+  }
+
+  $('graph').addEventListener('click',event=>{
+    const box = $('graph').getBoundingClientRect();
+    const x = event.clientX-box.left, y = event.clientY-box.top;
+    for (const [node,[left,top]] of pos) {
+      if (x>=left-7&&x<=left+font*18-14&&Math.abs(y-top)<=font*.85) {
+        $('node').value = String(node);
+        selected = node;
+        draw();
+        showRoute();
+        break;
+      }
+    }
+  });
+  $('download').addEventListener('click',()=>{
+    const tree = new Set([...component.parent.values()].map(([,edge])=>edge));
+    const tsv = ['source\ttarget\ttree_link\tselected_in_best_fit\tbootstrap_selected_n\tbootstrap_eligible_n\texact_outcome_bic_edge_weight\tupstream_graph_chain_frequency\tupstream_chain_1_n\tupstream_chain_2_n\tbootstrap_frequency\tupstream_chain_1_frequency\tupstream_chain_2_frequency\trank_normal_r'];
+    for (const edge of displayedEdges()) {
+      const [a,b,m,f,e,inc,,c1,c2] = edge;
+      tsv.push([data.nodes[a].id,data.nodes[b].id,+tree.has(edge),m,f??'NA',e??'NA',b===current.target ? inc??'NA' : 'NA',b!==current.target ? inc??'NA' : 'NA',c1??'NA',c2??'NA',
+        'NA',
+        c1==null ? 'NA' : c1/drawsPerChain, c2==null ? 'NA' : c2/drawsPerChain,
+        visuals.correlation(edge)??'NA'].join('\t'));
+    }
+    const url=URL.createObjectURL(new Blob([tsv.join('\n')+'\n'],{type:'text/tab-separated-values'}));
+    const download=document.createElement('a');
+    download.href=url;
+    download.download=`${data.nodes[current.target].id}_${current.model}_displayed_edges.tsv`;
+    download.click();
+    setTimeout(()=>URL.revokeObjectURL(url),800);
+  });
+  controls.forEach(id=>$(id).addEventListener('change',()=>{
+    if(id==='outcome') {
+      for(const field of ['arm','screen','cap']) $(field).selectedIndex=-1;
+    }
+    choose();
+  }));
+  attachSlider('min', 'min-title', () => 20);
+  attachSlider('direct', 'direct-title', () => threshold('min', 20));
+  attachSlider('bootstrap-min', 'bootstrap-title', () => 25);
+  attachSlider('abs-r', 'abs-r-title', () => 0);
+  $('all-parents').addEventListener('change', renderParents);
+  ['basis','chain-rule','direction','extra','depth'].forEach(id=>$(id).addEventListener('change',update));
+  $('node').addEventListener('change',locateNode);
+  $('edge-correlation-labels').addEventListener('change',draw);
+  $('gene-family').addEventListener('change',draw);
+  $('more').addEventListener('click',()=>{font=Math.min(font+2,22);draw()});
+  $('less').addEventListener('click',()=>{font=Math.max(font-2,10);draw()});
+  Object.entries(colors).forEach(([type,color])=>{
+    const content=textElement('span',names[type]);
+    const swatch=textElement('i','','swatch');
+    swatch.style.background=color;
+    content.prepend(swatch);
+    $('legend').append(content);
+  });
+  choose();
+}
+
+if (typeof document !== 'undefined') launchExplorer().catch(error=>{
+  document.getElementById('model-info').textContent = 'The network data could not be loaded. Open this file in a current Chrome, Firefox or Edge browser.';
+  console.error(error);
+});
+</script>
+</body>
+</html>
