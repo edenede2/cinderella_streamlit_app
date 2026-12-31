@@ -1610,9 +1610,9 @@ def main() -> None:
     entry = dataset_options[dataset_label]
     manifest = load_manifest(entry["manifest"])
     if entry.get("kind") == "independent_regional_bn":
-        from independent_network_view import run_view
+        import independent_network_view
 
-        run_view((DATA_ROOT / entry["manifest"]).parent, manifest)
+        reload(independent_network_view).run_view((DATA_ROOT / entry["manifest"]).parent, manifest)
         return
     if entry.get("kind") in {"m1313_gene_bn", "m1313_protein_bn"}:
         import gene_network_view
