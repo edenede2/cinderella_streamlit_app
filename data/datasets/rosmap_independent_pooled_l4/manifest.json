@@ -9,5 +9,6 @@
   "raw_direct": "raw_matched_direct.tsv.gz",
   "raw_direct_configurations": 540,
   "unscreened": "unscreened.json.gz",
-  "unscreened_models": 2
+  "unscreened_models": 2,
+  "raw_bootstrap_draws": 1000
 }

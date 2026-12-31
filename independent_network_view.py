@@ -51,7 +51,9 @@ def run_view(directory: Path, manifest: dict):
                 k = st.selectbox('Top modules',sorted(raw.k.unique()),index=1,key=slug+'_rawk')
                 cap = st.selectbox('Parent cap',sorted(raw.cap.unique()),index=2,key=slug+'_rawcap')
                 hit = raw[(raw.outcome==OUTCOMES[selected]) & (raw.arm==arm) & (raw.k==k) & (raw.cap==cap)]
-                st.dataframe(hit[['CT_node','node','screen_rank','eligible','MAP_direct','bic_weight','selected_parents']],hide_index=True)
+                if 'bootstrap_frequency' in hit:
+                    st.caption('Bootstrap frequency is the fraction of 1,000 study-stratified donor resamples selecting this module as a direct parent of cognition.')
+                st.dataframe(hit[[c for c in ['CT_node','node','screen_rank','eligible','MAP_direct','bic_weight','bootstrap_frequency','selected_parents'] if c in hit]],hide_index=True)
                 st.download_button('Download matched direct-edge results', (directory/manifest['raw_direct']).read_bytes(),file_name=manifest['raw_direct'])
         st.subheader('Direct parents in the best network')
         graph = 'digraph { rankdir=LR; ' + ' '.join(json.dumps(p)+' -> '+json.dumps(model['outcome'])+';' for p in model['parents']) + ' }'
@@ -64,18 +66,9 @@ def run_view(directory: Path, manifest: dict):
         return
     if view == 'Networks' and n_models:
         from additional_network_view import run_additional_view
-        with st.expander('Matched modules in the fitted networks'):
-            st.caption('Rows show eligibility, direct cognitive edges and upstream paths in the best sampled graph. Chain diagnostics are reported for each model.')
-            tracked = pd.read_table(directory/'matched_network_positions.tsv.gz')
-            outcome = st.selectbox('Network outcome', list(OUTCOMES), key=slug+'_tracked_target')
-            arm = st.selectbox('Input variant', tracked.arm.unique(), key=slug+'_tracked_arm')
-            k = st.selectbox('Top modules', sorted(tracked.k.unique()), index=1, key=slug+'_tracked_k')
-            cap = st.selectbox('Parent cap', sorted(tracked.cap.unique()), index=2, key=slug+'_tracked_cap')
-            pick = tracked[(tracked.outcome == OUTCOMES[outcome]) & (tracked.arm == arm) & (tracked.k == k) & (tracked.cap == cap)]
-            st.dataframe(pick[['CT_node','node','screen_rank','position','path_to_outcome','bic_weight','bootstrap_frequency','diagnostic_pass']],hide_index=True)
-            st.download_button('All tracked positions (compressed TSV)', (directory/'matched_network_positions.tsv.gz').read_bytes(),file_name='matched_network_positions.tsv.gz')
         with st.expander('Download network results and stability checks'):
-            for name, label in [('matched_network_summary.tsv','Matched nodes across the grid'),
+            for name, label in [('matched_network_positions.tsv.gz','All matched module positions and paths'),
+                                ('matched_network_summary.tsv','Matched nodes across the grid'),
                                 ('configurations.tsv','All model configurations'),
                                 ('direct_cognitive_parents.tsv.gz','All direct-edge BIC weights and bootstrap frequencies'),
                                 ('upstream_diagnostics.tsv','Upstream chain diagnostics'),
