@@ -5,5 +5,7 @@
   "complete": false,
   "donor_n": 272,
   "discovery_n": 464,
-  "opening_models": "opening_models.json"
+  "opening_models": "opening_models.json",
+  "raw_direct": "raw_matched_direct.tsv.gz",
+  "raw_direct_configurations": 540
 }

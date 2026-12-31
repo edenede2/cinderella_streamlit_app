@@ -20,6 +20,17 @@ def run_view(directory: Path, manifest: dict):
         model = next(r for r in records if r['outcome'] == OUTCOMES[selected])
         st.title(manifest['label'])
         st.caption('Top 40 modules, parent cap 4, all node families, 272 matched discovery donors. These first fits use exact cognitive BIC weights and two upstream graph chains.')
+        if 'raw_direct' in manifest:
+            with st.expander('Direct cognitive edges across 540 original-PC1 configurations'):
+                st.caption('These exact results cover six Top-K sizes and five parent caps. Upstream paths shown below correspond to the Top 40, cap 4 opening network.')
+                raw = pd.read_table(directory/manifest['raw_direct'])
+                variants = list(raw.arm.unique())
+                arm = st.selectbox('Input variant',variants,key=slug+'_rawarm')
+                k = st.selectbox('Top modules',sorted(raw.k.unique()),index=1,key=slug+'_rawk')
+                cap = st.selectbox('Parent cap',sorted(raw.cap.unique()),index=2,key=slug+'_rawcap')
+                hit = raw[(raw.outcome==OUTCOMES[selected]) & (raw.arm==arm) & (raw.k==k) & (raw.cap==cap)]
+                st.dataframe(hit[['CT_node','node','screen_rank','eligible','MAP_direct','bic_weight','selected_parents']],hide_index=True)
+                st.download_button('Download matched direct-edge results', (directory/manifest['raw_direct']).read_bytes(),file_name=manifest['raw_direct'])
         st.subheader('Direct parents in the best network')
         graph = 'digraph { rankdir=LR; ' + ' '.join(json.dumps(p)+' -> '+json.dumps(model['outcome'])+';' for p in model['parents']) + ' }'
         st.graphviz_chart(graph)
@@ -41,6 +52,13 @@ def run_view(directory: Path, manifest: dict):
             pick = tracked[(tracked.outcome == OUTCOMES[outcome]) & (tracked.arm == arm) & (tracked.k == k) & (tracked.cap == cap)]
             st.dataframe(pick[['CT_node','node','screen_rank','position','path_to_outcome','bic_weight','bootstrap_frequency','diagnostic_pass']],hide_index=True)
             st.download_button('All tracked positions (compressed TSV)', (directory/'matched_network_positions.tsv.gz').read_bytes(),file_name='matched_network_positions.tsv.gz')
+        with st.expander('Download network results and stability checks'):
+            for name, label in [('matched_network_summary.tsv','Matched nodes across the grid'),
+                                ('configurations.tsv','All model configurations'),
+                                ('direct_cognitive_parents.tsv.gz','All direct-edge BIC weights and bootstrap frequencies'),
+                                ('upstream_diagnostics.tsv','Upstream chain diagnostics'),
+                                ('paired_ablations.tsv','Paired comparisons of input variants')]:
+                st.download_button(label, (directory/name).read_bytes(), file_name=name, key=slug+name)
         run_additional_view(directory, manifest)
         return
     st.title(manifest['label'])
