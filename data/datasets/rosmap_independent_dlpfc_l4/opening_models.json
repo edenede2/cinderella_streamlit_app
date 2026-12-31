@@ -1,0 +1,3366 @@
+[
+  {
+    "outcome": "cogn_global",
+    "n": 272,
+    "k": 40,
+    "cap": 4,
+    "arm": "all__raw_pc1",
+    "parents": [
+      "tangsqrt_est_8reg",
+      "ci_num2_gct",
+      "hip_scl_yn_mid",
+      "SR:DLPFC:M258"
+    ],
+    "evaluated": 1091059,
+    "diagnostics": {
+      "model_id": "dlpfc__cogn_global__all__raw_pc1__k040__p4",
+      "upstream_nodes": 72,
+      "best_upstream_arcs": 253,
+      "best_upstream_log_score": 11016.20277130704,
+      "score_split_rhat": 1.987777643958002,
+      "max_edge_frequency_gap": 0.9875,
+      "min_cold_acceptance": 0.02447058823529412,
+      "min_temperature_swap": 0.0031390374331550803,
+      "draws_per_chain": 1600,
+      "diagnostic_pass": false
+    },
+    "matched": [
+      {
+        "CT_node": "CT:M1313",
+        "node": "SR:DLPFC:M177",
+        "screen_rank": 2,
+        "position": "Upstream ancestor",
+        "path_to_outcome": "SR:DLPFC:M177 \u2192 Cell:DLPFC:end \u2192 hip_scl_yn_mid \u2192 cogn_global",
+        "bic_weight": 0.020338919749180517
+      },
+      {
+        "CT_node": "CT:M660",
+        "node": "SR:DLPFC:M368",
+        "screen_rank": 15,
+        "position": "Upstream ancestor",
+        "path_to_outcome": "SR:DLPFC:M368 \u2192 SR:DLPFC:M222 \u2192 tangsqrt_est_8reg \u2192 cogn_global",
+        "bic_weight": 0.005583181486819835
+      },
+      {
+        "CT_node": "CT:M661",
+        "node": "SR:DLPFC:M253",
+        "screen_rank": 71,
+        "position": "Outside roster",
+        "path_to_outcome": "",
+        "bic_weight": null
+      },
+      {
+        "CT_node": "CT:M1313",
+        "node": "SR:DLPFC:M175",
+        "screen_rank": 73,
+        "position": "Outside roster",
+        "path_to_outcome": "",
+        "bic_weight": null
+      },
+      {
+        "CT_node": "CT:M1313",
+        "node": "SR:DLPFC:M174",
+        "screen_rank": 74,
+        "position": "Outside roster",
+        "path_to_outcome": "",
+        "bic_weight": null
+      }
+    ],
+    "direct": [
+      {
+        "node": "Demo:age",
+        "bic_weight": 0.026153441808086236,
+        "map_arc": false
+      },
+      {
+        "node": "Demo:sex",
+        "bic_weight": 0.004780063901819919,
+        "map_arc": false
+      },
+      {
+        "node": "Demo:education",
+        "bic_weight": 0.08561524156961885,
+        "map_arc": false
+      },
+      {
+        "node": "Demo:study",
+        "bic_weight": 0.00467486588406916,
+        "map_arc": false
+      },
+      {
+        "node": "amylsqrt_est_8reg",
+        "bic_weight": 0.023800052579805026,
+        "map_arc": false
+      },
+      {
+        "node": "tangsqrt_est_8reg",
+        "bic_weight": 0.9995810219827841,
+        "map_arc": true
+      },
+      {
+        "node": "ci_num2_gct",
+        "bic_weight": 0.22081688179069595,
+        "map_arc": true
+      },
+      {
+        "node": "ci_num2_mct",
+        "bic_weight": 0.00572880829949992,
+        "map_arc": false
+      },
+      {
+        "node": "lewydx_st4",
+        "bic_weight": 0.03602274379345493,
+        "map_arc": false
+      },
+      {
+        "node": "tdp_st4",
+        "bic_weight": 0.05015477809937507,
+        "map_arc": false
+      },
+      {
+        "node": "hip_scl_yn_mid",
+        "bic_weight": 0.950067528442551,
+        "map_arc": true
+      },
+      {
+        "node": "caa_4gp",
+        "bic_weight": 0.005326736108788371,
+        "map_arc": false
+      },
+      {
+        "node": "cvda_4gp2",
+        "bic_weight": 0.01246473940914725,
+        "map_arc": false
+      },
+      {
+        "node": "arteriol_scler",
+        "bic_weight": 0.013480450988131385,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:ast",
+        "bic_weight": 0.007731757254256691,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:end",
+        "bic_weight": 0.00882439800049026,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:mic",
+        "bic_weight": 0.0049478109777735925,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:neu",
+        "bic_weight": 0.005423201221597612,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:oli",
+        "bic_weight": 0.008092835277142631,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:opc",
+        "bic_weight": 0.02314477379915925,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:ast",
+        "bic_weight": 0.005301799864809683,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:end",
+        "bic_weight": 0.004853036341590829,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:mic",
+        "bic_weight": 0.005618079216122503,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:neu",
+        "bic_weight": 0.035549254802808045,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:oli",
+        "bic_weight": 0.005336823839563417,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:opc",
+        "bic_weight": 0.008503046411141128,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:ast",
+        "bic_weight": 0.0249649488143913,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:end",
+        "bic_weight": 0.005526573087579799,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:mic",
+        "bic_weight": 0.008679368046605277,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:neu",
+        "bic_weight": 0.004671039646788741,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:oli",
+        "bic_weight": 0.0046939465050394496,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:opc",
+        "bic_weight": 0.005077935333761428,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M258",
+        "bic_weight": 0.9705542311166973,
+        "map_arc": true
+      },
+      {
+        "node": "SR:DLPFC:M177",
+        "bic_weight": 0.020338919749180517,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M252",
+        "bic_weight": 0.010109310607731587,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M16",
+        "bic_weight": 0.013957962646540006,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M244",
+        "bic_weight": 0.006794899210987636,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M245",
+        "bic_weight": 0.006585028405572081,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M429",
+        "bic_weight": 0.007348976617890371,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M277",
+        "bic_weight": 0.009861620747320957,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M172",
+        "bic_weight": 0.0049515375428082625,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M5",
+        "bic_weight": 0.006813607119700213,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M465",
+        "bic_weight": 0.007523441063106665,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M32",
+        "bic_weight": 0.006442776177830493,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M374",
+        "bic_weight": 0.015215291857208206,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M21",
+        "bic_weight": 0.011013649878032477,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M368",
+        "bic_weight": 0.005583181486819835,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M243",
+        "bic_weight": 0.005856865058769503,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M222",
+        "bic_weight": 0.005201435034802993,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M4",
+        "bic_weight": 0.008499541210472712,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M458",
+        "bic_weight": 0.009558855857077213,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M61",
+        "bic_weight": 0.010537076448884679,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M217",
+        "bic_weight": 0.005037046630612186,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M242",
+        "bic_weight": 0.005383592491479141,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M298",
+        "bic_weight": 0.0060947408181857505,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M351",
+        "bic_weight": 0.004834260918721619,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M153",
+        "bic_weight": 0.01592859097907525,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M335",
+        "bic_weight": 0.03551495420895607,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M394",
+        "bic_weight": 0.006339862242010939,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M208",
+        "bic_weight": 0.005125568531504053,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M180",
+        "bic_weight": 0.004949872108174341,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M20",
+        "bic_weight": 0.005600285905026052,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M37",
+        "bic_weight": 0.005641583343350081,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M12",
+        "bic_weight": 0.005579746376185377,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M438",
+        "bic_weight": 0.005345225670625248,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M441",
+        "bic_weight": 0.006667970221964486,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M24",
+        "bic_weight": 0.01400668645241588,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M229",
+        "bic_weight": 0.004858801348464712,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M431",
+        "bic_weight": 0.012385031887015166,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M404",
+        "bic_weight": 0.004883180466358526,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M333",
+        "bic_weight": 0.005788906098000388,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M398",
+        "bic_weight": 0.005008811318126632,
+        "map_arc": false
+      }
+    ],
+    "upstream_map_edges": [
+      {
+        "source": "Demo:age",
+        "target": "cvda_4gp2",
+        "mcmc_frequency": 0.2346875
+      },
+      {
+        "source": "Demo:age",
+        "target": "Cell:AC:ast",
+        "mcmc_frequency": 0.650625
+      },
+      {
+        "source": "Demo:sex",
+        "target": "amylsqrt_est_8reg",
+        "mcmc_frequency": 0.0209375
+      },
+      {
+        "source": "Demo:sex",
+        "target": "ci_num2_mct",
+        "mcmc_frequency": 0.0571875
+      },
+      {
+        "source": "Demo:sex",
+        "target": "Cell:PCG:mic",
+        "mcmc_frequency": 0.2415625
+      },
+      {
+        "source": "Demo:sex",
+        "target": "SR:DLPFC:M429",
+        "mcmc_frequency": 0.0928125
+      },
+      {
+        "source": "Demo:sex",
+        "target": "SR:DLPFC:M394",
+        "mcmc_frequency": 0.6140625
+      },
+      {
+        "source": "Demo:education",
+        "target": "Cell:AC:opc",
+        "mcmc_frequency": 0.4259375
+      },
+      {
+        "source": "Demo:education",
+        "target": "SR:DLPFC:M429",
+        "mcmc_frequency": 0.10125
+      },
+      {
+        "source": "Demo:study",
+        "target": "amylsqrt_est_8reg",
+        "mcmc_frequency": 0.2359375
+      },
+      {
+        "source": "Demo:study",
+        "target": "cvda_4gp2",
+        "mcmc_frequency": 0.1259375
+      },
+      {
+        "source": "Demo:study",
+        "target": "SR:DLPFC:M431",
+        "mcmc_frequency": 0.0059375
+      },
+      {
+        "source": "amylsqrt_est_8reg",
+        "target": "tangsqrt_est_8reg",
+        "mcmc_frequency": 0.2546875
+      },
+      {
+        "source": "amylsqrt_est_8reg",
+        "target": "caa_4gp",
+        "mcmc_frequency": 0.83
+      },
+      {
+        "source": "tangsqrt_est_8reg",
+        "target": "ci_num2_gct",
+        "mcmc_frequency": 0.10875
+      },
+      {
+        "source": "tangsqrt_est_8reg",
+        "target": "tdp_st4",
+        "mcmc_frequency": 0.9309375
+      },
+      {
+        "source": "ci_num2_mct",
+        "target": "ci_num2_gct",
+        "mcmc_frequency": 0.2696875
+      },
+      {
+        "source": "hip_scl_yn_mid",
+        "target": "tdp_st4",
+        "mcmc_frequency": 0.663125
+      },
+      {
+        "source": "cvda_4gp2",
+        "target": "arteriol_scler",
+        "mcmc_frequency": 0.4203125
+      },
+      {
+        "source": "cvda_4gp2",
+        "target": "Cell:AC:mic",
+        "mcmc_frequency": 0.4615625
+      },
+      {
+        "source": "arteriol_scler",
+        "target": "ci_num2_gct",
+        "mcmc_frequency": 0.718125
+      },
+      {
+        "source": "Cell:AC:ast",
+        "target": "Cell:AC:oli",
+        "mcmc_frequency": 0.9046875
+      },
+      {
+        "source": "Cell:AC:end",
+        "target": "arteriol_scler",
+        "mcmc_frequency": 0.025625
+      },
+      {
+        "source": "Cell:AC:mic",
+        "target": "hip_scl_yn_mid",
+        "mcmc_frequency": 0.16
+      },
+      {
+        "source": "Cell:AC:mic",
+        "target": "Cell:AC:opc",
+        "mcmc_frequency": 0.728125
+      },
+      {
+        "source": "Cell:AC:neu",
+        "target": "Cell:AC:ast",
+        "mcmc_frequency": 0.6978125
+      },
+      {
+        "source": "Cell:AC:neu",
+        "target": "Cell:AC:end",
+        "mcmc_frequency": 0.895
+      },
+      {
+        "source": "Cell:AC:neu",
+        "target": "Cell:AC:mic",
+        "mcmc_frequency": 0.999375
+      },
+      {
+        "source": "Cell:AC:neu",
+        "target": "Cell:AC:oli",
+        "mcmc_frequency": 0.875625
+      },
+      {
+        "source": "Cell:AC:opc",
+        "target": "Cell:AC:end",
+        "mcmc_frequency": 0.67125
+      },
+      {
+        "source": "Cell:AC:opc",
+        "target": "Cell:AC:oli",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:DLPFC:ast",
+        "target": "ci_num2_mct",
+        "mcmc_frequency": 0.039375
+      },
+      {
+        "source": "Cell:DLPFC:ast",
+        "target": "Cell:PCG:ast",
+        "mcmc_frequency": 0.9834375
+      },
+      {
+        "source": "Cell:DLPFC:ast",
+        "target": "SR:DLPFC:M277",
+        "mcmc_frequency": 0.9903125
+      },
+      {
+        "source": "Cell:DLPFC:ast",
+        "target": "SR:DLPFC:M298",
+        "mcmc_frequency": 0.2096875
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "hip_scl_yn_mid",
+        "mcmc_frequency": 0.0246875
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "Cell:AC:end",
+        "mcmc_frequency": 0.9509375
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "SR:DLPFC:M245",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "SR:DLPFC:M208",
+        "mcmc_frequency": 0.1015625
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "SR:DLPFC:M404",
+        "mcmc_frequency": 0.1015625
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "Cell:AC:mic",
+        "mcmc_frequency": 0.4940625
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "Cell:PCG:mic",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "Cell:PCG:neu",
+        "mcmc_frequency": 0.0103125
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "SR:DLPFC:M4",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "SR:DLPFC:M217",
+        "mcmc_frequency": 0.654375
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "SR:DLPFC:M404",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "SR:DLPFC:M333",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "Cell:PCG:ast",
+        "mcmc_frequency": 0.4153125
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "Cell:PCG:neu",
+        "mcmc_frequency": 0.9359375
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M252",
+        "mcmc_frequency": 0.1015625
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M244",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M172",
+        "mcmc_frequency": 0.45
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M32",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M243",
+        "mcmc_frequency": 0.335
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M242",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M12",
+        "mcmc_frequency": 0.353125
+      },
+      {
+        "source": "Cell:DLPFC:oli",
+        "target": "Cell:AC:oli",
+        "mcmc_frequency": 0.2634375
+      },
+      {
+        "source": "Cell:DLPFC:oli",
+        "target": "Cell:PCG:oli",
+        "mcmc_frequency": 0.995
+      },
+      {
+        "source": "Cell:DLPFC:oli",
+        "target": "Cell:PCG:opc",
+        "mcmc_frequency": 0.0053125
+      },
+      {
+        "source": "Cell:DLPFC:opc",
+        "target": "Cell:AC:end",
+        "mcmc_frequency": 0.3903125
+      },
+      {
+        "source": "Cell:DLPFC:opc",
+        "target": "Cell:PCG:opc",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:DLPFC:opc",
+        "target": "SR:DLPFC:M398",
+        "mcmc_frequency": 0.2353125
+      },
+      {
+        "source": "Cell:PCG:ast",
+        "target": "ci_num2_gct",
+        "mcmc_frequency": 0.0175
+      },
+      {
+        "source": "Cell:PCG:ast",
+        "target": "Cell:AC:neu",
+        "mcmc_frequency": 0.4134375
+      },
+      {
+        "source": "Cell:PCG:ast",
+        "target": "Cell:PCG:opc",
+        "mcmc_frequency": 0.9271875
+      },
+      {
+        "source": "Cell:PCG:mic",
+        "target": "arteriol_scler",
+        "mcmc_frequency": 0.04375
+      },
+      {
+        "source": "Cell:PCG:mic",
+        "target": "Cell:AC:mic",
+        "mcmc_frequency": 0.95375
+      },
+      {
+        "source": "Cell:PCG:neu",
+        "target": "Cell:AC:neu",
+        "mcmc_frequency": 0.4671875
+      },
+      {
+        "source": "Cell:PCG:neu",
+        "target": "Cell:PCG:ast",
+        "mcmc_frequency": 0.4071875
+      },
+      {
+        "source": "Cell:PCG:neu",
+        "target": "Cell:PCG:end",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:PCG:neu",
+        "target": "Cell:PCG:oli",
+        "mcmc_frequency": 0.3925
+      },
+      {
+        "source": "Cell:PCG:oli",
+        "target": "Cell:PCG:opc",
+        "mcmc_frequency": 0.4109375
+      },
+      {
+        "source": "Cell:PCG:opc",
+        "target": "Cell:AC:opc",
+        "mcmc_frequency": 0.5390625
+      },
+      {
+        "source": "Cell:PCG:opc",
+        "target": "Cell:PCG:end",
+        "mcmc_frequency": 0.9046875
+      },
+      {
+        "source": "Cell:PCG:opc",
+        "target": "Cell:PCG:mic",
+        "mcmc_frequency": 0.9965625
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "hip_scl_yn_mid",
+        "mcmc_frequency": 0.0225
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "tdp_st4",
+        "mcmc_frequency": 0.0471875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "Cell:AC:opc",
+        "mcmc_frequency": 0.00875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "Cell:DLPFC:ast",
+        "mcmc_frequency": 0.2771875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "Cell:DLPFC:end",
+        "mcmc_frequency": 0.1015625
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "Cell:PCG:end",
+        "mcmc_frequency": 0.0540625
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "SR:DLPFC:M180",
+        "mcmc_frequency": 0.681875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "SR:DLPFC:M229",
+        "mcmc_frequency": 0.335
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "Cell:DLPFC:oli",
+        "mcmc_frequency": 0.0140625
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "Cell:DLPFC:opc",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M258",
+        "mcmc_frequency": 0.703125
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M153",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M12",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M441",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M398",
+        "mcmc_frequency": 0.34875
+      },
+      {
+        "source": "SR:DLPFC:M16",
+        "target": "SR:DLPFC:M172",
+        "mcmc_frequency": 0.6240625
+      },
+      {
+        "source": "SR:DLPFC:M16",
+        "target": "SR:DLPFC:M5",
+        "mcmc_frequency": 0.846875
+      },
+      {
+        "source": "SR:DLPFC:M16",
+        "target": "SR:DLPFC:M32",
+        "mcmc_frequency": 0.1321875
+      },
+      {
+        "source": "SR:DLPFC:M16",
+        "target": "SR:DLPFC:M368",
+        "mcmc_frequency": 0.006875
+      },
+      {
+        "source": "SR:DLPFC:M16",
+        "target": "SR:DLPFC:M242",
+        "mcmc_frequency": 0.015625
+      },
+      {
+        "source": "SR:DLPFC:M16",
+        "target": "SR:DLPFC:M20",
+        "mcmc_frequency": 0.0103125
+      },
+      {
+        "source": "SR:DLPFC:M16",
+        "target": "SR:DLPFC:M12",
+        "mcmc_frequency": 0.6240625
+      },
+      {
+        "source": "SR:DLPFC:M244",
+        "target": "SR:DLPFC:M177",
+        "mcmc_frequency": 0.0109375
+      },
+      {
+        "source": "SR:DLPFC:M244",
+        "target": "SR:DLPFC:M298",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M245",
+        "target": "SR:DLPFC:M217",
+        "mcmc_frequency": 0.654375
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "tangsqrt_est_8reg",
+        "mcmc_frequency": 0.025625
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "Cell:AC:ast",
+        "mcmc_frequency": 0.4571875
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "Cell:DLPFC:ast",
+        "mcmc_frequency": 0.2771875
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "Cell:DLPFC:mic",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "SR:DLPFC:M252",
+        "mcmc_frequency": 0.3725
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "SR:DLPFC:M368",
+        "mcmc_frequency": 0.3734375
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "SR:DLPFC:M458",
+        "mcmc_frequency": 0.6240625
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "SR:DLPFC:M12",
+        "mcmc_frequency": 0.335
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "SR:DLPFC:M333",
+        "mcmc_frequency": 0.335
+      },
+      {
+        "source": "SR:DLPFC:M5",
+        "target": "lewydx_st4",
+        "mcmc_frequency": 0.02125
+      },
+      {
+        "source": "SR:DLPFC:M5",
+        "target": "SR:DLPFC:M21",
+        "mcmc_frequency": 0.004375
+      },
+      {
+        "source": "SR:DLPFC:M5",
+        "target": "SR:DLPFC:M37",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M465",
+        "target": "SR:DLPFC:M177",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M465",
+        "target": "SR:DLPFC:M217",
+        "mcmc_frequency": 0.654375
+      },
+      {
+        "source": "SR:DLPFC:M32",
+        "target": "arteriol_scler",
+        "mcmc_frequency": 0.0403125
+      },
+      {
+        "source": "SR:DLPFC:M32",
+        "target": "SR:DLPFC:M177",
+        "mcmc_frequency": 0.0990625
+      },
+      {
+        "source": "SR:DLPFC:M32",
+        "target": "SR:DLPFC:M335",
+        "mcmc_frequency": 0.3896875
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "Cell:DLPFC:mic",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "Cell:DLPFC:oli",
+        "mcmc_frequency": 0.363125
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "Cell:DLPFC:opc",
+        "mcmc_frequency": 0.59625
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "Cell:PCG:ast",
+        "mcmc_frequency": 0.4671875
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M252",
+        "mcmc_frequency": 0.3725
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M16",
+        "mcmc_frequency": 0.065
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M244",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M368",
+        "mcmc_frequency": 0.719375
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M243",
+        "mcmc_frequency": 0.02625
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M4",
+        "mcmc_frequency": 0.335
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M61",
+        "mcmc_frequency": 0.37
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M153",
+        "mcmc_frequency": 0.3284375
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M394",
+        "mcmc_frequency": 0.2459375
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M441",
+        "mcmc_frequency": 0.159375
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M431",
+        "mcmc_frequency": 0.0059375
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M333",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M258",
+        "mcmc_frequency": 0.67125
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M465",
+        "mcmc_frequency": 0.846875
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M458",
+        "mcmc_frequency": 0.2771875
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M180",
+        "mcmc_frequency": 0.215
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M24",
+        "mcmc_frequency": 0.6165625
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "Cell:AC:ast",
+        "mcmc_frequency": 0.0353125
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "Cell:AC:neu",
+        "mcmc_frequency": 0.011875
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "SR:DLPFC:M277",
+        "mcmc_frequency": 0.353125
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "SR:DLPFC:M465",
+        "mcmc_frequency": 0.9421875
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "SR:DLPFC:M222",
+        "mcmc_frequency": 0.4290625
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "SR:DLPFC:M208",
+        "mcmc_frequency": 0.2734375
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "SR:DLPFC:M24",
+        "mcmc_frequency": 0.7171875
+      },
+      {
+        "source": "SR:DLPFC:M243",
+        "target": "SR:DLPFC:M16",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M243",
+        "target": "SR:DLPFC:M242",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M243",
+        "target": "SR:DLPFC:M180",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M243",
+        "target": "SR:DLPFC:M20",
+        "mcmc_frequency": 0.3540625
+      },
+      {
+        "source": "SR:DLPFC:M243",
+        "target": "SR:DLPFC:M37",
+        "mcmc_frequency": 0.1015625
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "tangsqrt_est_8reg",
+        "mcmc_frequency": 0.118125
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "Cell:DLPFC:mic",
+        "mcmc_frequency": 0.5965625
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "SR:DLPFC:M258",
+        "mcmc_frequency": 0.6625
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "SR:DLPFC:M458",
+        "mcmc_frequency": 0.7975
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "SR:DLPFC:M37",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "SR:DLPFC:M398",
+        "mcmc_frequency": 0.846875
+      },
+      {
+        "source": "SR:DLPFC:M4",
+        "target": "caa_4gp",
+        "mcmc_frequency": 0.0646875
+      },
+      {
+        "source": "SR:DLPFC:M4",
+        "target": "SR:DLPFC:M244",
+        "mcmc_frequency": 0.2290625
+      },
+      {
+        "source": "SR:DLPFC:M4",
+        "target": "SR:DLPFC:M5",
+        "mcmc_frequency": 0.846875
+      },
+      {
+        "source": "SR:DLPFC:M4",
+        "target": "SR:DLPFC:M32",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M4",
+        "target": "SR:DLPFC:M298",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M4",
+        "target": "SR:DLPFC:M20",
+        "mcmc_frequency": 0.4303125
+      },
+      {
+        "source": "SR:DLPFC:M4",
+        "target": "SR:DLPFC:M333",
+        "mcmc_frequency": 0.1015625
+      },
+      {
+        "source": "SR:DLPFC:M458",
+        "target": "ci_num2_mct",
+        "mcmc_frequency": 0.020625
+      },
+      {
+        "source": "SR:DLPFC:M458",
+        "target": "SR:DLPFC:M465",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M458",
+        "target": "SR:DLPFC:M335",
+        "mcmc_frequency": 0.376875
+      },
+      {
+        "source": "SR:DLPFC:M458",
+        "target": "SR:DLPFC:M438",
+        "mcmc_frequency": 0.57375
+      },
+      {
+        "source": "SR:DLPFC:M458",
+        "target": "SR:DLPFC:M441",
+        "mcmc_frequency": 0.159375
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "Cell:DLPFC:neu",
+        "mcmc_frequency": 0.0996875
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M16",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M21",
+        "mcmc_frequency": 0.0225
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M222",
+        "mcmc_frequency": 0.719375
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M153",
+        "mcmc_frequency": 0.308125
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M37",
+        "mcmc_frequency": 0.9046875
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M229",
+        "mcmc_frequency": 0.264375
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M431",
+        "mcmc_frequency": 0.34
+      },
+      {
+        "source": "SR:DLPFC:M217",
+        "target": "amylsqrt_est_8reg",
+        "mcmc_frequency": 0.0909375
+      },
+      {
+        "source": "SR:DLPFC:M242",
+        "target": "Cell:DLPFC:oli",
+        "mcmc_frequency": 0.3625
+      },
+      {
+        "source": "SR:DLPFC:M242",
+        "target": "Cell:DLPFC:opc",
+        "mcmc_frequency": 0.6246875
+      },
+      {
+        "source": "SR:DLPFC:M242",
+        "target": "SR:DLPFC:M244",
+        "mcmc_frequency": 0.0384375
+      },
+      {
+        "source": "SR:DLPFC:M242",
+        "target": "SR:DLPFC:M351",
+        "mcmc_frequency": 0.2771875
+      },
+      {
+        "source": "SR:DLPFC:M298",
+        "target": "SR:DLPFC:M208",
+        "mcmc_frequency": 0.10375
+      },
+      {
+        "source": "SR:DLPFC:M351",
+        "target": "lewydx_st4",
+        "mcmc_frequency": 0.0796875
+      },
+      {
+        "source": "SR:DLPFC:M351",
+        "target": "hip_scl_yn_mid",
+        "mcmc_frequency": 0.1634375
+      },
+      {
+        "source": "SR:DLPFC:M351",
+        "target": "cvda_4gp2",
+        "mcmc_frequency": 0.0559375
+      },
+      {
+        "source": "SR:DLPFC:M153",
+        "target": "SR:DLPFC:M245",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M153",
+        "target": "SR:DLPFC:M243",
+        "mcmc_frequency": 0.2290625
+      },
+      {
+        "source": "SR:DLPFC:M153",
+        "target": "SR:DLPFC:M438",
+        "mcmc_frequency": 0.681875
+      },
+      {
+        "source": "SR:DLPFC:M153",
+        "target": "SR:DLPFC:M229",
+        "mcmc_frequency": 0.0565625
+      },
+      {
+        "source": "SR:DLPFC:M335",
+        "target": "Cell:DLPFC:end",
+        "mcmc_frequency": 0.1015625
+      },
+      {
+        "source": "SR:DLPFC:M335",
+        "target": "SR:DLPFC:M229",
+        "mcmc_frequency": 0.001875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "amylsqrt_est_8reg",
+        "mcmc_frequency": 0.498125
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "Cell:DLPFC:ast",
+        "mcmc_frequency": 0.2878125
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "Cell:PCG:mic",
+        "mcmc_frequency": 0.0040625
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M16",
+        "mcmc_frequency": 0.170625
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M245",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M172",
+        "mcmc_frequency": 0.2196875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M32",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M222",
+        "mcmc_frequency": 0.6240625
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M4",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M458",
+        "mcmc_frequency": 0.2771875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M351",
+        "mcmc_frequency": 0.846875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M180",
+        "mcmc_frequency": 0.876875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M431",
+        "mcmc_frequency": 0.349375
+      },
+      {
+        "source": "SR:DLPFC:M208",
+        "target": "tangsqrt_est_8reg",
+        "mcmc_frequency": 0.069375
+      },
+      {
+        "source": "SR:DLPFC:M208",
+        "target": "Cell:PCG:end",
+        "mcmc_frequency": 0.0240625
+      },
+      {
+        "source": "SR:DLPFC:M208",
+        "target": "Cell:PCG:neu",
+        "mcmc_frequency": 0.17625
+      },
+      {
+        "source": "SR:DLPFC:M180",
+        "target": "SR:DLPFC:M245",
+        "mcmc_frequency": 0.939375
+      },
+      {
+        "source": "SR:DLPFC:M180",
+        "target": "SR:DLPFC:M217",
+        "mcmc_frequency": 0.654375
+      },
+      {
+        "source": "SR:DLPFC:M180",
+        "target": "SR:DLPFC:M441",
+        "mcmc_frequency": 0.653125
+      },
+      {
+        "source": "SR:DLPFC:M180",
+        "target": "SR:DLPFC:M404",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M20",
+        "target": "Cell:DLPFC:opc",
+        "mcmc_frequency": 0.6240625
+      },
+      {
+        "source": "SR:DLPFC:M20",
+        "target": "Cell:PCG:oli",
+        "mcmc_frequency": 0.0378125
+      },
+      {
+        "source": "SR:DLPFC:M20",
+        "target": "SR:DLPFC:M21",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M37",
+        "target": "lewydx_st4",
+        "mcmc_frequency": 0.531875
+      },
+      {
+        "source": "SR:DLPFC:M37",
+        "target": "Cell:PCG:oli",
+        "mcmc_frequency": 0.01375
+      },
+      {
+        "source": "SR:DLPFC:M37",
+        "target": "SR:DLPFC:M242",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M37",
+        "target": "SR:DLPFC:M20",
+        "mcmc_frequency": 0.4303125
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "Cell:AC:neu",
+        "mcmc_frequency": 0.2059375
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "SR:DLPFC:M177",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "SR:DLPFC:M172",
+        "mcmc_frequency": 0.025
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "SR:DLPFC:M5",
+        "mcmc_frequency": 0.1034375
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "SR:DLPFC:M465",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "SR:DLPFC:M21",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "SR:DLPFC:M222",
+        "mcmc_frequency": 0.0278125
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "SR:DLPFC:M335",
+        "mcmc_frequency": 0.9253125
+      },
+      {
+        "source": "SR:DLPFC:M12",
+        "target": "SR:DLPFC:M438",
+        "mcmc_frequency": 0.681875
+      },
+      {
+        "source": "SR:DLPFC:M438",
+        "target": "SR:DLPFC:M298",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M438",
+        "target": "SR:DLPFC:M404",
+        "mcmc_frequency": 0.2771875
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "Cell:DLPFC:oli",
+        "mcmc_frequency": 0.0390625
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M277",
+        "mcmc_frequency": 0.6078125
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M351",
+        "mcmc_frequency": 0.6240625
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M438",
+        "mcmc_frequency": 0.50625
+      },
+      {
+        "source": "SR:DLPFC:M24",
+        "target": "Cell:PCG:neu",
+        "mcmc_frequency": 0.004375
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "Cell:DLPFC:ast",
+        "mcmc_frequency": 0.353125
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "Cell:DLPFC:mic",
+        "mcmc_frequency": 0.02875
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "Cell:DLPFC:neu",
+        "mcmc_frequency": 0.353125
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M252",
+        "mcmc_frequency": 0.0021875
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M429",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M277",
+        "mcmc_frequency": 0.353125
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M5",
+        "mcmc_frequency": 0.4278125
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M368",
+        "mcmc_frequency": 0.353125
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M243",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M4",
+        "mcmc_frequency": 0.00625
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M351",
+        "mcmc_frequency": 0.0534375
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M153",
+        "mcmc_frequency": 0.05375
+      },
+      {
+        "source": "SR:DLPFC:M431",
+        "target": "SR:DLPFC:M398",
+        "mcmc_frequency": 0.229375
+      },
+      {
+        "source": "SR:DLPFC:M404",
+        "target": "SR:DLPFC:M208",
+        "mcmc_frequency": 0.3821875
+      },
+      {
+        "source": "SR:DLPFC:M333",
+        "target": "Cell:DLPFC:end",
+        "mcmc_frequency": 0.1015625
+      },
+      {
+        "source": "SR:DLPFC:M333",
+        "target": "SR:DLPFC:M258",
+        "mcmc_frequency": 0.67125
+      },
+      {
+        "source": "SR:DLPFC:M333",
+        "target": "SR:DLPFC:M335",
+        "mcmc_frequency": 0.7290625
+      },
+      {
+        "source": "SR:DLPFC:M333",
+        "target": "SR:DLPFC:M24",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M398",
+        "target": "SR:DLPFC:M24",
+        "mcmc_frequency": 0.5178125
+      }
+    ]
+  },
+  {
+    "outcome": "slope_ref",
+    "n": 272,
+    "k": 40,
+    "cap": 4,
+    "arm": "all__raw_pc1",
+    "parents": [
+      "Demo:study",
+      "tangsqrt_est_8reg",
+      "hip_scl_yn_mid",
+      "SR:DLPFC:M258"
+    ],
+    "evaluated": 1091059,
+    "diagnostics": {
+      "model_id": "dlpfc__slope_ref__all__raw_pc1__k040__p4",
+      "upstream_nodes": 72,
+      "best_upstream_arcs": 247,
+      "best_upstream_log_score": 11554.379874508042,
+      "score_split_rhat": 1.9854507114621112,
+      "max_edge_frequency_gap": 1.0,
+      "min_cold_acceptance": 0.02546524064171123,
+      "min_temperature_swap": 0.0026363636363636363,
+      "draws_per_chain": 1600,
+      "diagnostic_pass": false
+    },
+    "matched": [
+      {
+        "CT_node": "CT:M1313",
+        "node": "SR:DLPFC:M177",
+        "screen_rank": 2,
+        "position": "Upstream ancestor",
+        "path_to_outcome": "SR:DLPFC:M177 \u2192 tangsqrt_est_8reg \u2192 slope_ref",
+        "bic_weight": 0.25464500003770263
+      },
+      {
+        "CT_node": "CT:M660",
+        "node": "SR:DLPFC:M368",
+        "screen_rank": 4,
+        "position": "Upstream ancestor",
+        "path_to_outcome": "SR:DLPFC:M368 \u2192 SR:DLPFC:M465 \u2192 Cell:DLPFC:mic \u2192 tangsqrt_est_8reg \u2192 slope_ref",
+        "bic_weight": 0.011243304374543699
+      },
+      {
+        "CT_node": "CT:M661",
+        "node": "SR:DLPFC:M253",
+        "screen_rank": 73,
+        "position": "Outside roster",
+        "path_to_outcome": "",
+        "bic_weight": null
+      },
+      {
+        "CT_node": "CT:M1313",
+        "node": "SR:DLPFC:M175",
+        "screen_rank": 71,
+        "position": "Outside roster",
+        "path_to_outcome": "",
+        "bic_weight": null
+      },
+      {
+        "CT_node": "CT:M1313",
+        "node": "SR:DLPFC:M174",
+        "screen_rank": 70,
+        "position": "Outside roster",
+        "path_to_outcome": "",
+        "bic_weight": null
+      }
+    ],
+    "direct": [
+      {
+        "node": "Demo:age",
+        "bic_weight": 0.21684373900779266,
+        "map_arc": false
+      },
+      {
+        "node": "Demo:sex",
+        "bic_weight": 0.004341511474074148,
+        "map_arc": false
+      },
+      {
+        "node": "Demo:education",
+        "bic_weight": 0.025815767497527366,
+        "map_arc": false
+      },
+      {
+        "node": "Demo:study",
+        "bic_weight": 0.1365160495367257,
+        "map_arc": true
+      },
+      {
+        "node": "amylsqrt_est_8reg",
+        "bic_weight": 0.1503199631635941,
+        "map_arc": false
+      },
+      {
+        "node": "tangsqrt_est_8reg",
+        "bic_weight": 0.9961872506754188,
+        "map_arc": true
+      },
+      {
+        "node": "ci_num2_gct",
+        "bic_weight": 0.05311416588319423,
+        "map_arc": false
+      },
+      {
+        "node": "ci_num2_mct",
+        "bic_weight": 0.004338988765847849,
+        "map_arc": false
+      },
+      {
+        "node": "lewydx_st4",
+        "bic_weight": 0.03193263217018052,
+        "map_arc": false
+      },
+      {
+        "node": "tdp_st4",
+        "bic_weight": 0.02109951907992826,
+        "map_arc": false
+      },
+      {
+        "node": "hip_scl_yn_mid",
+        "bic_weight": 0.977853966540499,
+        "map_arc": true
+      },
+      {
+        "node": "caa_4gp",
+        "bic_weight": 0.004938933221191966,
+        "map_arc": false
+      },
+      {
+        "node": "cvda_4gp2",
+        "bic_weight": 0.00895175897266403,
+        "map_arc": false
+      },
+      {
+        "node": "arteriol_scler",
+        "bic_weight": 0.0071471376049911635,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:ast",
+        "bic_weight": 0.008841267504836853,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:end",
+        "bic_weight": 0.00460882543081402,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:mic",
+        "bic_weight": 0.007276201303014074,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:neu",
+        "bic_weight": 0.007951900991430599,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:oli",
+        "bic_weight": 0.009478500508089238,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:AC:opc",
+        "bic_weight": 0.007854497663090425,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:ast",
+        "bic_weight": 0.008653890224510517,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:end",
+        "bic_weight": 0.006978352711244676,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:mic",
+        "bic_weight": 0.006637252848135847,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:neu",
+        "bic_weight": 0.011504514579184697,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:oli",
+        "bic_weight": 0.0055226369827428515,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:DLPFC:opc",
+        "bic_weight": 0.014743294296140306,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:ast",
+        "bic_weight": 0.013267774667138259,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:end",
+        "bic_weight": 0.013165416775540322,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:mic",
+        "bic_weight": 0.00514361901333886,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:neu",
+        "bic_weight": 0.004823920090827448,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:oli",
+        "bic_weight": 0.004417380684449861,
+        "map_arc": false
+      },
+      {
+        "node": "Cell:PCG:opc",
+        "bic_weight": 0.004881966200767641,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M258",
+        "bic_weight": 0.5221469362135104,
+        "map_arc": true
+      },
+      {
+        "node": "SR:DLPFC:M177",
+        "bic_weight": 0.25464500003770263,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M465",
+        "bic_weight": 0.03841615858701651,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M368",
+        "bic_weight": 0.011243304374543699,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M32",
+        "bic_weight": 0.018635323498707754,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M172",
+        "bic_weight": 0.008922590013483984,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M16",
+        "bic_weight": 0.012948580587607363,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M277",
+        "bic_weight": 0.011478470135896552,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M252",
+        "bic_weight": 0.014535062083097275,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M15",
+        "bic_weight": 0.014516403954268118,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M244",
+        "bic_weight": 0.009321725925589509,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M374",
+        "bic_weight": 0.008948201280168235,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M222",
+        "bic_weight": 0.008210570919930667,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M229",
+        "bic_weight": 0.00885458593726726,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M61",
+        "bic_weight": 0.008783139042586041,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M245",
+        "bic_weight": 0.008732400421406066,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M394",
+        "bic_weight": 0.008522477234359614,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M21",
+        "bic_weight": 0.016917943872697003,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M243",
+        "bic_weight": 0.0073043186768259145,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M208",
+        "bic_weight": 0.00913282955435946,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M298",
+        "bic_weight": 0.006108990552057929,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M405",
+        "bic_weight": 0.007606315021859403,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M333",
+        "bic_weight": 0.005982026324826904,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M343",
+        "bic_weight": 0.006151221180322881,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M429",
+        "bic_weight": 0.010784833828606394,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M217",
+        "bic_weight": 0.006108546238827771,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M441",
+        "bic_weight": 0.006611454753678834,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M415",
+        "bic_weight": 0.007318585611106133,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M351",
+        "bic_weight": 0.005308255376011978,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M205",
+        "bic_weight": 0.008976012341001132,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M148",
+        "bic_weight": 0.006579907045528148,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M438",
+        "bic_weight": 0.005686628848342199,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M37",
+        "bic_weight": 0.005290161220152341,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M4",
+        "bic_weight": 0.008080192179371072,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M448",
+        "bic_weight": 0.0052177012056161,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M11",
+        "bic_weight": 0.0059605879384027,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M335",
+        "bic_weight": 0.007678911803667495,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M404",
+        "bic_weight": 0.006720540488520187,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M168",
+        "bic_weight": 0.013056689347818434,
+        "map_arc": false
+      },
+      {
+        "node": "SR:DLPFC:M20",
+        "bic_weight": 0.005467330783006066,
+        "map_arc": false
+      }
+    ],
+    "upstream_map_edges": [
+      {
+        "source": "Demo:age",
+        "target": "tdp_st4",
+        "mcmc_frequency": 0.0659375
+      },
+      {
+        "source": "Demo:age",
+        "target": "arteriol_scler",
+        "mcmc_frequency": 0.734375
+      },
+      {
+        "source": "Demo:age",
+        "target": "Cell:AC:ast",
+        "mcmc_frequency": 0.9396875
+      },
+      {
+        "source": "Demo:education",
+        "target": "lewydx_st4",
+        "mcmc_frequency": 0.644375
+      },
+      {
+        "source": "Demo:study",
+        "target": "amylsqrt_est_8reg",
+        "mcmc_frequency": 0.298125
+      },
+      {
+        "source": "amylsqrt_est_8reg",
+        "target": "caa_4gp",
+        "mcmc_frequency": 0.8928125
+      },
+      {
+        "source": "tangsqrt_est_8reg",
+        "target": "amylsqrt_est_8reg",
+        "mcmc_frequency": 0.840625
+      },
+      {
+        "source": "tangsqrt_est_8reg",
+        "target": "ci_num2_mct",
+        "mcmc_frequency": 0.0178125
+      },
+      {
+        "source": "tangsqrt_est_8reg",
+        "target": "tdp_st4",
+        "mcmc_frequency": 0.9209375
+      },
+      {
+        "source": "ci_num2_gct",
+        "target": "ci_num2_mct",
+        "mcmc_frequency": 0.6634375
+      },
+      {
+        "source": "lewydx_st4",
+        "target": "Cell:DLPFC:neu",
+        "mcmc_frequency": 0.001875
+      },
+      {
+        "source": "tdp_st4",
+        "target": "hip_scl_yn_mid",
+        "mcmc_frequency": 0.4265625
+      },
+      {
+        "source": "tdp_st4",
+        "target": "arteriol_scler",
+        "mcmc_frequency": 0.0215625
+      },
+      {
+        "source": "hip_scl_yn_mid",
+        "target": "caa_4gp",
+        "mcmc_frequency": 0.03
+      },
+      {
+        "source": "cvda_4gp2",
+        "target": "caa_4gp",
+        "mcmc_frequency": 0.028125
+      },
+      {
+        "source": "arteriol_scler",
+        "target": "ci_num2_gct",
+        "mcmc_frequency": 0.794375
+      },
+      {
+        "source": "arteriol_scler",
+        "target": "ci_num2_mct",
+        "mcmc_frequency": 0.2140625
+      },
+      {
+        "source": "arteriol_scler",
+        "target": "cvda_4gp2",
+        "mcmc_frequency": 0.59875
+      },
+      {
+        "source": "Cell:AC:ast",
+        "target": "ci_num2_gct",
+        "mcmc_frequency": 0.4134375
+      },
+      {
+        "source": "Cell:AC:ast",
+        "target": "Cell:AC:oli",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:AC:mic",
+        "target": "Cell:AC:opc",
+        "mcmc_frequency": 0.2828125
+      },
+      {
+        "source": "Cell:AC:neu",
+        "target": "Cell:AC:ast",
+        "mcmc_frequency": 0.999375
+      },
+      {
+        "source": "Cell:AC:neu",
+        "target": "Cell:AC:end",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:AC:neu",
+        "target": "Cell:AC:mic",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:AC:neu",
+        "target": "Cell:AC:oli",
+        "mcmc_frequency": 0.70375
+      },
+      {
+        "source": "Cell:AC:oli",
+        "target": "hip_scl_yn_mid",
+        "mcmc_frequency": 0.0478125
+      },
+      {
+        "source": "Cell:AC:opc",
+        "target": "Cell:AC:end",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "Cell:AC:opc",
+        "target": "Cell:AC:oli",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "Cell:DLPFC:ast",
+        "target": "Cell:PCG:ast",
+        "mcmc_frequency": 0.888125
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "Cell:AC:end",
+        "mcmc_frequency": 0.990625
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "Cell:PCG:end",
+        "mcmc_frequency": 0.9996875
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "SR:DLPFC:M245",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "SR:DLPFC:M208",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:DLPFC:end",
+        "target": "SR:DLPFC:M404",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "tangsqrt_est_8reg",
+        "mcmc_frequency": 0.068125
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "Cell:AC:mic",
+        "mcmc_frequency": 0.245
+      },
+      {
+        "source": "Cell:DLPFC:mic",
+        "target": "Cell:PCG:mic",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "Cell:PCG:ast",
+        "mcmc_frequency": 0.7246875
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "Cell:PCG:neu",
+        "mcmc_frequency": 0.77875
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "Cell:PCG:opc",
+        "mcmc_frequency": 0.288125
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M258",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M16",
+        "mcmc_frequency": 0.29
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M343",
+        "mcmc_frequency": 0.1771875
+      },
+      {
+        "source": "Cell:DLPFC:neu",
+        "target": "SR:DLPFC:M448",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "Cell:DLPFC:oli",
+        "target": "Cell:AC:oli",
+        "mcmc_frequency": 0.274375
+      },
+      {
+        "source": "Cell:DLPFC:oli",
+        "target": "Cell:DLPFC:opc",
+        "mcmc_frequency": 0.999375
+      },
+      {
+        "source": "Cell:DLPFC:oli",
+        "target": "Cell:PCG:mic",
+        "mcmc_frequency": 0.5009375
+      },
+      {
+        "source": "Cell:DLPFC:oli",
+        "target": "Cell:PCG:oli",
+        "mcmc_frequency": 0.953125
+      },
+      {
+        "source": "Cell:DLPFC:opc",
+        "target": "Cell:AC:end",
+        "mcmc_frequency": 0.2275
+      },
+      {
+        "source": "Cell:DLPFC:opc",
+        "target": "Cell:AC:neu",
+        "mcmc_frequency": 0.200625
+      },
+      {
+        "source": "Cell:DLPFC:opc",
+        "target": "Cell:DLPFC:end",
+        "mcmc_frequency": 0.32
+      },
+      {
+        "source": "Cell:DLPFC:opc",
+        "target": "Cell:PCG:mic",
+        "mcmc_frequency": 0.675625
+      },
+      {
+        "source": "Cell:DLPFC:opc",
+        "target": "Cell:PCG:opc",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:PCG:ast",
+        "target": "Cell:AC:neu",
+        "mcmc_frequency": 0.46
+      },
+      {
+        "source": "Cell:PCG:ast",
+        "target": "Cell:PCG:opc",
+        "mcmc_frequency": 0.9809375
+      },
+      {
+        "source": "Cell:PCG:mic",
+        "target": "Cell:AC:mic",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:PCG:neu",
+        "target": "Cell:AC:neu",
+        "mcmc_frequency": 0.7659375
+      },
+      {
+        "source": "Cell:PCG:neu",
+        "target": "Cell:PCG:ast",
+        "mcmc_frequency": 0.663125
+      },
+      {
+        "source": "Cell:PCG:neu",
+        "target": "Cell:PCG:end",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:PCG:neu",
+        "target": "Cell:PCG:opc",
+        "mcmc_frequency": 0.2803125
+      },
+      {
+        "source": "Cell:PCG:opc",
+        "target": "Cell:AC:opc",
+        "mcmc_frequency": 0.2571875
+      },
+      {
+        "source": "Cell:PCG:opc",
+        "target": "Cell:PCG:end",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:PCG:opc",
+        "target": "Cell:PCG:mic",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "Cell:PCG:opc",
+        "target": "Cell:PCG:oli",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "Cell:DLPFC:end",
+        "mcmc_frequency": 0.33375
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "SR:DLPFC:M252",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "SR:DLPFC:M374",
+        "mcmc_frequency": 0.7878125
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "SR:DLPFC:M222",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "SR:DLPFC:M245",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "SR:DLPFC:M243",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "SR:DLPFC:M333",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M258",
+        "target": "SR:DLPFC:M4",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "tangsqrt_est_8reg",
+        "mcmc_frequency": 0.0225
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "Cell:DLPFC:end",
+        "mcmc_frequency": 0.8246875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "SR:DLPFC:M258",
+        "mcmc_frequency": 0.790625
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "SR:DLPFC:M465",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "SR:DLPFC:M368",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "SR:DLPFC:M32",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "SR:DLPFC:M15",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M177",
+        "target": "SR:DLPFC:M335",
+        "mcmc_frequency": 0.361875
+      },
+      {
+        "source": "SR:DLPFC:M465",
+        "target": "Cell:DLPFC:mic",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M465",
+        "target": "SR:DLPFC:M32",
+        "mcmc_frequency": 0.6175
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "SR:DLPFC:M465",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "SR:DLPFC:M208",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M368",
+        "target": "SR:DLPFC:M351",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M32",
+        "target": "amylsqrt_est_8reg",
+        "mcmc_frequency": 0.0175
+      },
+      {
+        "source": "SR:DLPFC:M32",
+        "target": "SR:DLPFC:M15",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M172",
+        "target": "SR:DLPFC:M16",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M16",
+        "target": "SR:DLPFC:M37",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M277",
+        "target": "Cell:AC:opc",
+        "mcmc_frequency": 0.0484375
+      },
+      {
+        "source": "SR:DLPFC:M277",
+        "target": "Cell:DLPFC:ast",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M277",
+        "target": "SR:DLPFC:M172",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "Cell:AC:ast",
+        "mcmc_frequency": 0.199375
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "Cell:DLPFC:opc",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M172",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M277",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M222",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M429",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M252",
+        "target": "SR:DLPFC:M438",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M244",
+        "target": "SR:DLPFC:M16",
+        "mcmc_frequency": 0.3040625
+      },
+      {
+        "source": "SR:DLPFC:M244",
+        "target": "SR:DLPFC:M298",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M244",
+        "target": "SR:DLPFC:M351",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M244",
+        "target": "SR:DLPFC:M11",
+        "mcmc_frequency": 0.545
+      },
+      {
+        "source": "SR:DLPFC:M244",
+        "target": "SR:DLPFC:M168",
+        "mcmc_frequency": 0.476875
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "Cell:AC:ast",
+        "mcmc_frequency": 0.4196875
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "Cell:DLPFC:oli",
+        "mcmc_frequency": 0.956875
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "Cell:DLPFC:opc",
+        "mcmc_frequency": 0.2321875
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M368",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M429",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M438",
+        "mcmc_frequency": 0.095625
+      },
+      {
+        "source": "SR:DLPFC:M374",
+        "target": "SR:DLPFC:M4",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "Cell:PCG:neu",
+        "mcmc_frequency": 0.451875
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "SR:DLPFC:M298",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M222",
+        "target": "SR:DLPFC:M217",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "Cell:DLPFC:oli",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M258",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M172",
+        "mcmc_frequency": 0.1671875
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M252",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M244",
+        "mcmc_frequency": 0.239375
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M61",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M245",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M394",
+        "mcmc_frequency": 0.1784375
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M405",
+        "mcmc_frequency": 0.9703125
+      },
+      {
+        "source": "SR:DLPFC:M229",
+        "target": "SR:DLPFC:M441",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M148",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M438",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M37",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M448",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M335",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M61",
+        "target": "SR:DLPFC:M20",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M245",
+        "target": "Cell:DLPFC:mic",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M245",
+        "target": "SR:DLPFC:M277",
+        "mcmc_frequency": 0.26875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "amylsqrt_est_8reg",
+        "mcmc_frequency": 0.6025
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M258",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M177",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M244",
+        "mcmc_frequency": 0.336875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M374",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M61",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M405",
+        "mcmc_frequency": 0.27125
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M343",
+        "mcmc_frequency": 0.41625
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M148",
+        "mcmc_frequency": 0.0640625
+      },
+      {
+        "source": "SR:DLPFC:M394",
+        "target": "SR:DLPFC:M168",
+        "mcmc_frequency": 0.189375
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M177",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M229",
+        "mcmc_frequency": 0.14875
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M333",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M217",
+        "mcmc_frequency": 0.2090625
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M441",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M448",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M21",
+        "target": "SR:DLPFC:M20",
+        "mcmc_frequency": 0.495
+      },
+      {
+        "source": "SR:DLPFC:M243",
+        "target": "Cell:AC:neu",
+        "mcmc_frequency": 0.134375
+      },
+      {
+        "source": "SR:DLPFC:M243",
+        "target": "SR:DLPFC:M465",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M243",
+        "target": "SR:DLPFC:M172",
+        "mcmc_frequency": 0.17125
+      },
+      {
+        "source": "SR:DLPFC:M208",
+        "target": "Cell:PCG:neu",
+        "mcmc_frequency": 0.403125
+      },
+      {
+        "source": "SR:DLPFC:M298",
+        "target": "Cell:AC:mic",
+        "mcmc_frequency": 0.0296875
+      },
+      {
+        "source": "SR:DLPFC:M298",
+        "target": "SR:DLPFC:M374",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M298",
+        "target": "SR:DLPFC:M208",
+        "mcmc_frequency": 0.9875
+      },
+      {
+        "source": "SR:DLPFC:M298",
+        "target": "SR:DLPFC:M4",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M298",
+        "target": "SR:DLPFC:M11",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "Cell:DLPFC:ast",
+        "mcmc_frequency": 0.7771875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "Cell:DLPFC:mic",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M277",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M15",
+        "mcmc_frequency": 0.781875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M222",
+        "mcmc_frequency": 0.7665625
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M429",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M217",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M441",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M351",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M205",
+        "mcmc_frequency": 0.0796875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M148",
+        "mcmc_frequency": 0.2821875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M404",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M405",
+        "target": "SR:DLPFC:M168",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M333",
+        "target": "tangsqrt_est_8reg",
+        "mcmc_frequency": 0.266875
+      },
+      {
+        "source": "SR:DLPFC:M333",
+        "target": "SR:DLPFC:M343",
+        "mcmc_frequency": 0.740625
+      },
+      {
+        "source": "SR:DLPFC:M333",
+        "target": "SR:DLPFC:M217",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M333",
+        "target": "SR:DLPFC:M335",
+        "mcmc_frequency": 0.741875
+      },
+      {
+        "source": "SR:DLPFC:M343",
+        "target": "tdp_st4",
+        "mcmc_frequency": 0.04875
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "hip_scl_yn_mid",
+        "mcmc_frequency": 0.045625
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "Cell:DLPFC:ast",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "SR:DLPFC:M368",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "SR:DLPFC:M333",
+        "mcmc_frequency": 0.593125
+      },
+      {
+        "source": "SR:DLPFC:M429",
+        "target": "SR:DLPFC:M205",
+        "mcmc_frequency": 0.6053125
+      },
+      {
+        "source": "SR:DLPFC:M217",
+        "target": "cvda_4gp2",
+        "mcmc_frequency": 0.1471875
+      },
+      {
+        "source": "SR:DLPFC:M217",
+        "target": "Cell:DLPFC:end",
+        "mcmc_frequency": 0.255625
+      },
+      {
+        "source": "SR:DLPFC:M217",
+        "target": "Cell:DLPFC:mic",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M217",
+        "target": "SR:DLPFC:M404",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "Cell:DLPFC:neu",
+        "mcmc_frequency": 0.21
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "Cell:DLPFC:oli",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M177",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M277",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M244",
+        "mcmc_frequency": 0.303125
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M61",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M298",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M429",
+        "mcmc_frequency": 0.2978125
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M205",
+        "mcmc_frequency": 0.3025
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M148",
+        "mcmc_frequency": 0.283125
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M438",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M448",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M441",
+        "target": "SR:DLPFC:M20",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "arteriol_scler",
+        "mcmc_frequency": 0.0578125
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "Cell:DLPFC:opc",
+        "mcmc_frequency": 0.153125
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M177",
+        "mcmc_frequency": 0.776875
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M252",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M244",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M61",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M21",
+        "mcmc_frequency": 0.816875
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M243",
+        "mcmc_frequency": 0.8053125
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M405",
+        "mcmc_frequency": 0.3
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M205",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M415",
+        "target": "SR:DLPFC:M4",
+        "mcmc_frequency": 0.473125
+      },
+      {
+        "source": "SR:DLPFC:M351",
+        "target": "SR:DLPFC:M32",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M351",
+        "target": "SR:DLPFC:M245",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M205",
+        "target": "cvda_4gp2",
+        "mcmc_frequency": 0.029375
+      },
+      {
+        "source": "SR:DLPFC:M205",
+        "target": "arteriol_scler",
+        "mcmc_frequency": 0.035
+      },
+      {
+        "source": "SR:DLPFC:M205",
+        "target": "Cell:DLPFC:oli",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M205",
+        "target": "SR:DLPFC:M32",
+        "mcmc_frequency": 0.2775
+      },
+      {
+        "source": "SR:DLPFC:M205",
+        "target": "SR:DLPFC:M243",
+        "mcmc_frequency": 0.295
+      },
+      {
+        "source": "SR:DLPFC:M205",
+        "target": "SR:DLPFC:M351",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M205",
+        "target": "SR:DLPFC:M11",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M148",
+        "target": "lewydx_st4",
+        "mcmc_frequency": 0.3034375
+      },
+      {
+        "source": "SR:DLPFC:M148",
+        "target": "Cell:AC:opc",
+        "mcmc_frequency": 0.0078125
+      },
+      {
+        "source": "SR:DLPFC:M148",
+        "target": "Cell:DLPFC:ast",
+        "mcmc_frequency": 0.1715625
+      },
+      {
+        "source": "SR:DLPFC:M148",
+        "target": "Cell:DLPFC:neu",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M148",
+        "target": "Cell:PCG:oli",
+        "mcmc_frequency": 0.016875
+      },
+      {
+        "source": "SR:DLPFC:M148",
+        "target": "SR:DLPFC:M465",
+        "mcmc_frequency": 0.9903125
+      },
+      {
+        "source": "SR:DLPFC:M148",
+        "target": "SR:DLPFC:M11",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M148",
+        "target": "SR:DLPFC:M20",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M438",
+        "target": "SR:DLPFC:M404",
+        "mcmc_frequency": 0.734375
+      },
+      {
+        "source": "SR:DLPFC:M4",
+        "target": "SR:DLPFC:M37",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M448",
+        "target": "SR:DLPFC:M252",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M448",
+        "target": "SR:DLPFC:M374",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M448",
+        "target": "SR:DLPFC:M222",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M448",
+        "target": "SR:DLPFC:M333",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M11",
+        "target": "Cell:PCG:ast",
+        "mcmc_frequency": 0.27625
+      },
+      {
+        "source": "SR:DLPFC:M11",
+        "target": "SR:DLPFC:M16",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M11",
+        "target": "SR:DLPFC:M15",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M335",
+        "target": "SR:DLPFC:M343",
+        "mcmc_frequency": 0.7921875
+      },
+      {
+        "source": "SR:DLPFC:M404",
+        "target": "SR:DLPFC:M208",
+        "mcmc_frequency": 1.0
+      },
+      {
+        "source": "SR:DLPFC:M404",
+        "target": "SR:DLPFC:M335",
+        "mcmc_frequency": 0.28875
+      },
+      {
+        "source": "SR:DLPFC:M168",
+        "target": "Cell:DLPFC:neu",
+        "mcmc_frequency": 0.5
+      },
+      {
+        "source": "SR:DLPFC:M168",
+        "target": "Cell:PCG:end",
+        "mcmc_frequency": 0.0203125
+      },
+      {
+        "source": "SR:DLPFC:M168",
+        "target": "Cell:PCG:oli",
+        "mcmc_frequency": 0.1359375
+      },
+      {
+        "source": "SR:DLPFC:M168",
+        "target": "SR:DLPFC:M368",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M168",
+        "target": "SR:DLPFC:M298",
+        "mcmc_frequency": 0.375625
+      },
+      {
+        "source": "SR:DLPFC:M20",
+        "target": "hip_scl_yn_mid",
+        "mcmc_frequency": 0.0196875
+      },
+      {
+        "source": "SR:DLPFC:M20",
+        "target": "SR:DLPFC:M243",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M20",
+        "target": "SR:DLPFC:M37",
+        "mcmc_frequency": 0.78875
+      },
+      {
+        "source": "SR:DLPFC:M20",
+        "target": "SR:DLPFC:M168",
+        "mcmc_frequency": 0.288125
+      }
+    ]
+  }
+]

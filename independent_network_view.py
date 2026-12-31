@@ -1,4 +1,5 @@
 """Explorer results for independently discovered regional eigengenes."""
+import json
 from pathlib import Path
 import pandas as pd
 import streamlit as st
@@ -13,6 +14,21 @@ def run_view(directory: Path, manifest: dict):
     view = st.sidebar.radio('Analysis', ['Phenotype associations', 'Networks'],
                             index=int(st.query_params.get('view', default_view) == 'Networks'),
                             key=slug+'_analysis')
+    if view == 'Networks' and n_models and not manifest['complete']:
+        records = json.loads((directory/manifest['opening_models']).read_text())
+        selected = st.selectbox('Network outcome', list(OUTCOMES),index=int(st.query_params.get('outcome')=='cogn_global'),key=slug+'_opening_outcome')
+        model = next(r for r in records if r['outcome'] == OUTCOMES[selected])
+        st.title(manifest['label'])
+        st.caption('Top 40 modules, parent cap 4, all node families, 272 matched discovery donors. These first fits use exact cognitive BIC weights and two upstream graph chains.')
+        st.subheader('Direct parents in the best network')
+        graph = 'digraph { rankdir=LR; ' + ' '.join(json.dumps(p)+' -> '+json.dumps(model['outcome'])+';' for p in model['parents']) + ' }'
+        st.graphviz_chart(graph)
+        st.subheader('Matched module positions')
+        st.dataframe(pd.DataFrame(model['matched']), hide_index=True)
+        diag = model['diagnostics']
+        st.caption(f"Upstream mixing check {'passed' if diag['diagnostic_pass'] else 'failed'}. Split R-hat {diag['score_split_rhat']:.3f}. Maximum between-chain edge-frequency difference {diag['max_edge_frequency_gap']:.1%}. Paths describe the best sampled graph.")
+        st.download_button('Download the two opening networks and diagnostics', (directory/manifest['opening_models']).read_bytes(), file_name='opening_models.json')
+        return
     if view == 'Networks' and n_models:
         from additional_network_view import run_additional_view
         with st.expander('Matched modules in the fitted networks'):
