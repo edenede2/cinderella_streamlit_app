@@ -1,0 +1,51 @@
+"""Explorer results for independently discovered regional eigengenes."""
+from pathlib import Path
+import pandas as pd
+import streamlit as st
+
+OUTCOMES = {'Unadjusted cognitive slope': 'slope_ref', 'Global cognitive score': 'cogn_global'}
+
+
+def run_view(directory: Path, manifest: dict):
+    slug = manifest['slug']
+    n_models = manifest['n_models']
+    default_view = 'Networks' if n_models else 'Phenotype associations'
+    view = st.sidebar.radio('Analysis', ['Phenotype associations', 'Networks'],
+                            index=int(st.query_params.get('view', default_view) == 'Networks'),
+                            key=slug+'_analysis')
+    if view == 'Networks' and n_models:
+        from additional_network_view import run_additional_view
+        with st.expander('Matched modules in the fitted networks'):
+            st.caption('Rows show eligibility, direct cognitive edges and upstream paths in the best sampled graph. Chain diagnostics are reported for each model.')
+            tracked = pd.read_table(directory/'matched_network_positions.tsv.gz')
+            outcome = st.selectbox('Network outcome', list(OUTCOMES), key=slug+'_tracked_target')
+            arm = st.selectbox('Input variant', tracked.arm.unique(), key=slug+'_tracked_arm')
+            k = st.selectbox('Top modules', sorted(tracked.k.unique()), index=1, key=slug+'_tracked_k')
+            cap = st.selectbox('Parent cap', sorted(tracked.cap.unique()), index=2, key=slug+'_tracked_cap')
+            pick = tracked[(tracked.outcome == OUTCOMES[outcome]) & (tracked.arm == arm) & (tracked.k == k) & (tracked.cap == cap)]
+            st.dataframe(pick[['CT_node','node','screen_rank','position','path_to_outcome','bic_weight','bootstrap_frequency','diagnostic_pass']],hide_index=True)
+            st.download_button('All tracked positions (compressed TSV)', (directory/'matched_network_positions.tsv.gz').read_bytes(),file_name='matched_network_positions.tsv.gz')
+        run_additional_view(directory, manifest)
+        return
+    st.title(manifest['label'])
+    if view == 'Networks':
+        st.info('Network fitting is in progress. Phenotype associations and candidate screening ranks are available.')
+        return
+    selected = st.selectbox('Phenotype', list(OUTCOMES), index=int(st.query_params.get('outcome')=='cogn_global'), key=slug+'_assoc_outcome')
+    outcome = OUTCOMES[selected]
+    data = pd.read_table(directory/'associations.tsv')
+    data = data[data.outcome == outcome].sort_values('spearman_rho_rank')
+    matched = pd.read_table(directory/'matched_module_associations.tsv')
+    matched = matched[matched.outcome == outcome]
+    n = int(data.n.iloc[0])
+    st.caption(f'{len(data)} fixed regional eigengenes. {n} of 464 three-region discovery donors have this outcome. '
+               'Marginal ranks use absolute Spearman correlation. BH q-values cover both outcomes within this folder. '
+               'Network screening uses 272 matched donors, adjusts for demographics, amyloid and tau, and defers redundant eigengenes.')
+    metrics = ['node','spearman_rho','spearman_rho_rank','spearman_p_BH_both_outcomes',
+               'pearson_r','BN_screen_rank','redundancy_deferred']
+    st.subheader('Matches to M1313, M661 and M660')
+    st.dataframe(matched[['CT_node','match_rank','Jaccard',*metrics]],hide_index=True)
+    st.subheader('All module associations')
+    st.dataframe(data[metrics],hide_index=True)
+    for file, text in [('matched_module_associations.tsv','Download matched modules'),('associations.tsv','Download all associations')]:
+        st.download_button(text,(directory/file).read_bytes(),file_name=file)

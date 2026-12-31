@@ -102,6 +102,18 @@
       "label": "M1313 protein networks · balanced RNA origins",
       "manifest": "datasets/m1313_protein_region_balanced/manifest.json",
       "kind": "m1313_protein_bn"
+    },
+    {
+      "label": "ROSMAP independent L4 modules · DLPFC",
+      "slug": "rosmap_independent_dlpfc_l4",
+      "manifest": "datasets/rosmap_independent_dlpfc_l4/manifest.json",
+      "kind": "independent_regional_bn"
+    },
+    {
+      "label": "ROSMAP independent L4 modules · AC + DLPFC + PCG",
+      "slug": "rosmap_independent_pooled_l4",
+      "manifest": "datasets/rosmap_independent_pooled_l4/manifest.json",
+      "kind": "independent_regional_bn"
     }
   ],
   "target_annotations": {
