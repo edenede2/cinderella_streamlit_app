@@ -1,14 +1,457 @@
 {
-  "label": "ROSMAP independent L4 modules \u00b7 AC + DLPFC + PCG",
   "slug": "rosmap_independent_pooled_l4",
-  "n_models": 2,
-  "complete": false,
+  "label": "ROSMAP independent L4 modules \u00b7 AC + DLPFC + PCG",
   "donor_n": 272,
   "discovery_n": 464,
-  "opening_models": "opening_models.json",
-  "raw_direct": "raw_matched_direct.tsv.gz",
-  "raw_direct_configurations": 540,
+  "n_models": 960,
+  "complete": true,
+  "viewer": "viewer.html",
+  "common": {
+    "files": [
+      "common.json.gz"
+    ],
+    "sha256": "a3abfd26550e9c9a56e87664e0ce71d83164c4e5b8d79bb4e2407be1013a84c8"
+  },
+  "expanded_variants": true,
   "unscreened": "unscreened.json.gz",
   "unscreened_models": 2,
-  "raw_bootstrap_draws": 1000
+  "raw_direct": "raw_matched_direct.tsv.gz",
+  "raw_direct_configurations": 540,
+  "opening_models": "opening_models.json",
+  "upstream_chains": 2,
+  "upstream_draws_per_chain": 1600,
+  "bootstrap_draws": 1000,
+  "targets": [
+    {
+      "id": "cogn_global",
+      "label": "Global cognitive score",
+      "n_models": 480,
+      "variants": [
+        {
+          "id": "all__raw_pc1",
+          "label": "All node families \u00b7 expanded pathology panel",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_00.00.gzpart",
+              "fit_0_00.01.gzpart",
+              "fit_0_00.02.gzpart",
+              "fit_0_00.03.gzpart"
+            ],
+            "sha256": "8b334157b326b09e78088719029bfc3c848d918e059ed2f8dd1d20c6bc65dffd"
+          }
+        },
+        {
+          "id": "omit-cell_signature__raw_pc1",
+          "label": "Omit cell signatures \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_01.00.gzpart",
+              "fit_0_01.01.gzpart",
+              "fit_0_01.02.gzpart"
+            ],
+            "sha256": "36aa39b7c3d96c25ed5f0e90340a9f2ad816ecc300e4ffca57d67015383771ed"
+          }
+        },
+        {
+          "id": "omit-cell_signature__residual_pc1",
+          "label": "Omit cell signatures \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_02.00.gzpart",
+              "fit_0_02.01.gzpart",
+              "fit_0_02.02.gzpart"
+            ],
+            "sha256": "30050f42dd795ce0ca009e025c6a0ea7811b44db735de7d0fcf0e5be9c60f857"
+          }
+        },
+        {
+          "id": "omit-pathology__raw_pc1",
+          "label": "Omit pathology \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_03.00.gzpart",
+              "fit_0_03.01.gzpart",
+              "fit_0_03.02.gzpart"
+            ],
+            "sha256": "b13b72de8faf72f4b5937e5ce11ff84be916a404fe7a17082dd1cae94f521949"
+          }
+        },
+        {
+          "id": "omit-pathology__residual_pc1",
+          "label": "Omit pathology \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_04.00.gzpart",
+              "fit_0_04.01.gzpart",
+              "fit_0_04.02.gzpart"
+            ],
+            "sha256": "27c9a3fc6b4342a11daef227a4703ffabe23b02dfbafb4d9001f755d8f23ac07"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__raw_pc1",
+          "label": "Omit pathology, cell signatures \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_05.00.gzpart",
+              "fit_0_05.01.gzpart"
+            ],
+            "sha256": "f9d5cd09bb92417da2bdf3dbd591165618e518fa587280b278d6386946b07099"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__residual_pc1",
+          "label": "Omit pathology, cell signatures \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_06.00.gzpart",
+              "fit_0_06.01.gzpart",
+              "fit_0_06.02.gzpart"
+            ],
+            "sha256": "5ee5373289122b07ad418a3cd54e6d98502c264e90d991300ec181a2badfafa2"
+          }
+        },
+        {
+          "id": "omit-demography__raw_pc1",
+          "label": "Omit demographics \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_07.00.gzpart",
+              "fit_0_07.01.gzpart",
+              "fit_0_07.02.gzpart",
+              "fit_0_07.03.gzpart"
+            ],
+            "sha256": "c7489aa1a64a4c6975d2e344921ca9766f84094c131abf1c4e7a330e195436d3"
+          }
+        },
+        {
+          "id": "omit-demography__residual_pc1",
+          "label": "Omit demographics \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_08.00.gzpart",
+              "fit_0_08.01.gzpart",
+              "fit_0_08.02.gzpart",
+              "fit_0_08.03.gzpart"
+            ],
+            "sha256": "0c3289349a4e1ff5736b7ded5211f4bf9f39373b57499c89e76fdfd36462d856"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__raw_pc1",
+          "label": "Omit demographics, cell signatures \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_09.00.gzpart",
+              "fit_0_09.01.gzpart",
+              "fit_0_09.02.gzpart"
+            ],
+            "sha256": "04726d3a32cfa5735c4a1bd27f51d2077e048b9b00ed988e5d9ab058df39b8c8"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__residual_pc1",
+          "label": "Omit demographics, cell signatures \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_10.00.gzpart",
+              "fit_0_10.01.gzpart",
+              "fit_0_10.02.gzpart"
+            ],
+            "sha256": "ae7a4cecfdc9143637ca35b30318a4e249a869e365632d000178e485539c1510"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__raw_pc1",
+          "label": "Omit demographics, pathology \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_11.00.gzpart",
+              "fit_0_11.01.gzpart",
+              "fit_0_11.02.gzpart"
+            ],
+            "sha256": "faf8de01434a4a5b5c68a26acabcfb4eaf2aaada4ec9de38997ca14bfebacdfc"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__residual_pc1",
+          "label": "Omit demographics, pathology \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_12.00.gzpart",
+              "fit_0_12.01.gzpart",
+              "fit_0_12.02.gzpart"
+            ],
+            "sha256": "ef452d1d0622f669fd8c1a9d01e6ff511c53f59c795988c83f86eb9b7ca26335"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__raw_pc1",
+          "label": "Omit demographics, pathology, cell signatures \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_13.00.gzpart",
+              "fit_0_13.01.gzpart"
+            ],
+            "sha256": "10687e6506ae53a21d11bb10beb95771664b5e0d4eba644bc8b72079eb10a34c"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__residual_pc1",
+          "label": "Omit demographics, pathology, cell signatures \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_14.00.gzpart",
+              "fit_0_14.01.gzpart"
+            ],
+            "sha256": "5c0d74c2e7b3f2238682716303167b9ff985efd75a9024abbda5da531eaa9052"
+          }
+        },
+        {
+          "id": "legacy-amyloid-tau__raw_pc1",
+          "label": "All node families \u00b7 amyloid and tau only",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_0_15.00.gzpart",
+              "fit_0_15.01.gzpart",
+              "fit_0_15.02.gzpart"
+            ],
+            "sha256": "785d10e468587b62e9c7d42eefb9f71eef8c3f86c8c6014cd9c930f811e51d0a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slope_ref",
+      "label": "Unadjusted cognitive slope",
+      "n_models": 480,
+      "variants": [
+        {
+          "id": "all__raw_pc1",
+          "label": "All node families \u00b7 expanded pathology panel",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_00.00.gzpart",
+              "fit_1_00.01.gzpart",
+              "fit_1_00.02.gzpart",
+              "fit_1_00.03.gzpart"
+            ],
+            "sha256": "99fcfb5d2cfb211afbd3b8d617ea2cd4d4cc6c63e4bf8dd1da5e400cce3470e4"
+          }
+        },
+        {
+          "id": "omit-cell_signature__raw_pc1",
+          "label": "Omit cell signatures \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_01.00.gzpart",
+              "fit_1_01.01.gzpart",
+              "fit_1_01.02.gzpart"
+            ],
+            "sha256": "a64e709684df2c14171220f098ea09f6ca4a144f29349e11c8aa766418fcf974"
+          }
+        },
+        {
+          "id": "omit-cell_signature__residual_pc1",
+          "label": "Omit cell signatures \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_02.00.gzpart",
+              "fit_1_02.01.gzpart",
+              "fit_1_02.02.gzpart"
+            ],
+            "sha256": "86e567137287359f218e3d05de5b305208a663b789c850d014855c727477777b"
+          }
+        },
+        {
+          "id": "omit-pathology__raw_pc1",
+          "label": "Omit pathology \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_03.00.gzpart",
+              "fit_1_03.01.gzpart",
+              "fit_1_03.02.gzpart"
+            ],
+            "sha256": "9529053798a904a34f9c8d14fc0ed05df5ab831dc96254a88493f87f7f8df6b8"
+          }
+        },
+        {
+          "id": "omit-pathology__residual_pc1",
+          "label": "Omit pathology \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_04.00.gzpart",
+              "fit_1_04.01.gzpart",
+              "fit_1_04.02.gzpart"
+            ],
+            "sha256": "b7b2027bb7273909446f1978e1d12e01ac9ba3d9a956ec4a7a01c523c26f06e9"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__raw_pc1",
+          "label": "Omit pathology, cell signatures \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_05.00.gzpart",
+              "fit_1_05.01.gzpart"
+            ],
+            "sha256": "39d73a3e7514d02cdf8af6f19ba1f74c61f9f410d4b0960da66e51c184892172"
+          }
+        },
+        {
+          "id": "omit-pathology+cell_signature__residual_pc1",
+          "label": "Omit pathology, cell signatures \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_06.00.gzpart",
+              "fit_1_06.01.gzpart"
+            ],
+            "sha256": "1afdec3b3d6b18b6d4feb81762b613611410e8a83b07147439262bd62f3d5816"
+          }
+        },
+        {
+          "id": "omit-demography__raw_pc1",
+          "label": "Omit demographics \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_07.00.gzpart",
+              "fit_1_07.01.gzpart",
+              "fit_1_07.02.gzpart",
+              "fit_1_07.03.gzpart"
+            ],
+            "sha256": "cac52768507b6792c9b1bce288e99211ff2e0d1bf9d368fe984022d4cec72c80"
+          }
+        },
+        {
+          "id": "omit-demography__residual_pc1",
+          "label": "Omit demographics \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_08.00.gzpart",
+              "fit_1_08.01.gzpart",
+              "fit_1_08.02.gzpart",
+              "fit_1_08.03.gzpart"
+            ],
+            "sha256": "aab9f761534547de82eb82377ff87a59e0a8c3172b6797baa1e64dfa0f736ed9"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__raw_pc1",
+          "label": "Omit demographics, cell signatures \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_09.00.gzpart",
+              "fit_1_09.01.gzpart",
+              "fit_1_09.02.gzpart"
+            ],
+            "sha256": "936ed1494a428ef11752db223657fb74c6603f4e378f5e0a76a9b512b7d427d8"
+          }
+        },
+        {
+          "id": "omit-demography+cell_signature__residual_pc1",
+          "label": "Omit demographics, cell signatures \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_10.00.gzpart",
+              "fit_1_10.01.gzpart",
+              "fit_1_10.02.gzpart"
+            ],
+            "sha256": "47b887265c4710772408366c10c5934a0a5c4bbd5bcac3dc63ed15933d3b12e0"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__raw_pc1",
+          "label": "Omit demographics, pathology \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_11.00.gzpart",
+              "fit_1_11.01.gzpart",
+              "fit_1_11.02.gzpart"
+            ],
+            "sha256": "87f3d85c6c41e2b8d448c4d85db9bc674175be3ac144d85bc3d5e51ae4856b8e"
+          }
+        },
+        {
+          "id": "omit-demography+pathology__residual_pc1",
+          "label": "Omit demographics, pathology \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_12.00.gzpart",
+              "fit_1_12.01.gzpart",
+              "fit_1_12.02.gzpart"
+            ],
+            "sha256": "0972331c572bd071d80d9866d0895c060cc035736ebd02a68ad27d7d15f59242"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__raw_pc1",
+          "label": "Omit demographics, pathology, cell signatures \u00b7 original PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_13.00.gzpart",
+              "fit_1_13.01.gzpart"
+            ],
+            "sha256": "534054502d69f7a7c0ae3d4f4fe74e8254b802192fd8f02aa79ebe0c5d14985f"
+          }
+        },
+        {
+          "id": "omit-demography+pathology+cell_signature__residual_pc1",
+          "label": "Omit demographics, pathology, cell signatures \u00b7 adjusted PC1",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_14.00.gzpart",
+              "fit_1_14.01.gzpart"
+            ],
+            "sha256": "b796475150ae219041e4ed6ec4f9ecad1fdefc352db4f382ab20435b1a927bfc"
+          }
+        },
+        {
+          "id": "legacy-amyloid-tau__raw_pc1",
+          "label": "All node families \u00b7 amyloid and tau only",
+          "n_models": 30,
+          "data": {
+            "files": [
+              "fit_1_15.00.gzpart",
+              "fit_1_15.01.gzpart",
+              "fit_1_15.02.gzpart"
+            ],
+            "sha256": "da9ae79ce910116b5b691cc91d9b960a9fd56ef911e5683c53928049ef270b61"
+          }
+        }
+      ]
+    }
+  ],
+  "viewer_sha256": "2dd4733bde2ccf8e6479b531c132855a95ef89067a5e8a6bf0f0e7052d3fa12e",
+  "upstream_pass": 0
 }

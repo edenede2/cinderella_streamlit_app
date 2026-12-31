@@ -93,7 +93,8 @@ def run_view(directory: Path, manifest: dict):
     metrics = ['node','spearman_rho','spearman_rho_rank','spearman_p_BH_both_outcomes',
                'pearson_r','BN_screen_rank','redundancy_deferred']
     st.subheader('Matches to M1313, M661 and M660')
-    st.dataframe(matched[['CT_node','match_rank','Jaccard',*metrics]],hide_index=True)
+    membership=[c for c in ['shared_genes','CT_genes_in_region','regional_module_genes','contains_KALRN','contains_EML6'] if c in matched]
+    st.dataframe(matched[['CT_node','node','match_rank','Jaccard',*membership,*metrics[1:]]],hide_index=True)
     st.subheader('All module associations')
     st.dataframe(data[metrics],hide_index=True)
     for file, text in [('matched_module_associations.tsv','Download matched modules'),('associations.tsv','Download all associations')]:
