@@ -452,5 +452,7 @@
     }
   ],
   "viewer_sha256": "76a86e4e21672f17aa278b35b7010ce5712af6a012203a9818b8c22dd9037f3e",
-  "upstream_pass": 0
+  "upstream_pass": 0,
+  "shared_donor_associations": "shared_donor_associations.tsv",
+  "shared_outcome_donors": 378
 }

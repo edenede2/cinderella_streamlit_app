@@ -83,11 +83,20 @@ def run_view(directory: Path, manifest: dict):
     selected = st.selectbox('Phenotype', list(OUTCOMES), index=int(st.query_params.get('outcome')=='cogn_global'), key=slug+'_assoc_outcome')
     outcome = OUTCOMES[selected]
     data = pd.read_table(directory/'associations.tsv')
-    data = data[data.outcome == outcome].sort_values('spearman_rho_rank')
     matched = pd.read_table(directory/'matched_module_associations.tsv')
+    shared_file=manifest.get('shared_donor_associations')
+    use_shared=shared_file and st.radio('Donors for correlations', ['Available for this phenotype','Measured for both phenotypes'], horizontal=True,key=slug+'_cohort')=='Measured for both phenotypes'
+    if use_shared:
+        shared=pd.read_table(directory/shared_file)
+        keys=['node','outcome']
+        estimates=shared.columns.difference(keys)
+        data=data.drop(columns=estimates).merge(shared,on=keys,validate='one_to_one')
+        matched=matched.drop(columns=estimates).merge(shared,on=keys,validate='many_to_one')
+    data = data[data.outcome == outcome].sort_values('spearman_rho_rank')
     matched = matched[matched.outcome == outcome]
     n = int(data.n.iloc[0])
-    st.caption(f'{len(data)} fixed regional eigengenes. {n} of 464 three-region discovery donors have this outcome. '
+    available='measured for both outcomes' if use_shared else 'with this outcome available'
+    st.caption(f'{len(data)} fixed regional eigengenes. Correlations use {n} of 464 three-region discovery donors, {available}. '
                'Marginal ranks use absolute Spearman correlation. BH q-values cover both outcomes within this folder. '
                'Network screening uses 272 matched donors, adjusts for demographics, amyloid and tau, and defers redundant eigengenes.')
     metrics = ['node','spearman_rho','spearman_rho_rank','spearman_p_BH_both_outcomes',
@@ -97,5 +106,10 @@ def run_view(directory: Path, manifest: dict):
     st.dataframe(matched[['CT_node','node','match_rank','Jaccard',*membership,*metrics[1:]]],hide_index=True)
     st.subheader('All module associations')
     st.dataframe(data[metrics],hide_index=True)
-    for file, text in [('matched_module_associations.tsv','Download matched modules'),('associations.tsv','Download all associations')]:
-        st.download_button(text,(directory/file).read_bytes(),file_name=file)
+    if use_shared:
+        st.download_button('Download matched modules for this phenotype',matched.to_csv(sep='\t',index=False),file_name=f'shared_donors_matched_{outcome}.tsv')
+    else:
+        for file, text in [('matched_module_associations.tsv','Download matched modules'),('associations.tsv','Download all associations')]:
+            st.download_button(text,(directory/file).read_bytes(),file_name=file)
+    if shared_file:
+        st.download_button('Download correlations on donors measured for both phenotypes',(directory/shared_file).read_bytes(),file_name=shared_file)
